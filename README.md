@@ -68,7 +68,13 @@ target/release/rulebound prove examples/sort.rule
 | `test` | Tries generated inputs | No fault found among the inputs tried. Not a proof |
 | `prove` | Translates the program and hands it to a verifier | The guarantees hold for every valid input |
 
-`prove` needs [Dafny](https://github.com/dafny-lang/dafny). Install [version 4.11.0](https://github.com/dafny-lang/dafny/releases/tag/v4.11.0), the only one tested, and put `dafny` on your `PATH` or its location in the `BACKEND` environment variable. The other commands work without it.
+`prove` needs [Dafny](https://github.com/dafny-lang/dafny) 4.11.0, the only version tested. This downloads it into `target/`, checks it and puts it on the search path of your shell:
+
+```
+export PATH="$(scripts/install-dafny):$PATH"
+```
+
+Or install [the release](https://github.com/dafny-lang/dafny/releases/tag/v4.11.0) yourself and put `dafny` on your `PATH`, or its location in the `BACKEND` environment variable. The other commands work without it.
 
 Exit codes are 0 for a pass, 1 for a fault, 2 for wrong usage and 3 for unresolved. `--json` prints the result as one object.
 
@@ -95,7 +101,7 @@ Read GUIDE.md in this repository. Then write a Rulebound contract for the decisi
 scripts/check
 ```
 
-This runs format, lint and all tests. The tests of `prove` need Dafny. `git config core.hooksPath .githooks` runs it on every commit.
+This runs format, lint and all tests. The tests of `prove` need Dafny. `git config core.hooksPath .githooks` runs it on every commit. GitHub runs it on Linux and macOS for every change. After a change to a workflow, run `scripts/check-workflows`.
 
 ## Read more
 
