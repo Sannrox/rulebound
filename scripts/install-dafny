@@ -1,0 +1,17 @@
+#!/bin/sh
+# Downloads the tested Dafny into target/tools and prints its directory for the search path:
+# export PATH="$(scripts/install-dafny):$PATH"
+# The version is TESTED_VERSION in src/verifier.rs. Change both together.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+. "$root/scripts/lib/pinned-tool.sh"
+
+version=4.11.0
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64) build=arm64-macos-13 sum=c90c75e7d5db9c6ccbb7127840dfe43f0ac938b039a7ebed146d8ead383a572f ;;
+  Darwin-x86_64) build=x64-macos-13 sum=5fc0de946c5b2fad33f16bd22a5b06f4fd0dfa7f6d770284237e3f1f3ca9f73d ;;
+  Linux-x86_64) build=x64-ubuntu-22.04 sum=a46a9ff7cdd720f7955854c78e95df13f4cfe6b80691b05f8654fe19e8267179 ;;
+  *) echo "no Dafny $version build for $(uname -s) on $(uname -m)" >&2; exit 1 ;;
+esac
+dir=$(pinned_tool dafny "https://github.com/dafny-lang/dafny/releases/download/v$version/dafny-$version-$build.zip" "$sum")
+echo "$dir/dafny"

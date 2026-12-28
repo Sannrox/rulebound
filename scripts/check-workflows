@@ -1,0 +1,22 @@
+#!/bin/sh
+# Lints .github/workflows with a workflow linter and a security auditor, both pinned.
+# The same in CI and locally.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+. "$root/scripts/lib/pinned-tool.sh"
+
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64)
+    lint=darwin_arm64 lint_sum=aba9ced2dee8d27fecca3dc7feb1a7f9a52caefa1eb46f3271ea66b6e0e6953f
+    audit=aarch64-apple-darwin audit_sum=6efed18c4539a663fd3c851a2be9533fd8456c4e646d9416206da059154a0d3c ;;
+  Linux-x86_64)
+    lint=linux_amd64 lint_sum=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    audit=x86_64-unknown-linux-gnu audit_sum=bb110cc765eca9cd7efb2e284a956be5974c60027b0970f16397d86208a9957b ;;
+  *) echo "no pinned linters for $(uname -s) on $(uname -m)" >&2; exit 1 ;;
+esac
+lint=$(pinned_tool actionlint "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_$lint.tar.gz" "$lint_sum")
+audit=$(pinned_tool zizmor "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-$audit.tar.gz" "$audit_sum")
+cd "$root"
+"$lint/actionlint"
+# Offline, so it finds the same everywhere and needs no token.
+"$audit/zizmor" --offline --no-progress .github/workflows
