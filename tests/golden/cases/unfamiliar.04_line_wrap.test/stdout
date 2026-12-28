@@ -1,0 +1,9 @@
+checked: examples: 11 passed
+checked: cases width: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases each_fits: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases flatten: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases all_fit: 800 tried, 760 admitted. 760 admitted inputs passed out of 800 generated
+checked: cases greedy: 800 tried, 751 admitted. 751 admitted inputs passed out of 800 generated
+checked: cases main: 800 tried, 426 admitted. 426 admitted inputs passed out of 800 generated
+checked: cases wrap: 1000 tried, 401 admitted. 401 admitted inputs passed out of 1000 generated
+checked: cases push: 476 tried, 466 admitted. 466 admitted inputs passed out of 476 generated

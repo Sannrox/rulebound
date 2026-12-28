@@ -1,0 +1,14 @@
+#!/bin/sh
+# The whole gate: format, lint and every test. Run it from anywhere. It checks the files as they
+# stand in the working tree. Everything runs in the foreground, so Ctrl-C stops all of it.
+
+# Settings that would check less, rewrite recorded cases or lead to another directory.
+unset GOLDEN_FILTER GOLDEN_BLESS FUZZ_ROUNDS FUZZ_SEED BACKEND CDPATH
+cd "$(dirname "$0")/.." || exit 1
+CARGO_TARGET_DIR="$PWD/target"
+export CARGO_TARGET_DIR
+
+cargo fmt --check || exit 1
+cargo clippy --quiet --release --all-targets --locked -- -D warnings || exit 1
+cargo test --quiet --release --locked --no-fail-fast || exit 1
+echo "check: all passed"

@@ -1,0 +1,8 @@
+// Wrong: spin never ends, so no value fits what it is defined as, and a fact about it
+// could follow from that. Nothing may be reported proved while spin is not shown to end.
+fn spin(n: Int) -> Int
+  when true => 1 + spin(n)
+
+fn main(n: Int) -> Bool
+  ensures result
+  when true => spin(n) > spin(n)

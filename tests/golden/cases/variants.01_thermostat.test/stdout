@@ -1,0 +1,5 @@
+checked: examples: 10 passed
+checked: cases too_cold: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases too_hot: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases rested: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases main: 3000 tried, 2235 admitted. 2235 admitted inputs passed out of 3000 generated

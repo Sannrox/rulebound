@@ -1,0 +1,1 @@
+<stdin>:2:29: run bounds: main([0, 1, 2], [5, 0]): index 2 is out of range for a list of length 2 at `ys[x]` with ys = [5, 0], x = 2

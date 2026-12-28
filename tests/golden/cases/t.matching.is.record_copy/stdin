@@ -1,0 +1,5 @@
+type Tok = Open(Int) | Text
+type Acc = { balance: Int, last: Tok }
+
+fn main(a: Acc) -> Bool
+  when true => a with last = Text is Open(_)

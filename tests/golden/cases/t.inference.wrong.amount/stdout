@@ -1,0 +1,62 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@cut*/ /*#1*/  ghost function f_cut(v_xs: seq<int>, v_k: int): (v_result: seq<int>)
+  /*#2*/ requires ((0 <= v_k) && (v_k <= |v_xs|))
+  /*#3*/ ensures (|v_result| == (|v_xs| - v_k))
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  v_xs[v_k..]
+}
+/*@minus_zero*/ /*#6*/  ghost function f_minus_zero(v_xs: seq<int>): (v_result: seq<int>)
+  /*#7*/ ensures (|v_result| == (|v_xs| - 0))
+{
+  var g0 := true; /*#8*/
+  assert g0; /*#9*/
+  v_xs
+}
+/*@plus_zero*/ /*#10*/  ghost function f_plus_zero(v_xs: seq<int>): (v_result: seq<int>)
+  /*#11*/ ensures ((|v_result| + 0) == |v_xs|)
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  v_xs
+}
+/*@by_parameter*/ /*#15*/ /*#14*/ ghost function f_by_parameter(v_xs: seq<int>, v_k: int): (v_result: int)
+  /*#16*/ requires (v_k >= 0)
+{
+  var g0 := (|v_xs| <= v_k); /*#17*/
+  var g1 := (|v_xs| > v_k); /*#18*/
+  assert g0 || g1; /*#19*/
+  assert !(g0 && g1); /*#20*/
+  if g0 then 0 else
+  (1 + f_by_parameter(f_cut(v_xs, v_k), v_k))
+}
+/*@by_minus_zero*/ /*#22*/ /*#21*/ ghost function f_by_minus_zero(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := (|v_xs| == 0); /*#23*/
+  var g1 := (|v_xs| > 0); /*#24*/
+  assert g0 || g1; /*#25*/
+  assert !(g0 && g1); /*#26*/
+  if g0 then 0 else
+  (1 + f_by_minus_zero(f_minus_zero(v_xs)))
+}
+/*@by_plus_zero*/ /*#28*/ /*#27*/ ghost function f_by_plus_zero(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := (|v_xs| == 0); /*#29*/
+  var g1 := (|v_xs| > 0); /*#30*/
+  assert g0 || g1; /*#31*/
+  assert !(g0 && g1); /*#32*/
+  if g0 then 0 else
+  (1 + f_by_plus_zero(f_plus_zero(v_xs)))
+}
+/*@main*/ /*#33*/  ghost function f_main(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := true; /*#34*/
+  assert g0; /*#35*/
+  ((f_by_parameter(v_xs, 0) + f_by_minus_zero(v_xs)) + f_by_plus_zero(v_xs))
+}

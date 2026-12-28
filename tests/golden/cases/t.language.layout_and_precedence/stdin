@@ -1,0 +1,5 @@
+// header
+fn main(a: Int, b: Int) -> Int // sig
+  when true => a -
+    b - 1 // tail
+

@@ -1,0 +1,78 @@
+"""Runs statements of design/specification.md as small programs. Usage, at the project root:
+python3 decisions/sketches/readiness/spec.py. Prints each program whose exit code differs from what
+the specification says, then the count. Evidence, no tool reads it."""
+import subprocess
+T="target/release/rulebound"
+def go(src,cmd="check",args=()):
+    p=subprocess.run([T,cmd,"-",*args],input=src,capture_output=True,text=True,timeout=120)
+    o=(p.stdout+p.stderr).strip().replace("\n"," | ")
+    return p.returncode,o
+M="fn main(n: Int) -> Int\n  when true => n\n"
+def ex(e): return M+"example "+e+"\n"
+P=[] 
+def p(name,src,code,cmd="check",args=()): P.append((name,src,code,cmd,args))
+p("no main","fn f(n: Int) -> Int\n  when true => n\n",1)
+p("two main",M+M,1)
+p("dup type",M+"type A = B | C\ntype A = D | E\n",1)
+p("dup ctor",M+"type A = B | C\ntype X = B | E\n",1)
+p("one variant",M+"type A = B\n",1)
+p("empty record",M+"type A = {}\n",1)
+p("recursive type",M+"type A = Nil | Cons(Int, A)\n",1)
+p("recursive via list",M+"type A = Nil | Cons(List<A>)\n",1)
+p("constant fn",M+"fn limit() -> Int\n  when true => 10\nexample limit() == 10\n",0)
+p("forward ref","fn main(n: Int) -> Int\n  when true => g(n)\nfn g(n: Int) -> Int\n  when true => n\n",0)
+p("shadow param","type O = A(Int) | B\nfn main(n: Int, o: O) -> Int\n  match o\n    A(n) => n\n    B => n\n",1)
+p("underscore ident",M.replace("n","a_1b").replace("fa_1b","fn").replace("maia_1b","main").replace("Ia_1bt","Int").replace("whea_1b","when"),0)
+p("kw as name","fn main(when: Int) -> Int\n  when true => 1\n",1)
+p("result as param","fn main(result: Int) -> Int\n  when true => 1\n",1)
+p("self as param","fn main(self: Int) -> Int\n  when true => 1\n",1)
+for e in ["7 / 2 == 3","7 % 2 == 1","-7 / 2 == -4","-7 % 2 == 1","-(7 / 2) == -3","-1 / 2 == -1","-1 % 2 == 1","0 / 5 == 0","2 * -3 == -6","-2 * -3 == 6","[1,2,3][1:] == [2,3]","[1,2,3][:1] == [1]","[1,2,3][3:] == []","[1,2,3][1:1] == []","[1]+[2] == [1,2]","1 in [1]","2 not in [1]","1 not in 1..1","1 not in 3..1","all(x in 0..3, x < 3)","not any(x in 0..0, true)","min(1,2) + max(1,2) == 3","false implies [1][5] == 1","false and [1][5] == 1 or true","true or [1][5] == 1","false implies false implies false","ordered([1,1,2])","multiset([1,2]) == multiset([2,1])","1 - 1 - 1 == -1","1 in 1..1 + 1","all(x in [1,2], any(y in [2,3], y > x))","1 == 1 and (2 < 3) == true","[1,2,3][:2][1:] == [2]","- 3 + 5 == 2","not (1 > 2)","len([1,2]) == 2"]: p(e,ex(e),0)
+for e in ["1 < 2 < 3","7 / 0 == 0","7 % 0 == 0","7 / -2 == 0","[1][1] == 1","[1][-1] == 1","[1,2][1:0] == []","[1][:2] == [1]","not 1 in [1] == true","not 4 % 2 == 0","1 in 0..1..2","[] == []","min([1,2]) == 1","[1] < [2]","[1,true] == [1]","2 == 3","1","all(n in [1], n[0] == 1)","any(x in [0,1], 1 / x == 1)","1 and true","main(1, 2) == 1","main(true) == 1","zz == 1"]: p("BAD "+e,ex(e),1)
+O="type R = V(Int) | N\n"
+p("is",O+ex("V(1) is V(_)"),0)
+p("is not",O+ex("N is not V(_)"),0)
+p("BAD is whole",O+ex("N is N"),1)
+p("BAD is binds",O+ex("V(1) is V(x)"),1)
+p("BAD is == ",O+ex("V(1) is V(_) == true"),1)
+p("(is) ==",O+ex("(V(1) is V(_)) == true"),0)
+R="type A = { id: Int, b: Int }\n"
+p("with",R+ex("(A { id = 1, b = 2 } with b = 3) == A { id = 1, b = 3 }"),0)
+p("BAD field twice",R+ex("A { id = 1, id = 1, b = 3 }.id == 1"),1)
+p("BAD field missing",R+ex("A { id = 1 }.id == 1"),1)
+p("order fields",R+ex("A { b = 1, id = 2 }.id == 2"),0)
+p("BAD with unknown",R+ex("(A { id = 1, b = 2 } with c = 3).id == 1"),1)
+p("nominal",R+"type B = { id: Int, b: Int }\n"+ex("A { id = 1, b = 2 } == B { id = 1, b = 2 }"),1)
+p("gap","fn main(n: Int) -> Int\n  when n > 0 => 1\nexample main(0) == 1\n",1)
+p("overlap equal","fn main(n: Int) -> Int\n  when n > 0 => 1\n  when n >= 0 => 1\nexample main(1) == 1\n",1)
+p("sibling guard","fn main(xs: List<Int>) -> Int\n  when len(xs) == 0 => 1\n  when xs[0] == 1 => 2\n  when xs[0] != 1 => 3\nexample main([]) == 1\n",1)
+p("mutual rec","fn main(n: Int) -> Int\n  when n <= 0 => 0\n  when n > 0 => g(n - 1)\nfn g(n: Int) -> Int\n  when true => main(n)\n",1)
+p("endless","fn main(n: Int) -> Int\n  when true => main(n)\nexample main(1) == 1\n",1)
+p("contract cycle","fn main(n: Int) -> Int\n  ensures main(n) == n\n  when true => n\n",1)
+p("contract cycle helper","fn main(n: Int) -> Int\n  ensures g(n) == n\n  when true => n\nfn g(n: Int) -> Int\n  when true => main(n)\n",1)
+p("unmatched caller requires","fn main(n: Int) -> Int\n  requires n > 0\n  when true => n\nexample main(0) == 0\n",1)
+p("contradictory","fn main(n: Int) -> Int\n  requires n > 0 and n < 0\n  when true => n\n",3,"test")
+p("refine arg","type P = Int where self > 0\nfn main(n: P) -> Int\n  when true => n\nexample main(0) == 0\n",1)
+p("refine ret","type P = Int where self > 0\nfn main(n: Int) -> P\n  when true => n\nexample main(0) == 0\n",1)
+p("refine order any","type P = Int where self > 0\nfn main(n: Int) -> P\n  when n > 0 => n\n  when n <= 0 => 1\nexample main(0) == 1\n",0)
+p("big ints",ex("99999999999999999999999 * 99999999999999999999999 % 10 == 1"),0)
+p("reserved builtin","fn len(n: Int) -> Int\n  when true => 1\n"+M,1)
+p("reserved min","fn min(n: Int) -> Int\n  when true => 1\n"+M,1)
+p("binder shadow","fn main(n: Int) -> Bool\n  when true => all(n in [1], n == 1)\n",1)
+p("dup binding","type R = V(Int, Int) | N\nfn main(r: R) -> Int\n  match r\n    V(a, a) => a\n    N => 0\n",1)
+p("wild overlap","type R = V(Int) | N\nfn main(r: R) -> Int\n  match r\n    V(_) => 1\n    _ => 0\nexample main(V(1)) == 1\n",1)
+p("bare binds","fn main(n: Int) -> Int\n  match n + 1\n    m => m * m\nexample main(1) == 4\n",0)
+p("clause after row","fn main(n: Int) -> Int\n  when true => n\n  ensures result == n\n",1)
+p("ensures before requires","fn main(n: Int) -> Int\n  ensures result == n\n  requires n > 0\n  when true => n\n",1)
+p("result in requires","fn main(n: Int) -> Int\n  requires result > 0\n  when true => n\n",1)
+p("requires later relies","fn main(xs: List<Int>) -> Int\n  requires len(xs) > 0\n  requires xs[0] > 0\n  when true => 1\n",0,"test")
+p("comment",ex("1 == 1 // x"),0)
+p("tabs","fn main(n: Int) -> Int\n\twhen true => n\n",1)
+p("crlf",M.replace("\n","\r\n"),0)
+p("run ok",M,0,"run",("3",))
+p("run arity",M,1,"run",())
+p("run bad arg",M,1,"run",("tru",))
+bad=0
+for n,s,c,cmd,a in P:
+    r,o=go(s,cmd,a)
+    if r!=c: bad+=1; print("DIFF",n,"want",c,"got",r,o[:230])
+print(len(P),"probes",bad,"differ")

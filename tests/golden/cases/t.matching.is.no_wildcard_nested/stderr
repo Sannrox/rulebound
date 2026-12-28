@@ -1,0 +1,1 @@
+<stdin>:4:16: check syntax: a pattern without _ is a whole value, write b == Wrap(Empty)

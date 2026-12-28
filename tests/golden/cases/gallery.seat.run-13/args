@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Sold(7, 1)
+Release(7, 1)
+500

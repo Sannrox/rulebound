@@ -1,0 +1,5 @@
+run
+examples/payment.rule
+Request { id = 7, amount = 500 }
+Pending
+Unknown

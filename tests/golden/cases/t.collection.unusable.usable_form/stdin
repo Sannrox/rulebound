@@ -1,0 +1,11 @@
+fn tail_positive(xs: List<Int>) -> Bool
+  when true => all(i in 1..len(xs), xs[i] > 0)
+
+// The second element of a list whose tail is positive.
+fn main(xs: List<Int>) -> Int
+  requires tail_positive(xs)
+  requires len(xs) >= 2
+  ensures result > 0
+  when true => xs[1]
+
+example main([0, 4]) == 4

@@ -1,0 +1,7 @@
+// The elements are below zero by their type, on inputs the search does not try.
+type Below = Int where self < 0
+
+fn main(a: Int, b: Int, ds: List<Below>) -> Int
+  requires len(ds) > 1
+  when b * b == 1522756 => a / ds[1]
+  when b * b != 1522756 => 0

@@ -1,0 +1,46 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Request = C_Request(d_id: int, d_amount: int)
+datatype T_Status = C_Pending | C_Paid(a_Paid_0: int)
+datatype T_Observation = C_Confirmed(a_Confirmed_0: int) | C_Safe | C_Unknown
+datatype T_Decision = C_Send(a_Send_0: T_Request) | C_Save(a_Save_0: int) | C_Return(a_Return_0: int) | C_Reconcile
+/*@Amount*/ /*#1*/ ghost predicate V_Amount(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Request*/ /*#2*/ ghost predicate V_Request(v: T_Request)
+{
+  V_Amount(v.d_amount)
+}
+/*@Decision*/ /*#3*/ ghost predicate V_Decision(v: T_Decision)
+{
+  (v.C_Send? ==> V_Request(v.a_Send_0))
+}
+/*@main*/ /*#4*/  ghost function f_main(v_q: T_Request, v_p: T_Status, v_observation: T_Observation): (v_result: T_Decision)
+  /*#5*/ requires V_Request(v_q)
+  /*#6*/ ensures V_Decision(v_result)
+  /*#7*/ ensures (((v_p == C_Pending) && (v_observation == C_Unknown)) ==> (v_result == (var c3 := C_Reconcile; assert V_Decision(c3); /*#8*/ c3)))
+  /*#9*/ ensures (((v_p == C_Pending) && (v_observation == C_Safe)) ==> (v_result == (var c6 := C_Send(v_q); assert V_Decision(c6); /*#10*/ c6)))
+{
+  var s0 := v_p; /*#11*/
+  var s1 := v_observation; /*#12*/
+  var g0 := s0.C_Paid?; /*#13*/
+  var g1 := s0.C_Pending? && s1.C_Confirmed?; /*#15*/
+  var g2 := s0.C_Pending? && s1.C_Safe?; /*#17*/
+  var g3 := s0.C_Pending? && s1.C_Unknown?; /*#19*/
+  assert g0 || g1 || g2 || g3; /*#21*/
+  assert !(g0 && g1); /*#22*/
+  assert !(g0 && g2); /*#23*/
+  assert !(g1 && g2); /*#24*/
+  assert !(g0 && g3); /*#25*/
+  assert !(g1 && g3); /*#26*/
+  assert !(g2 && g3); /*#27*/
+  if g0 then (var v_r := s0.a_Paid_0; (var c7 := C_Return(v_r); assert V_Decision(c7); /*#14*/ c7)) else
+  if g1 then (var v_r := s1.a_Confirmed_0; (var c8 := C_Save(v_r); assert V_Decision(c8); /*#16*/ c8)) else
+  if g2 then (var c9 := C_Send(v_q); assert V_Decision(c9); /*#18*/ c9) else
+  (var c10 := C_Reconcile; assert V_Decision(c10); /*#20*/ c10)
+}

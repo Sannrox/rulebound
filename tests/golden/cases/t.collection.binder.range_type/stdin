@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, n: Int) -> Bool
+  when true => all(i in 0..xs, i > 0)

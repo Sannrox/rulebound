@@ -1,0 +1,112 @@
+checked: examples: 8 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Proper refinement predicate is defined (line 5): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 8): verified for admitted inputs
+proved: main callers pass a valid xs (line 8): verified for admitted inputs
+proved: main ensures clause 1 (line 9): verified for admitted inputs
+proved: main ensures clause 2 (line 10): verified for admitted inputs
+proved: main ensures clause 3 (line 11): verified for admitted inputs
+proved: main guard of row 1 is defined (line 12): verified for admitted inputs
+proved: main guard of row 2 is defined (line 13): verified for admitted inputs
+proved: main first element of xs is valid (checked hint) (line 8): verified for admitted inputs
+proved: main every valid input hits a row (line 8): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 13): verified for admitted inputs
+proved: find termination (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find reads, slices and calls are defined (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find callers pass a valid xs (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find callers establish requires clause 1 (line 17): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find callers establish requires clause 2 (line 18): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find callers establish requires clause 3 (line 19): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find ensures clause 1 (line 20): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find ensures clause 2 (line 21): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find ensures clause 3 (line 22): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find guard of row 1 is defined (line 23): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find guard of row 2 is defined (line 24): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find guard of row 3 is defined (line 25): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find guard of row 4 is defined (line 26): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find first element of xs is valid (checked hint) (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find every valid input hits a row (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 1 and 2 never both hit (line 24): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 1 and 3 never both hit (line 25): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 2 and 3 never both hit (line 25): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 1 and 4 never both hit (line 26): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 2 and 4 never both hit (line 26): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: find rows 3 and 4 never both hit (line 26): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: gap reads, slices and calls are defined (line 28): verified for admitted inputs
+proved: gap guard of row 1 is defined (line 29): verified for admitted inputs
+proved: gap every valid input hits a row (line 28): verified for admitted inputs
+proved: clash reads, slices and calls are defined (line 31): verified for admitted inputs
+proved: clash guard of row 1 is defined (line 32): verified for admitted inputs
+proved: clash every valid input hits a row (line 31): verified for admitted inputs
+proved: sound reads, slices and calls are defined (line 34): verified for admitted inputs
+proved: sound callers pass a valid xs (line 34): verified for admitted inputs
+proved: sound match subject 1 is defined (line 35): verified for admitted inputs
+proved: sound patterns of row 1 are defined (line 36): verified for admitted inputs
+proved: sound patterns of row 2 are defined (line 37): verified for admitted inputs
+proved: sound first element of xs is valid (checked hint) (line 34): verified for admitted inputs
+proved: sound every valid input hits a row (line 34): verified for admitted inputs
+proved: sound rows 1 and 2 never both hit (line 37): verified for admitted inputs
+proved: earliest reads, slices and calls are defined (line 40): verified for admitted inputs
+proved: earliest callers pass a valid xs (line 40): verified for admitted inputs
+proved: earliest match subject 1 is defined (line 41): verified for admitted inputs
+proved: earliest patterns of row 1 are defined (line 42): verified for admitted inputs
+proved: earliest patterns of row 2 are defined (line 43): verified for admitted inputs
+proved: earliest first element of xs is valid (checked hint) (line 40): verified for admitted inputs
+proved: earliest every valid input hits a row (line 40): verified for admitted inputs
+proved: earliest rows 1 and 2 never both hit (line 43): verified for admitted inputs
+proved: free_of termination (line 46): verified for admitted inputs
+proved: free_of reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: free_of callers pass a valid xs (line 46): verified for admitted inputs
+proved: free_of callers establish requires clause 1 (line 47): verified for admitted inputs
+proved: free_of guard of row 1 is defined (line 48): verified for admitted inputs
+proved: free_of guard of row 2 is defined (line 49): verified for admitted inputs
+proved: free_of first element of xs is valid (checked hint) (line 46): verified for admitted inputs
+proved: free_of every valid input hits a row (line 46): verified for admitted inputs
+proved: free_of rows 1 and 2 never both hit (line 49): verified for admitted inputs
+proved: rested termination (line 52): verified for admitted inputs
+proved: rested reads, slices and calls are defined (line 52): verified for admitted inputs
+proved: rested callers pass a valid xs (line 52): verified for admitted inputs
+proved: rested callers establish requires clause 1 (line 53): verified for admitted inputs
+proved: rested guard of row 1 is defined (line 54): verified for admitted inputs
+proved: rested guard of row 2 is defined (line 55): verified for admitted inputs
+proved: rested first element of xs is valid (checked hint) (line 52): verified for admitted inputs
+proved: rested every valid input hits a row (line 52): verified for admitted inputs
+proved: rested rows 1 and 2 never both hit (line 55): verified for admitted inputs
+proved: pairs_ok reads, slices and calls are defined (line 58): verified for admitted inputs
+proved: pairs_ok callers pass a valid xs (line 58): verified for admitted inputs
+proved: pairs_ok callers establish requires clause 1 (line 59): verified for admitted inputs
+proved: pairs_ok guard of row 1 is defined (line 60): verified for admitted inputs
+proved: pairs_ok first element of xs is valid (checked hint) (line 58): verified for admitted inputs
+proved: pairs_ok every valid input hits a row (line 58): verified for admitted inputs
+proved: calm_rows termination (line 63): verified for admitted inputs
+proved: calm_rows reads, slices and calls are defined (line 63): verified for admitted inputs
+proved: calm_rows callers pass a valid xs (line 63): verified for admitted inputs
+proved: calm_rows callers establish requires clause 1 (line 64): verified for admitted inputs
+proved: calm_rows guard of row 1 is defined (line 65): verified for admitted inputs
+proved: calm_rows guard of row 2 is defined (line 66): verified for admitted inputs
+proved: calm_rows first element of xs is valid (checked hint) (line 63): verified for admitted inputs
+proved: calm_rows every valid input hits a row (line 63): verified for admitted inputs
+proved: calm_rows rows 1 and 2 never both hit (line 66): verified for admitted inputs
+proved: quiet termination (line 69): verified for admitted inputs
+proved: quiet reads, slices and calls are defined (line 69): verified for admitted inputs
+proved: quiet callers pass a valid xs (line 69): verified for admitted inputs
+proved: quiet callers establish requires clause 1 (line 70): verified for admitted inputs
+proved: quiet callers establish requires clause 2 (line 71): verified for admitted inputs
+proved: quiet guard of row 1 is defined (line 72): verified for admitted inputs
+proved: quiet guard of row 2 is defined (line 73): verified for admitted inputs
+proved: quiet first element of xs is valid (checked hint) (line 69): verified for admitted inputs
+proved: quiet every valid input hits a row (line 69): verified for admitted inputs
+proved: quiet rows 1 and 2 never both hit (line 73): verified for admitted inputs
+proved: find call hint 1 from roster.dfy (line 16): verified for admitted inputs (checked proof hints from roster.dfy)
+proved: roster.dfy companion declarations verify (line 16): verified for admitted inputs
+checked: witness main: 30 tried, 25 admitted. 25 admitted inputs passed out of 30 generated
+checked: witness find: 500 tried, 16 admitted. 16 admitted inputs passed out of 500 generated
+checked: witness gap: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness clash: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness sound: 500 tried, 449 admitted. 449 admitted inputs passed out of 500 generated
+checked: witness earliest: 500 tried, 449 admitted. 449 admitted inputs passed out of 500 generated
+checked: witness free_of: 500 tried, 210 admitted. 210 admitted inputs passed out of 500 generated
+checked: witness rested: 300 tried, 82 admitted. 82 admitted inputs passed out of 300 generated
+checked: witness pairs_ok: 500 tried, 27 admitted. 27 admitted inputs passed out of 500 generated
+checked: witness calm_rows: 500 tried, 54 admitted. 54 admitted inputs passed out of 500 generated
+checked: witness quiet: 500 tried, 52 admitted. 52 admitted inputs passed out of 500 generated

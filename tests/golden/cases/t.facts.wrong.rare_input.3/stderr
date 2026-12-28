@@ -1,0 +1,1 @@
+<stdin>:11:3: run post: main(3, 10): ensures clause 1 failed for result false: `result`

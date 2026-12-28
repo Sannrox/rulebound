@@ -1,0 +1,10 @@
+// The divisor is bound by a pattern.
+type Below = Int where self < 0
+type O = Some(Below) | None
+
+fn main(a: Int, b: Int, o: O) -> Int
+  when b * b == 1522756 =>
+    match o
+      Some(d) => a / d
+      None => 0
+  when b * b != 1522756 => 0

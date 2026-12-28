@@ -1,0 +1,6 @@
+// The divisor is reported as its own reason, also on a line with another obligation.
+type Items = Int where self >= 0
+type Packing = { per_crate: Items, crates: Int }
+
+fn main(n: Items, crates: Int) -> Packing
+  when true => Packing { per_crate = n / crates, crates = crates }

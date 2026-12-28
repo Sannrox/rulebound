@@ -1,0 +1,4 @@
+run
+examples/stress/fifo_lots.rule
+[Lot { id = 3, qty = 2 }, Lot { id = 3, qty = 1 }]
+1

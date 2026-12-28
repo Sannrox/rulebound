@@ -1,0 +1,1 @@
+examples/withdrawal.rule:6:21: run refinement: main(Account { id = 42, balance = 100 }, 0): argument n = 0 violates Amount where `self > 0` with self = 0

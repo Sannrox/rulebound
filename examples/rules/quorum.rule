@@ -1,0 +1,121 @@
+// Does a plan have enough approvals to run?
+// A rule asks for a number of different people. One person with two keys counts once.
+type Needed = Int where self > 0
+// Without groups anybody trusted may approve. With groups the person must be in one of them.
+type Rule = { needed: Needed, groups: List<Int>, exclude_requester: Bool }
+// An automatic approval comes from a policy and not from a person at a keyboard.
+type Approval = { key: Int, person: Int, groups: List<Int>, automatic: Bool }
+// When the rule leaves the requester out and the requester is unknown, nobody is left out. The host has to refuse that case.
+type Requester = Unknown | Known(Int)
+type Tally = { counted: List<Approval>, missing: Int }
+
+fn is_requester(q: Requester, person: Int) -> Bool
+  match q
+    Unknown => false
+    Known(p) => p == person
+
+fn in_groups(r: Rule, a: Approval) -> Bool
+  when true => len(r.groups) == 0 or any(g in a.groups, g in r.groups)
+
+// May this approval count at all?
+fn eligible(r: Rule, a: Approval, q: Requester) -> Bool
+  when true => not (r.needed > 1 and a.automatic)
+    and not (r.exclude_requester and is_requester(q, a.person))
+    and in_groups(r, a)
+
+fn taken(counted: List<Approval>, a: Approval) -> Bool
+  when true => any(c in counted, c.key == a.key or c.person == a.person)
+
+fn all_different(xs: List<Approval>) -> Bool
+  when true => all(i in 0..len(xs), all(j in 0..i, xs[i].key != xs[j].key and xs[i].person != xs[j].person))
+
+fn main(r: Rule, approvals: List<Approval>, q: Requester) -> Tally
+  // Every approval that counts was given, may count, and is from another person and key than the others.
+  ensures all(c in result.counted, c in approvals and eligible(r, c, q))
+  ensures all_different(result.counted)
+  ensures r.needed > 1 implies all(c in result.counted, not c.automatic)
+  ensures r.exclude_requester implies all(c in result.counted, q != Known(c.person))
+  ensures len(r.groups) > 0 implies all(c in result.counted, any(g in c.groups, g in r.groups))
+  ensures result.missing == r.needed - len(result.counted) and result.missing >= 0
+  // A refusal is honest: whoever may count is already counted, by key or by person.
+  ensures result.missing > 0 implies all(a in approvals, eligible(r, a, q) implies taken(result.counted, a))
+  match collect(r, approvals, q, [])
+    counted => Tally { counted = counted, missing = r.needed - len(counted) }
+
+fn add(counted: List<Approval>, a: Approval) -> List<Approval>
+  requires all_different(counted) and not taken(counted, a)
+  ensures all_different(result) and len(result) == len(counted) + 1
+  ensures all(c in result, c in counted or c == a)
+  ensures all(c in counted, c in result) and a in result
+  when true => counted + [a]
+
+fn collect(r: Rule, left: List<Approval>, q: Requester, counted: List<Approval>) -> List<Approval>
+  requires len(counted) <= r.needed and all_different(counted)
+  requires all(c in counted, eligible(r, c, q))
+  ensures len(result) <= r.needed and all_different(result)
+  ensures all(c in result, eligible(r, c, q) and (c in counted or c in left))
+  ensures all(c in counted, c in result)
+  ensures len(result) < r.needed implies all(a in left, eligible(r, a, q) implies taken(result, a))
+  when len(left) == 0 or len(counted) == r.needed => counted
+  when len(left) > 0 and len(counted) < r.needed =>
+    when eligible(r, left[0], q) and not taken(counted, left[0]) => collect(r, left[1:], q, add(counted, left[0]))
+    when not eligible(r, left[0], q) or taken(counted, left[0]) => collect(r, left[1:], q, counted)
+
+// The host has to make sure that every key belongs to one person.
+// The counting relies on that. See wrong/quorum_shared_key.rule. A person may have several keys.
+fn one_person_a_key(xs: List<Approval>) -> Bool
+  when true => all(a in xs, all(b in xs, a.key == b.key implies a.person == b.person))
+
+fn no_repeats(ps: List<Int>) -> Bool
+  when true => all(i in 0..len(ps), all(j in 0..i, ps[i] != ps[j]))
+
+fn people(xs: List<Approval>) -> List<Int>
+  ensures len(result) == len(xs) and all(i in 0..len(xs), result[i] == xs[i].person)
+  when len(xs) == 0 => []
+  when len(xs) > 0 => [xs[0].person] + people(xs[1:])
+
+fn without(ps: List<Int>, p: Int) -> List<Int>
+  ensures all(x in ps, x == p or x in result)
+  ensures len(result) <= len(ps) and (p in ps implies len(result) < len(ps))
+  when len(ps) == 0 => []
+  when len(ps) > 0 and ps[0] == p => without(ps[1:], p)
+  when len(ps) > 0 and ps[0] != p => [ps[0]] + without(ps[1:], p)
+
+// Different people who all occur in a list are no more than the list is long.
+fn no_more(group: List<Int>, ps: List<Int>) -> Bool
+  requires no_repeats(group) and all(g in group, g in ps)
+  ensures result
+  ensures len(group) <= len(ps)
+  when len(group) == 0 => true
+  when len(group) > 0 => no_more(group[1:], without(ps, group[0]))
+
+// If enough different people approved and may count, the plan is never refused.
+fn enough_is_enough(r: Rule, approvals: List<Approval>, q: Requester, group: List<Approval>) -> Bool
+  requires one_person_a_key(approvals) and all_different(group) and len(group) >= r.needed
+  requires all(g in group, g in approvals and eligible(r, g, q))
+  ensures result
+  ensures main(r, approvals, q).missing == 0
+  when main(r, approvals, q).missing == 0 => true
+  when main(r, approvals, q).missing > 0 => no_more(people(group), people(main(r, approvals, q).counted))
+
+// Neither the order of the approvals nor one more of them can turn a yes into a no.
+fn more_never_hurts(r: Rule, before: List<Approval>, after: List<Approval>, q: Requester) -> Bool
+  requires one_person_a_key(after) and all(a in before, a in after)
+  requires main(r, before, q).missing == 0
+  ensures result
+  when true => enough_is_enough(r, after, q, main(r, before, q).counted) and main(r, after, q).missing == 0
+
+example main(Rule { needed = 2, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = false }, Approval { key = 2, person = 1, groups = [], automatic = false }], Unknown).missing == 1
+example main(Rule { needed = 2, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = false }, Approval { key = 2, person = 2, groups = [], automatic = false }], Unknown).missing == 0
+example main(Rule { needed = 2, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = true }, Approval { key = 2, person = 2, groups = [], automatic = false }], Unknown).missing == 1
+example main(Rule { needed = 1, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = true }], Unknown).missing == 0
+example main(Rule { needed = 1, groups = [], exclude_requester = true }, [Approval { key = 1, person = 1, groups = [], automatic = false }], Known(1)).missing == 1
+example main(Rule { needed = 1, groups = [], exclude_requester = true }, [Approval { key = 1, person = 1, groups = [], automatic = false }], Known(2)).missing == 0
+example main(Rule { needed = 1, groups = [], exclude_requester = true }, [Approval { key = 1, person = 1, groups = [], automatic = false }], Unknown).missing == 0
+example main(Rule { needed = 1, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = false }], Known(1)).missing == 0
+example main(Rule { needed = 1, groups = [7], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [8], automatic = false }], Unknown).missing == 1
+example main(Rule { needed = 1, groups = [7], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [7], automatic = true }], Unknown).missing == 0
+example main(Rule { needed = 1, groups = [7, 8], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [9, 8], automatic = false }], Unknown).missing == 0
+example main(Rule { needed = 1, groups = [7, 8], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [7, 9], automatic = false }], Unknown).missing == 0
+// The earliest approvals count, in the order given.
+example main(Rule { needed = 2, groups = [], exclude_requester = false }, [Approval { key = 1, person = 1, groups = [], automatic = false }, Approval { key = 2, person = 2, groups = [], automatic = false }, Approval { key = 3, person = 3, groups = [], automatic = false }], Unknown).counted == [Approval { key = 1, person = 1, groups = [], automatic = false }, Approval { key = 2, person = 2, groups = [], automatic = false }]

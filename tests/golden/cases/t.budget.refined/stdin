@@ -1,0 +1,16 @@
+// A long list is handed to a parameter that refines every element. The elements are
+// checked one at a time, each for the steps of its predicate, so the check ends in the step
+// budget without laying the list out a second time.
+type Pos = Int where self > 0
+
+fn grow(n: Int, xs: List<Int>) -> List<Int>
+  requires n >= 0
+  when n == 0 => xs
+  when n > 0 => grow(n - 1, xs) + grow(n - 1, xs)
+
+fn total(xs: List<Pos>) -> Int
+  when true => len(xs)
+
+fn main(n: Int) -> Int
+  requires n >= 0
+  when true => total(grow(n, [1]))

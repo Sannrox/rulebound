@@ -1,0 +1,42 @@
+checked: examples: 6 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Layers refinement predicate is defined (line 4): verified for admitted inputs
+proved: ItemsPerLayer refinement predicate is defined (line 5): verified for admitted inputs
+proved: Crates refinement predicate is defined (line 6): verified for admitted inputs
+proved: Capacity refinement predicate is defined (line 7): verified for admitted inputs
+proved: Items refinement predicate is defined (line 8): verified for admitted inputs
+proved: Shipment refinement predicate is defined (line 13): verified for admitted inputs
+proved: Packing refinement predicate is defined (line 20): verified for admitted inputs
+proved: Plan refinement predicate is defined (line 21): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 23): verified for admitted inputs
+proved: main callers pass a valid s (line 23): verified for admitted inputs
+proved: main result satisfies the return type (line 23): verified for admitted inputs
+proved: main ensures clause 1 (line 24): verified for admitted inputs
+proved: main value built here satisfies its type (line 24): verified for admitted inputs
+proved: main ensures clause 2 (line 25): verified for admitted inputs
+proved: main guard of row 1 is defined (line 26): verified for admitted inputs
+proved: main value built here satisfies its type (line 26): verified for admitted inputs
+proved: main guard of row 2 is defined (line 27): verified for admitted inputs
+proved: main value built here satisfies its type (line 27): verified for admitted inputs
+proved: main value built here satisfies its type (line 27): verified for admitted inputs
+proved: main every valid input hits a row (line 23): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 27): verified for admitted inputs
+proved: fits_shipment reads, slices and calls are defined (line 31): verified for admitted inputs
+proved: fits_shipment callers pass a valid s (line 31): verified for admitted inputs
+proved: fits_shipment callers pass a valid p (line 31): verified for admitted inputs
+proved: fits_shipment match subject 1 is defined (line 32): verified for admitted inputs
+proved: fits_shipment patterns of row 1 are defined (line 33): verified for admitted inputs
+proved: fits_shipment patterns of row 2 are defined (line 34): verified for admitted inputs
+proved: fits_shipment every valid input hits a row (line 31): verified for admitted inputs
+proved: fits_shipment rows 1 and 2 never both hit (line 34): verified for admitted inputs
+proved: loadable reads, slices and calls are defined (line 42): verified for admitted inputs
+proved: loadable callers pass a valid s (line 42): verified for admitted inputs
+proved: loadable ensures clause 1 (line 43): verified for admitted inputs
+proved: loadable ensures clause 2 (line 44): verified for admitted inputs
+proved: loadable guard of row 1 is defined (line 45): verified for admitted inputs
+proved: loadable guard of row 2 is defined (line 46): verified for admitted inputs
+proved: loadable every valid input hits a row (line 42): verified for admitted inputs
+proved: loadable rows 1 and 2 never both hit (line 46): verified for admitted inputs
+checked: witness main: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness fits_shipment: 480 tried, 480 admitted. 480 admitted inputs passed out of 480 generated
+checked: witness loadable: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

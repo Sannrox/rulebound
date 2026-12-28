@@ -1,0 +1,20 @@
+type Word = Int where self > 0
+type Line = List<Word> where len(self) > 0
+type Page = { lines: List<Line>, width: Word }
+
+fn width(line: List<Word>) -> Int
+  when len(line) == 0 => 0
+  when len(line) > 0 => line[0] + width(line[1:])
+
+fn main(page: Page, lines: List<Line>, xs: List<Int>, n: Int) -> Bool
+  requires n in 0..len(xs) + 1
+  requires n not in len(xs) + 1..len(xs) + 3
+  requires all(line in lines, width(line) <= page.width)
+  requires all(line in page.lines, any(word in line, word == line[0]))
+  ensures result implies any(line in lines, width(line) > n)
+  when true => any(line in lines, all(i in 0..len(line), line[i] + n > page.width))
+    and all(x in xs[:n] + xs[n:len(xs)], x in xs)
+    and all(x in xs, n >= 0)
+    and any(i in n..len(xs), xs[i] in lines[0])
+
+example width([2, 3]) == 5

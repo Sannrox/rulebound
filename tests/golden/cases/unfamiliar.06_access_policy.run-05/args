@@ -1,0 +1,4 @@
+run
+examples/unfamiliar/06_access_policy.rule
+[Rule { role = Editor, action = Write, effect = Allow }]
+Request { role = Editor, action = Delete }

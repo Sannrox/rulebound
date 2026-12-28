@@ -1,0 +1,2 @@
+checked: examples: 2 passed
+counterexample: cases main: 6 tried, 6 admitted. failure replayed at line 3 [definition]: main(37): no row matches in the body at line 5, row 1: `n < 37` with n = 37, row 2: `n > 37` with n = 37

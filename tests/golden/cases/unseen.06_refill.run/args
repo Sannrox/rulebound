@@ -1,0 +1,5 @@
+run
+examples/unseen/06_refill.rule
+Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }
+[]
+100

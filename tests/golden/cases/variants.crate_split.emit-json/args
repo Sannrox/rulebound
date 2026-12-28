@@ -1,0 +1,3 @@
+emit
+examples/variants/crate_split.rule
+--json

@@ -1,0 +1,37 @@
+use "claims_shared.rule"
+
+fn main(plan: Plan, year: Year, bill: Cents) -> Split
+  requires sound(plan, year)
+  ensures result.member + result.insurer == bill
+  ensures result.member == member_share(plan, year, bill)
+  ensures result.year.spent == year.spent + result.member
+  ensures sound(plan, result.year)
+  ensures result.insurer > 0 implies result.year.met == plan.deductible
+  when true => Split {
+    member = member_share(plan, year, bill),
+    insurer = bill - member_share(plan, year, bill),
+    year = Year {
+      met = year.met + open_deductible(plan, year, bill),
+      spent = year.spent + member_share(plan, year, bill) } }
+
+// A dearer bill never costs the member less.
+fn dearer_not_cheaper(plan: Plan, year: Year, small: Cents, large: Cents) -> Bool
+  requires sound(plan, year)
+  requires small <= large
+  ensures result
+  when percent_grows(plan.coinsurance, small - open_deductible(plan, year, small), large - open_deductible(plan, year, large)) =>
+    main(plan, year, small).member <= main(plan, year, large).member
+
+fn percent_grows(p: Percent, a: Int, b: Int) -> Bool
+  requires a <= b
+  ensures result
+  when true => a * p <= b * p and a * p / 100 <= b * p / 100
+
+// UNSTATED: The year passed in is the latest one stored for this member and the returned year replaces it before another bill is split.
+
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, 300) == Split { member = 300, insurer = 0, year = Year { met = 300, spent = 300 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 300, spent = 300 }, 700) == Split { member = 300, insurer = 400, year = Year { met = 500, spent = 600 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 500, spent = 600 }, 9000) == Split { member = 400, insurer = 8600, year = Year { met = 500, spent = 1000 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 500, spent = 1000 }, 77) == Split { member = 0, insurer = 77, year = Year { met = 500, spent = 1000 } }
+example main(Plan { deductible = 0, coinsurance = 33, out_max = 1000 }, Year { met = 0, spent = 0 }, 101).member == 33
+example main(Plan { deductible = 0, coinsurance = 0, out_max = 0 }, Year { met = 0, spent = 0 }, 101).insurer == 101

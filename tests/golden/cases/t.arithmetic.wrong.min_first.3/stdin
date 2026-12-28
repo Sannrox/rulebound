@@ -1,0 +1,10 @@
+// The smaller of two numbers. Wrong: it returns its first argument.
+fn least(a: Int, b: Int) -> Int
+  ensures result == min(a, b)
+  when true => a
+
+fn main(a: Int, b: Int) -> Int
+  ensures result <= a and result <= b
+  when true => least(a, b)
+
+example main(2, 5) == 2

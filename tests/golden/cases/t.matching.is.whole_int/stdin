@@ -1,0 +1,4 @@
+type T = A | B(Int)
+
+fn main(x: Int) -> Bool
+  when true => x is A

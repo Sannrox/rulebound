@@ -1,0 +1,1 @@
+{"command": "test", "status": "unresolved", "evidence": [{"obligation": "examples", "kind": "checked", "detail": "0 passed"}, {"obligation": "cases main", "kind": "unresolved", "detail": "0 tried, 0 admitted. input restrictions give x a lower bound above its upper bound"}]}

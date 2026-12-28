@@ -1,0 +1,6 @@
+// -6 / 2 is -3 and -6 % 2 is 0.
+fn main() -> List<Int>
+  ensures result == [-3, 0]
+  when true => [-6 / 2, -6 % 2]
+
+example main() == [-3, 0]

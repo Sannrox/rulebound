@@ -1,0 +1,20 @@
+checked: examples: 0 passed
+checked: cases claim_time: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases running: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases finished: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases held: 270 tried, 270 admitted. 270 admitted inputs passed out of 270 generated
+checked: cases sound: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases token_fits: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases may_end: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases stored_result: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owner_kept: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases right: 1220 tried, 1220 admitted. 1220 admitted inputs passed out of 1220 generated
+checked: cases claimer: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+counterexample: cases main: 2005 tried, 902 admitted. failure replayed at line 90 [post]: main(Job { version = 0, token = 1, max_claims = 1, phase = Running(0, 0) }, Finish(0, 0), -1): ensures clause 1 failed for result Step { job = Job { version = 1, token = 1, max_claims = 1, phase = Done(0, 0) }, answer = Accepted }: `sound(result.job)` with result.job = Job { version = 1, token = 1, max_claims = 1, phase = Done(0, 0) }
+checked: cases claim: 1710 tried, 1710 admitted. 1710 admitted inputs passed out of 1710 generated
+checked: cases take: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases moved: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases if_changed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+counterexample: cases history: 699 tried, 384 admitted. failure replayed at line 90 [post]: main(Job { version = 0, token = 1, max_claims = 1, phase = Running(0, 0) }, Finish(0, 0), 0): ensures clause 1 failed for result Step { job = Job { version = 1, token = 1, max_claims = 1, phase = Done(0, 0) }, answer = Accepted }: `sound(result.job)` with result.job = Job { version = 1, token = 1, max_claims = 1, phase = Done(0, 0) }, called from history(Job { version = 0, token = 1, max_claims = 1, phase = Running(0, 0) }, [Event { command = Finish(0, 0), now = 0 }, Event { command = Claim(0), now = 0 }]) at line 144
+counterexample: cases old_worker_is_fenced: 28 tried, 22 admitted. failure replayed at line 90 [post]: main(Job { version = 1, token = 1, max_claims = 1, phase = Running(0, 60) }, Finish(0, 0), 0): ensures clause 1 failed for result Step { job = Job { version = 2, token = 1, max_claims = 1, phase = Done(0, 0) }, answer = Accepted }: `sound(result.job)` with result.job = Job { version = 2, token = 1, max_claims = 1, phase = Done(0, 0) }, called from old_worker_is_fenced(Job { version = 0, token = 0, max_claims = 1, phase = Waiting }, 0, 0, [], 0, 0) at line 151
+checked: cases finish_twice: 1000 tried, 792 admitted. 792 admitted inputs passed out of 1000 generated

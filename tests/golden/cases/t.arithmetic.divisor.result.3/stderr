@@ -1,0 +1,1 @@
+<stdin>:3:31: run bounds: main(7, 1234): divisor -1 is not positive at `a % result` with a = 7, result = -1, while checking main ensures clause 1 `result != 0 implies a % result >= 0` with result -1

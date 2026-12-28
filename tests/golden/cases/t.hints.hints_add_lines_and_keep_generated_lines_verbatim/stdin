@@ -1,0 +1,18 @@
+fn nonneg(xs: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] >= 0 and nonneg(xs[1:])
+
+fn total(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => xs[0] + total(xs[1:])
+
+fn up(i: Int, n: Int) -> Int
+  requires i <= n
+  ensures result == n - i
+  when i == n => 0
+  when i < n => 1 + up(i + 1, n)
+
+fn main(xs: List<Int>) -> Int
+  requires nonneg(xs)
+  ensures result >= 0
+  when true => total(xs) + up(0, len(xs))

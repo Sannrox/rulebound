@@ -1,0 +1,27 @@
+checked: examples: 5 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: size reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: size guard of row 1 is defined (line 4): verified for admitted inputs
+proved: size every valid input hits a row (line 3): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 8): verified for admitted inputs
+proved: main match subject 1 is defined (line 9): verified for admitted inputs
+proved: main patterns of row 1 are defined (line 10): verified for admitted inputs
+proved: main match subject 1 in the body at line 11 is defined (line 11): verified for admitted inputs
+proved: main patterns of row 1 in the body at line 11 are defined (line 12): verified for admitted inputs
+proved: main patterns of row 2 in the body at line 11 are defined (line 13): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 11 (line 11): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 11 never both hit (line 13): verified for admitted inputs
+proved: main patterns of row 2 are defined (line 14): verified for admitted inputs
+proved: main match subject 1 in the body at line 15 is defined (line 15): verified for admitted inputs
+proved: main patterns of row 1 in the body at line 15 are defined (line 16): verified for admitted inputs
+proved: main patterns of row 2 in the body at line 15 are defined (line 17): verified for admitted inputs
+proved: main guard of row 1 in the body at line 18 is defined (line 18): verified for admitted inputs
+proved: main guard of row 2 in the body at line 18 is defined (line 19): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 18 (line 18): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 18 never both hit (line 19): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 15 (line 15): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 15 never both hit (line 17): verified for admitted inputs
+proved: main every valid input hits a row (line 8): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 14): verified for admitted inputs
+checked: witness size: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

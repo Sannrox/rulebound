@@ -1,0 +1,1 @@
+<stdin>:34:1: proof limit: proof hint rejected: nearest.dfy is stale, f_strictly is now f_strictly(v_d: T_Dir, v_y: int, v_f: int): (v_result: bool)

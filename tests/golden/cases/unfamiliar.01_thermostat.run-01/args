@@ -1,0 +1,6 @@
+run
+examples/unfamiliar/01_thermostat.rule
+Config { setpoint = 210, deadband = 5, dwell = 120 }
+State { mode = Idle, since = 0 }
+204
+120

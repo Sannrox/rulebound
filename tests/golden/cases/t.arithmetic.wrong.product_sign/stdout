@@ -1,0 +1,2 @@
+checked: examples: 1 passed
+counterexample: cases main: 8 tried, 8 admitted. failure replayed at line 5 [post]: main(1, 0, 1): ensures clause 1 failed for result -1: `result >= 0`

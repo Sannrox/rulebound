@@ -1,0 +1,12 @@
+// One round builds one list with `+`. A list of fewer than 16 elements costs nothing beyond
+// the round. From 16 on a round costs one step more, and from 32 on two: the count is the
+// length of the list built, divided by 16 and rounded down.
+fn main(n: Int, xs: List<Int>, ys: List<Int>, long: Bool) -> Bool
+  match pick(long, xs, ys)
+    zs => all(i in 0..n, len(zs + []) >= 0)
+
+// Both lists are arguments in every run, so the runs of one pair differ only in the list
+// the rounds use.
+fn pick(long: Bool, xs: List<Int>, ys: List<Int>) -> List<Int>
+  when long => ys
+  when not long => xs

@@ -1,0 +1,10 @@
+// The second guard of the body under the first row reads xs[0] without a test of its own.
+// The guard beside it does not protect it, so an empty list is a fault there.
+fn main(xs: List<Int>) -> Int
+  when len(xs) >= 0 =>
+    when len(xs) > 0 and xs[0] > 0 => 1
+    when xs[0] <= 0 => 2
+  when len(xs) < 0 => 0
+
+example main([4]) == 1
+example main([0]) == 2

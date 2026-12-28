@@ -1,0 +1,32 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@tri*/ /*#2*/  ghost function f_tri(v_n: int): (v_result: int)
+  /*#3*/ requires (v_n >= 0)
+  /*#4*/ ensures (v_result >= 0)
+  /*#1*/ decreases v_n
+{
+  var g0 := (v_n == 0); /*#5*/
+  var g1 := (v_n > 0); /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  if g0 then 0 else
+  (v_n + f_tri((v_n - 1)))
+}
+/*@main*/ /*#9*/  ghost function f_main(v_a: int, v_b: int): (v_result: bool)
+  /*#10*/ requires ((0 <= v_a) && (v_a <= v_b))
+  /*#11*/ ensures v_result
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  fact_main(v_a, v_b);
+  (f_tri(v_a) <= f_tri(v_b))
+}
+/*@main*/ lemma fact_main(v_a: int, v_b: int)
+  requires ((0 <= v_a) && (v_a <= v_b))
+  /*#11*/ ensures (true ==> (f_tri(v_a) <= f_tri(v_b)))
+{
+}

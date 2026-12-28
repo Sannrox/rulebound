@@ -1,0 +1,3 @@
+fn main(xs: List<Int>, ys: List<Int>) -> Int
+  requires all(x in xs, any(y in ys, x == y))
+  when true => len(xs)

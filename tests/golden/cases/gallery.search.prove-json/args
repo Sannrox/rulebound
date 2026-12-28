@@ -1,0 +1,3 @@
+prove
+examples/search.rule
+--json

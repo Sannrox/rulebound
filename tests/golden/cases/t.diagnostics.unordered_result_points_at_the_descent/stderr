@@ -1,0 +1,1 @@
+<stdin>:2:3: run post: main([1, 2]): ensures clause 1 failed for result [2, 1]: `ordered(result)` with 2 before 1 at index 0

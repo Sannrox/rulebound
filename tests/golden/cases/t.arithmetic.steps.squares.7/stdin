@@ -1,0 +1,8 @@
+// 3 to the power 2 to the power n by repeated squaring. Each product doubles the length of
+// the number, and the steps a product costs grow with the square of that length.
+fn main(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 3
+  when n > 0 => main(n - 1) * main(n - 1)
+
+example main(1) == 9 and main(5) == 1853020188851841

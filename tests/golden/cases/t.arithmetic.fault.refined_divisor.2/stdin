@@ -1,0 +1,9 @@
+// The type of the divisor says that it is positive, also for the elements of a list.
+type Pos = Int where self > 0
+
+fn main(a: Int, b: Pos) -> Int
+  ensures result * b <= a
+  when true => a / b
+
+fn each(xs: List<Pos>) -> Bool
+  when true => all(x in xs, 100 / x >= 0)

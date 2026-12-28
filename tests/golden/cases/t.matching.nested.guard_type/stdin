@@ -1,0 +1,5 @@
+fn main(n: Int) -> Int
+  when n > 0 =>
+    when n => 1
+    when n <= 5 => 2
+  when n <= 0 => 0

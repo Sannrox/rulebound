@@ -1,0 +1,12 @@
+checked: examples: 0 passed
+counterexample: cases main: 31 tried, 31 admitted. failure replayed at line 50 [post]: nearest([0, 1], Up, 1): ensures clause 2 failed for result 0: `ahead(d, at, result)` with d = Up, at = 1, called from main(Car { at = 1, dir = Up }, [0, 1]) at line 12
+checked: cases keeps: 913 tried, 913 admitted. 913 admitted inputs passed out of 913 generated
+checked: cases flip: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: cases ahead: 162 tried, 162 admitted. 162 admitted inputs passed out of 162 generated
+checked: cases strictly: 162 tried, 162 admitted. 162 admitted inputs passed out of 162 generated
+checked: cases any_ahead: 592 tried, 592 admitted. 592 admitted inputs passed out of 592 generated
+checked: cases no_closer: 682 tried, 682 admitted. 682 admitted inputs passed out of 682 generated
+counterexample: cases nearest: 47 tried, 21 admitted. failure replayed at line 50 [post]: nearest([0, 1], Up, 1): ensures clause 2 failed for result 0: `ahead(d, at, result)` with d = Up, at = 1
+checked: cases closer: 72 tried, 72 admitted. 72 admitted inputs passed out of 72 generated
+checked: cases least: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: cases most: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated

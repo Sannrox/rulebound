@@ -1,0 +1,1 @@
+<stdin>:6:28: run bounds: main(7, 1234, R { d = -2 }): divisor -2 is not positive at `a / r.d` with a = 7, r.d = -2, r = R { d = -2 }

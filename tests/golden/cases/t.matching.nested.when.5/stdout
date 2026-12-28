@@ -1,0 +1,20 @@
+checked: examples: 2 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: total termination (line 3): verified for admitted inputs
+proved: total reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: total ensures clause 1 (line 4): verified for admitted inputs
+proved: total guard of row 1 is defined (line 5): verified for admitted inputs
+proved: total guard of row 2 is defined (line 6): verified for admitted inputs
+proved: total guard of row 1 in the body at line 7 is defined (line 7): verified for admitted inputs
+proved: total guard of row 2 in the body at line 7 is defined (line 8): verified for admitted inputs
+proved: total every valid input hits a row in the body at line 7 (line 7): verified for admitted inputs
+proved: total rows 1 and 2 in the body at line 7 never both hit (line 8): verified for admitted inputs
+proved: total every valid input hits a row (line 3): verified for admitted inputs
+proved: total rows 1 and 2 never both hit (line 6): verified for admitted inputs
+proved: total head and tail decomposition of xs (checked hint) (line 3): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 10): verified for admitted inputs
+proved: main ensures clause 1 (line 11): verified for admitted inputs
+proved: main guard of row 1 is defined (line 12): verified for admitted inputs
+proved: main every valid input hits a row (line 10): verified for admitted inputs
+checked: witness total: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

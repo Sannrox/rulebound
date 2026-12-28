@@ -1,0 +1,3 @@
+run
+examples/unfamiliar/07_stack_calculator.rule
+[Push(1), Drop]

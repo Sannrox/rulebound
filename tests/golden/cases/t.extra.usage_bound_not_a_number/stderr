@@ -1,0 +1,3 @@
+usage: python3 -m rulebound test [-h] [--json] [--version] [--bound BOUND]
+                                    FILE
+python3 -m rulebound test: error: argument --bound: not an integer: 'x'

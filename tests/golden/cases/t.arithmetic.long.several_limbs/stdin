@@ -1,0 +1,8 @@
+// Products, quotients and remainders of numbers beyond the machine word.
+fn main(a: Int, b: Int) -> List<Int>
+  requires b > 0
+  ensures result[0] == a * b
+  ensures a == result[1] * b + result[2]
+  ensures 0 <= result[2] and result[2] < b
+  ensures result[3] == a and result[4] == 0
+  when true => [a * b, a / b, a % b, a * b / b, a * b % b]

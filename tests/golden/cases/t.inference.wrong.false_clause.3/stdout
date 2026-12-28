@@ -1,0 +1,3 @@
+checked: examples: 0 passed
+counterexample: cases rest: 2 tried, 1 admitted. failure replayed at line 5 [post]: rest([0]): ensures clause 1 failed for result [0]: `len(result) == len(xs) - 1` with len(result) = 1, len(xs) - 1 = 0, xs = [0]
+counterexample: cases main: 2 tried, 2 admitted. failure replayed at line 5 [post]: rest([0]): ensures clause 1 failed for result [0]: `len(result) == len(xs) - 1` with len(result) = 1, len(xs) - 1 = 0, xs = [0], called from main([0]) at line 11

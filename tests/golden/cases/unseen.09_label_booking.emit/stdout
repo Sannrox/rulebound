@@ -1,0 +1,278 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Known = C_NoneYet | C_Has(a_Has_0: int)
+datatype T_Outcome = C_NoAnswer | C_Refused | C_Rejected | C_Absent
+datatype T_Attempt = C_Attempt(d_sent: int, d_outcome: T_Outcome)
+datatype T_Order = C_Order(d_label: T_Known, d_attempts: seq<T_Attempt>)
+datatype T_News = C_Nothing | C_Label(a_Label_0: int) | C_NoLabel(a_NoLabel_0: int) | C_Refusal(a_Refusal_0: int) | C_Rejection(a_Rejection_0: int)
+datatype T_Action = C_Book | C_Ask | C_Wait(a_Wait_0: int) | C_Use(a_Use_0: int) | C_GiveUp | C_Rework
+datatype T_Step = C_Step(d_order: T_Order, d_action: T_Action)
+/*@settle_time*/ /*#1*/  ghost function f_settle_time(): (v_result: int)
+{
+  var g0 := true; /*#2*/
+  assert g0; /*#3*/
+  600
+}
+/*@max_attempts*/ /*#4*/  ghost function f_max_attempts(): (v_result: int)
+{
+  var g0 := true; /*#5*/
+  assert g0; /*#6*/
+  5
+}
+/*@doubt*/ /*#7*/  ghost function f_doubt(v_attempts: seq<T_Attempt>): (v_result: bool)
+{
+  var g0 := true; /*#8*/
+  assert g0; /*#9*/
+  ((exists k1: int :: 0 <= k1 < |v_attempts| && (v_attempts[k1].d_outcome == C_NoAnswer)) || (exists v_a: T_Attempt :: v_a in v_attempts && (v_a.d_outcome == C_NoAnswer)))
+}
+/*@rejected*/ /*#10*/  ghost function f_rejected(v_attempts: seq<T_Attempt>): (v_result: bool)
+{
+  var g0 := true; /*#11*/
+  assert g0; /*#12*/
+  ((exists k4: int :: 0 <= k4 < |v_attempts| && (v_attempts[k4].d_outcome == C_Rejected)) || (exists v_a: T_Attempt :: v_a in v_attempts && (v_a.d_outcome == C_Rejected)))
+}
+/*@clears*/ /*#13*/  ghost function f_clears(v_n: T_News, v_i: int, v_sent: int): (v_result: bool)
+{
+  var s0 := v_n; /*#14*/
+  var g0 := s0.C_NoLabel?; /*#15*/
+  var g1 := s0.C_Refusal?; /*#16*/
+  var g2 := s0.C_Rejection?; /*#17*/
+  var g3 := s0.C_Nothing?; /*#18*/
+  var g4 := s0.C_Label?; /*#19*/
+  assert g0 || g1 || g2 || g3 || g4; /*#20*/
+  assert !(g0 && g1); /*#21*/
+  assert !(g0 && g2); /*#22*/
+  assert !(g1 && g2); /*#23*/
+  assert !(g0 && g3); /*#24*/
+  assert !(g1 && g3); /*#25*/
+  assert !(g2 && g3); /*#26*/
+  assert !(g0 && g4); /*#27*/
+  assert !(g1 && g4); /*#28*/
+  assert !(g2 && g4); /*#29*/
+  assert !(g3 && g4); /*#30*/
+  if g0 then (var v_asked := s0.a_NoLabel_0; (v_asked >= (v_sent + f_settle_time()))) else
+  if g1 then (var v_k := s0.a_Refusal_0; (v_k == v_i)) else
+  if g2 then (var v_k := s0.a_Rejection_0; (v_k == v_i)) else
+  if g3 then false else
+  false
+}
+/*@outcome_after*/ /*#31*/  ghost function f_outcome_after(v_n: T_News): (v_result: T_Outcome)
+{
+  var s0 := v_n; /*#32*/
+  var g0 := s0.C_NoLabel?; /*#33*/
+  var g1 := s0.C_Refusal?; /*#34*/
+  var g2 := s0.C_Rejection?; /*#35*/
+  var g3 := s0.C_Nothing?; /*#36*/
+  var g4 := s0.C_Label?; /*#37*/
+  assert g0 || g1 || g2 || g3 || g4; /*#38*/
+  assert !(g0 && g1); /*#39*/
+  assert !(g0 && g2); /*#40*/
+  assert !(g1 && g2); /*#41*/
+  assert !(g0 && g3); /*#42*/
+  assert !(g1 && g3); /*#43*/
+  assert !(g2 && g3); /*#44*/
+  assert !(g0 && g4); /*#45*/
+  assert !(g1 && g4); /*#46*/
+  assert !(g2 && g4); /*#47*/
+  assert !(g3 && g4); /*#48*/
+  if g0 then C_Absent else
+  if g1 then C_Refused else
+  if g2 then C_Rejected else
+  if g3 then C_NoAnswer else
+  C_NoAnswer
+}
+/*@learn*/ /*#49*/  ghost function f_learn(v_a: T_Attempt, v_i: int, v_n: T_News): (v_result: T_Attempt)
+{
+  var g0 := ((v_a.d_outcome == C_NoAnswer) && f_clears(v_n, v_i, v_a.d_sent)); /*#50*/
+  var g1 := (!((v_a.d_outcome == C_NoAnswer) && f_clears(v_n, v_i, v_a.d_sent))); /*#51*/
+  assert g0 || g1; /*#52*/
+  assert !(g0 && g1); /*#53*/
+  if g0 then v_a.(d_outcome := f_outcome_after(v_n)) else
+  v_a
+}
+/*@learn_all*/ /*#55*/  ghost function f_learn_all(v_attempts: seq<T_Attempt>, v_i: int, v_n: T_News): (v_result: seq<T_Attempt>)
+  /*#56*/ ensures (|v_result| == |v_attempts|)
+  /*#57*/ ensures (forall v_k: int :: 0 <= v_k < |v_attempts| ==> ((v_k < |v_result|) && (v_result[v_k] == f_learn(v_attempts[v_k], (v_i + v_k), v_n))))
+  /*#54*/ decreases |v_attempts|
+{
+  var g0 := (|v_attempts| == 0); /*#58*/
+  var g1 := (|v_attempts| > 0); /*#59*/
+  assert g0 || g1; /*#60*/
+  assert !(g0 && g1); /*#61*/
+  assert |v_attempts| > 0 ==> v_attempts == [v_attempts[0]] + v_attempts[1..]; /*#62*/
+  if g0 then (var nil15: seq<T_Attempt> := []; nil15) else
+  ([f_learn(v_attempts[0], v_i, v_n)] + f_learn_all(v_attempts[1..], (v_i + 1), v_n))
+}
+/*@learn_label*/ /*#63*/  ghost function f_learn_label(v_k: T_Known, v_n: T_News): (v_result: T_Known)
+{
+  var s0 := v_k; /*#64*/
+  var s1 := v_n; /*#65*/
+  var g0 := s0.C_Has?; /*#66*/
+  var g1 := s0.C_NoneYet? && s1.C_Label?; /*#67*/
+  var g2 := s0.C_NoneYet? && s1.C_Nothing?; /*#68*/
+  var g3 := s0.C_NoneYet? && s1.C_NoLabel?; /*#69*/
+  var g4 := s0.C_NoneYet? && s1.C_Refusal?; /*#70*/
+  var g5 := s0.C_NoneYet? && s1.C_Rejection?; /*#71*/
+  assert g0 || g1 || g2 || g3 || g4 || g5; /*#72*/
+  assert !(g0 && g1); /*#73*/
+  assert !(g0 && g2); /*#74*/
+  assert !(g1 && g2); /*#75*/
+  assert !(g0 && g3); /*#76*/
+  assert !(g1 && g3); /*#77*/
+  assert !(g2 && g3); /*#78*/
+  assert !(g0 && g4); /*#79*/
+  assert !(g1 && g4); /*#80*/
+  assert !(g2 && g4); /*#81*/
+  assert !(g3 && g4); /*#82*/
+  assert !(g0 && g5); /*#83*/
+  assert !(g1 && g5); /*#84*/
+  assert !(g2 && g5); /*#85*/
+  assert !(g3 && g5); /*#86*/
+  assert !(g4 && g5); /*#87*/
+  if g0 then v_k else
+  if g1 then (var v_l := s1.a_Label_0; C_Has(v_l)) else
+  if g2 then v_k else
+  if g3 then v_k else
+  if g4 then v_k else
+  v_k
+}
+/*@learned*/ /*#88*/  ghost function f_learned(v_o: T_Order, v_n: T_News): (v_result: T_Order)
+{
+  var g0 := true; /*#89*/
+  assert g0; /*#90*/
+  C_Order(f_learn_label(v_o.d_label, v_n), f_learn_all(v_o.d_attempts, 0, v_n))
+}
+/*@settled_at*/ /*#92*/  ghost function f_settled_at(v_attempts: seq<T_Attempt>, v_now: int): (v_result: int)
+  /*#93*/ ensures (v_result >= v_now)
+  /*#94*/ ensures (forall k18: int :: 0 <= k18 < |v_attempts| ==> ((v_attempts[k18].d_outcome == C_NoAnswer) ==> ((v_attempts[k18].d_sent + f_settle_time()) <= v_result)))
+  /*#95*/ ensures ((v_result == v_now) || ((exists k20: int :: 0 <= k20 < |v_attempts| && ((v_attempts[k20].d_outcome == C_NoAnswer) && ((v_attempts[k20].d_sent + f_settle_time()) == v_result))) || (exists v_a: T_Attempt :: v_a in v_attempts && ((v_a.d_outcome == C_NoAnswer) && ((v_a.d_sent + f_settle_time()) == v_result)))))
+  /*#91*/ decreases |v_attempts|
+{
+  var g0 := (|v_attempts| == 0); /*#96*/
+  var g1 := ((|v_attempts| > 0) && (v_attempts[0].d_outcome == C_NoAnswer)); /*#97*/
+  var g2 := ((|v_attempts| > 0) && (v_attempts[0].d_outcome != C_NoAnswer)); /*#98*/
+  assert g0 || g1 || g2; /*#99*/
+  assert !(g0 && g1); /*#100*/
+  assert !(g0 && g2); /*#101*/
+  assert !(g1 && g2); /*#102*/
+  assert |v_attempts| > 0 ==> v_attempts == [v_attempts[0]] + v_attempts[1..]; /*#103*/
+  if g0 then v_now else
+  if g1 then (if ((v_attempts[0].d_sent + f_settle_time()) >= f_settled_at(v_attempts[1..], v_now)) then (v_attempts[0].d_sent + f_settle_time()) else f_settled_at(v_attempts[1..], v_now)) else
+  f_settled_at(v_attempts[1..], v_now)
+}
+/*@right*/ /*#104*/  ghost function f_right(v_k: T_Order, v_now: int, v_s: T_Step): (v_result: bool)
+{
+  var s0 := v_s.d_action; /*#105*/
+  var g0 := s0.C_Book?; /*#106*/
+  var g1 := s0.C_Use?; /*#107*/
+  var g2 := s0.C_Rework?; /*#108*/
+  var g3 := s0.C_Ask?; /*#109*/
+  var g4 := s0.C_Wait?; /*#110*/
+  var g5 := s0.C_GiveUp?; /*#111*/
+  assert g0 || g1 || g2 || g3 || g4 || g5; /*#112*/
+  assert !(g0 && g1); /*#113*/
+  assert !(g0 && g2); /*#114*/
+  assert !(g1 && g2); /*#115*/
+  assert !(g0 && g3); /*#116*/
+  assert !(g1 && g3); /*#117*/
+  assert !(g2 && g3); /*#118*/
+  assert !(g0 && g4); /*#119*/
+  assert !(g1 && g4); /*#120*/
+  assert !(g2 && g4); /*#121*/
+  assert !(g3 && g4); /*#122*/
+  assert !(g0 && g5); /*#123*/
+  assert !(g1 && g5); /*#124*/
+  assert !(g2 && g5); /*#125*/
+  assert !(g3 && g5); /*#126*/
+  assert !(g4 && g5); /*#127*/
+  if g0 then (((((v_k.d_label == C_NoneYet) && (!f_doubt(v_k.d_attempts))) && (!f_rejected(v_k.d_attempts))) && (|v_k.d_attempts| < f_max_attempts())) && (v_s.d_order == v_k.(d_attempts := (v_k.d_attempts + [C_Attempt(v_now, C_NoAnswer)])))) else
+  if g1 then (var v_l := s0.a_Use_0; ((v_k.d_label == C_Has(v_l)) && (v_s.d_order == v_k))) else
+  if g2 then ((((v_k.d_label == C_NoneYet) && f_rejected(v_k.d_attempts)) && (!f_doubt(v_k.d_attempts))) && (v_s.d_order == v_k)) else
+  if g3 then ((((v_k.d_label == C_NoneYet) && f_doubt(v_k.d_attempts)) && (v_s.d_order == v_k)) && (var list32 := v_k.d_attempts; forall k33: int :: 0 <= k33 < |list32| ==> ((list32[k33].d_outcome == C_NoAnswer) ==> ((list32[k33].d_sent + f_settle_time()) <= v_now)))) else
+  if g4 then (var v_until := s0.a_Wait_0; ((((v_k.d_label == C_NoneYet) && (v_s.d_order == v_k)) && (v_now < v_until)) && (var list36 := v_k.d_attempts; (exists k37: int :: 0 <= k37 < |list36| && ((list36[k37].d_outcome == C_NoAnswer) && ((list36[k37].d_sent + f_settle_time()) == v_until))) || (exists v_a: T_Attempt :: v_a in list36 && ((v_a.d_outcome == C_NoAnswer) && ((v_a.d_sent + f_settle_time()) == v_until)))))) else
+  (((((v_k.d_label == C_NoneYet) && (!f_doubt(v_k.d_attempts))) && (!f_rejected(v_k.d_attempts))) && (|v_k.d_attempts| >= f_max_attempts())) && (v_s.d_order == v_k))
+}
+/*@main*/ /*#128*/  ghost function f_main(v_o: T_Order, v_n: T_News, v_now: int): (v_result: T_Step)
+  /*#129*/ ensures f_right(f_learned(v_o, v_n), v_now, v_result)
+{
+  var g0 := true; /*#130*/
+  assert g0; /*#131*/
+  f_next(f_learned(v_o, v_n), v_now)
+}
+/*@next*/ /*#132*/  ghost function f_next(v_k: T_Order, v_now: int): (v_result: T_Step)
+  /*#133*/ ensures f_right(v_k, v_now, v_result)
+{
+  var s0 := v_k.d_label; /*#134*/
+  var g0 := s0.C_Has?; /*#135*/
+  var g1 := s0.C_NoneYet?; /*#136*/
+  assert g0 || g1; /*#153*/
+  assert !(g0 && g1); /*#154*/
+  if g0 then (var v_l := s0.a_Has_0; C_Step(v_k, C_Use(v_l))) else
+  (
+    var g1_0 := (f_doubt(v_k.d_attempts) && (v_now >= f_settled_at(v_k.d_attempts, v_now))); /*#137*/
+    var g1_1 := (f_doubt(v_k.d_attempts) && (v_now < f_settled_at(v_k.d_attempts, v_now))); /*#138*/
+    var g1_2 := ((!f_doubt(v_k.d_attempts)) && f_rejected(v_k.d_attempts)); /*#139*/
+    var g1_3 := (((!f_doubt(v_k.d_attempts)) && (!f_rejected(v_k.d_attempts))) && (|v_k.d_attempts| < f_max_attempts())); /*#140*/
+    var g1_4 := (((!f_doubt(v_k.d_attempts)) && (!f_rejected(v_k.d_attempts))) && (|v_k.d_attempts| >= f_max_attempts())); /*#141*/
+    assert g1_0 || g1_1 || g1_2 || g1_3 || g1_4; /*#142*/
+    assert !(g1_0 && g1_1); /*#143*/
+    assert !(g1_0 && g1_2); /*#144*/
+    assert !(g1_1 && g1_2); /*#145*/
+    assert !(g1_0 && g1_3); /*#146*/
+    assert !(g1_1 && g1_3); /*#147*/
+    assert !(g1_2 && g1_3); /*#148*/
+    assert !(g1_0 && g1_4); /*#149*/
+    assert !(g1_1 && g1_4); /*#150*/
+    assert !(g1_2 && g1_4); /*#151*/
+    assert !(g1_3 && g1_4); /*#152*/
+    if g1_0 then C_Step(v_k, C_Ask) else
+    if g1_1 then C_Step(v_k, C_Wait(f_settled_at(v_k.d_attempts, v_now))) else
+    if g1_2 then C_Step(v_k, C_Rework) else
+    if g1_3 then C_Step(v_k.(d_attempts := (v_k.d_attempts + [C_Attempt(v_now, C_NoAnswer)])), C_Book) else
+    C_Step(v_k, C_GiveUp)
+  )
+}
+/*@no_second_booking*/ /*#155*/  ghost function f_no_second_booking(v_o: T_Order, v_i: int, v_n: T_News, v_now: int): (v_result: bool)
+  /*#156*/ requires ((0 <= v_i) && (v_i < |v_o.d_attempts|))
+  /*#157*/ ensures v_result
+{
+  var g0 := true; /*#158*/
+  assert g0; /*#159*/
+  fact_no_second_booking(v_o, v_i, v_n, v_now);
+  (((v_o.d_attempts[v_i].d_outcome == C_NoAnswer) && (!f_clears(v_n, v_i, v_o.d_attempts[v_i].d_sent))) ==> ((((f_learned(v_o, v_n).d_attempts[v_i].d_outcome == C_NoAnswer) && (f_main(v_o, v_n, v_now).d_action != C_Book)) && (f_main(v_o, v_n, v_now).d_action != C_GiveUp)) && (f_main(v_o, v_n, v_now).d_action != C_Rework)))
+}
+/*@no_second_booking*/ lemma fact_no_second_booking(v_o: T_Order, v_i: int, v_n: T_News, v_now: int)
+  requires ((0 <= v_i) && (v_i < |v_o.d_attempts|))
+  /*#157*/ ensures (true ==> (((v_o.d_attempts[v_i].d_outcome == C_NoAnswer) && (!f_clears(v_n, v_i, v_o.d_attempts[v_i].d_sent))) ==> ((((f_learned(v_o, v_n).d_attempts[v_i].d_outcome == C_NoAnswer) && (f_main(v_o, v_n, v_now).d_action != C_Book)) && (f_main(v_o, v_n, v_now).d_action != C_GiveUp)) && (f_main(v_o, v_n, v_now).d_action != C_Rework))))
+{
+}
+/*@restart_does_not_book*/ /*#160*/  ghost function f_restart_does_not_book(v_o: T_Order, v_n: T_News, v_now: int, v_later: int): (v_result: bool)
+  /*#161*/ ensures v_result
+{
+  var g0 := true; /*#162*/
+  assert g0; /*#163*/
+  fact_restart_does_not_book(v_o, v_n, v_now, v_later);
+  ((f_main(v_o, v_n, v_now).d_action == C_Book) ==> (f_no_second_booking(f_main(v_o, v_n, v_now).d_order, (|f_main(v_o, v_n, v_now).d_order.d_attempts| - 1), C_Nothing, v_later) && (f_main(f_main(v_o, v_n, v_now).d_order, C_Nothing, v_later).d_action != C_Book)))
+}
+/*@restart_does_not_book*/ lemma fact_restart_does_not_book(v_o: T_Order, v_n: T_News, v_now: int, v_later: int)
+  /*#161*/ ensures (true ==> ((f_main(v_o, v_n, v_now).d_action == C_Book) ==> (f_no_second_booking(f_main(v_o, v_n, v_now).d_order, (|f_main(v_o, v_n, v_now).d_order.d_attempts| - 1), C_Nothing, v_later) && (f_main(f_main(v_o, v_n, v_now).d_order, C_Nothing, v_later).d_action != C_Book))))
+{
+}
+/*@label_kept*/ /*#164*/  ghost function f_label_kept(v_o: T_Order, v_l: int, v_n: T_News, v_now: int): (v_result: bool)
+  /*#165*/ requires (v_o.d_label == C_Has(v_l))
+  /*#166*/ ensures v_result
+{
+  var g0 := true; /*#167*/
+  assert g0; /*#168*/
+  fact_label_kept(v_o, v_l, v_n, v_now);
+  ((f_main(v_o, v_n, v_now).d_action == C_Use(v_l)) && (f_main(v_o, v_n, v_now).d_order.d_label == C_Has(v_l)))
+}
+/*@label_kept*/ lemma fact_label_kept(v_o: T_Order, v_l: int, v_n: T_News, v_now: int)
+  requires (v_o.d_label == C_Has(v_l))
+  /*#166*/ ensures (true ==> ((f_main(v_o, v_n, v_now).d_action == C_Use(v_l)) && (f_main(v_o, v_n, v_now).d_order.d_label == C_Has(v_l))))
+{
+}

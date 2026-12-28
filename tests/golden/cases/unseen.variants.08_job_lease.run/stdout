@@ -1,0 +1,1 @@
+Step { job = Job { version = 1, token = 1, max_claims = 2, phase = Running(7, 160) }, answer = Own(1, 160), effect = Export(1, 160) }

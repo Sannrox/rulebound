@@ -1,0 +1,13 @@
+type Sorted = List<Int> where all(i in 0..len(self), i == 0 or self[i - 1] <= self[i])
+
+// Puts a value that is not below any element at the end.
+fn main(xs: Sorted, x: Int) -> Sorted
+  requires all(y in xs, y <= x)
+  ensures len(result) == len(xs) + 1
+  ensures all(y in result, y <= x)
+  ensures all(i in 0..len(xs), result[i] == xs[i])
+  when true => xs + [x]
+
+example main([1, 2], 3) == [1, 2, 3]
+example all(y in main([], 0), y == 0)
+example any(y in main([1, 2], 3), y == 3) and any(i in 0..3, main([1, 2], 3)[i] == 2)

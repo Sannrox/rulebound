@@ -1,0 +1,3 @@
+run
+examples/stress/bracket_scan.rule
+[Text, Open(0), Text, Close(0)]

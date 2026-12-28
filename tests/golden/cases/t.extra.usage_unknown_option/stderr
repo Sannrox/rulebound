@@ -1,0 +1,3 @@
+usage: python3 -m rulebound [-h] [--version]
+                               {check,run,test,prove,emit} ...
+python3 -m rulebound: error: unrecognized arguments: --nope

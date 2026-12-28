@@ -1,0 +1,19 @@
+// Each of these starts the chain of doublings somewhere else than in `main`: in a host
+// argument, in the test of a binder and in the predicate of a refinement.
+fn grow(n: Int, xs: List<Int>) -> Int
+  requires n >= 0
+  when n == 0 => len(xs)
+  when n > 0 => grow(n - 1, xs + xs)
+
+type Heavy = Int where self < 0 or grow(self, [1]) > 0
+
+fn weigh(n: Heavy) -> Int
+  when true => n
+
+fn main(n: Int, place: Int) -> Bool
+  requires n >= 0
+  when place == 0 => n >= 0
+  when place == 1 => all(i in 0..2, grow(n, [i]) > 0)
+  when place == 2 => any(x in [1, 2], grow(n, [x, x]) < 0)
+  when place == 3 => weigh(n) >= 0
+  when place < 0 or place > 3 => false

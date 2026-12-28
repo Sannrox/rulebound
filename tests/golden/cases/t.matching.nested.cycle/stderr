@@ -1,0 +1,1 @@
+<stdin>:2:1: check cycle: mutual recursion through f is not supported

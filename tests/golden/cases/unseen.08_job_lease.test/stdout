@@ -1,0 +1,20 @@
+checked: examples: 10 passed
+checked: cases claim_time: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases running: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases finished: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases held: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases sound: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases token_fits: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases may_end: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases stored_result: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owner_kept: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases right: 1220 tried, 1220 admitted. 1220 admitted inputs passed out of 1220 generated
+checked: cases claimer: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 2500 tried, 1850 admitted. 1850 admitted inputs passed out of 2500 generated. 8 of 16 rows not taken: lines 98, 99, 100, 102, 105, 106, 109, 110
+checked: cases claim: 1804 tried, 1804 admitted. 1804 admitted inputs passed out of 1804 generated
+checked: cases take: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases moved: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases if_changed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases history: 1000 tried, 592 admitted. 592 admitted inputs passed out of 1000 generated
+checked: cases old_worker_is_fenced: 1000 tried, 821 admitted. 821 admitted inputs passed out of 1000 generated
+checked: cases finish_twice: 1000 tried, 793 admitted. 793 admitted inputs passed out of 1000 generated

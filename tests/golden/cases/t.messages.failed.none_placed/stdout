@@ -1,0 +1,7 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. The backend named no obligation
+unresolved: main reads, slices and calls are defined (line 2): `fn main(n: Int) -> Int`: the program is not proved. The backend named no obligation
+unresolved: main ensures clause 1 (line 3): `ensures result > n`: the program is not proved. The backend named no obligation
+unresolved: main guard of row 1 is defined (line 4): `when true => n + 1`: the program is not proved. The backend named no obligation
+unresolved: main every valid input hits a row (line 2): `fn main(n: Int) -> Int`: the program is not proved. The backend named no obligation
+checked: witness main: 6 tried, 6 admitted. 6 admitted inputs passed out of 6 generated

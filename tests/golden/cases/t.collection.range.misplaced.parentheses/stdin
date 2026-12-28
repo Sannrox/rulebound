@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, n: Int) -> Bool
+  when true => n in (0..3)

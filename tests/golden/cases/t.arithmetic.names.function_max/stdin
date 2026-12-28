@@ -1,0 +1,6 @@
+fn main(a: Int) -> Int
+  when true => a
+
+fn max(a: Int, b: Int) -> Int
+  when a >= b => a
+  when a < b => b

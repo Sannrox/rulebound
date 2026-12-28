@@ -1,0 +1,5 @@
+run
+examples/unseen/02_claim_split.rule
+Plan { deductible = 500, coinsurance = 20, out_max = 1000 }
+Year { met = 0, spent = 0 }
+300

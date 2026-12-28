@@ -1,0 +1,4 @@
+type T = Int where self > 0
+type T = Int where self > 1
+fn main(x: Int) -> Int
+  when true => x

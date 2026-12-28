@@ -1,0 +1,1 @@
+{"command": "check", "status": "fault", "evidence": [], "diagnostic": "<stdin>:8:5: parse syntax: a row under '=>' starts with 'when' or stands under a 'match' line"}

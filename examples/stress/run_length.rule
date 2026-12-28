@@ -1,0 +1,45 @@
+// Telemetry compression. A sample stream becomes runs of equal readings.
+// Decoding the runs must give back the exact stream, and no two neighbouring runs share a value.
+type Count = Int where self > 0
+type Run = { value: Int, count: Count }
+
+fn main(xs: List<Int>) -> List<Run>
+  ensures expand(result) == xs
+  ensures canonical(result)
+  ensures len(result) <= len(xs)
+  when len(xs) == 0 => []
+  when len(xs) > 0 => push(xs[0], main(xs[1:]))
+
+// Prepends one sample, merging it into the first run when the values agree.
+fn push(x: Int, runs: List<Run>) -> List<Run>
+  requires canonical(runs)
+  ensures expand(result) == [x] + expand(runs)
+  ensures canonical(result)
+  ensures len(result) <= len(runs) + 1
+  when len(runs) == 0 => [Run { value = x, count = 1 }]
+  when len(runs) > 0 and runs[0].value == x => [runs[0] with count = runs[0].count + 1] + runs[1:]
+  when len(runs) > 0 and runs[0].value != x => [Run { value = x, count = 1 }] + runs
+
+// The decoder used by the contract. It is the specification of the encoding.
+fn expand(runs: List<Run>) -> List<Int>
+  when len(runs) == 0 => []
+  when len(runs) > 0 => repeat(runs[0].value, runs[0].count) + expand(runs[1:])
+
+fn repeat(v: Int, n: Int) -> List<Int>
+  requires n >= 0
+  ensures len(result) == n
+  when n == 0 => []
+  when n > 0 => [v] + repeat(v, n - 1)
+
+// Neighbouring runs differ, so the encoding of a stream is unique.
+fn canonical(runs: List<Run>) -> Bool
+  when len(runs) < 2 => true
+  when len(runs) >= 2 => runs[0].value != runs[1].value and canonical(runs[1:])
+
+example main([]) == []
+example main([5]) == [Run { value = 5, count = 1 }]
+example main([0, 0, 0, 0]) == [Run { value = 0, count = 4 }]
+example main([2, 2, 2, 7, 2]) == [Run { value = 2, count = 3 }, Run { value = 7, count = 1 }, Run { value = 2, count = 1 }]
+example expand([Run { value = -1, count = 2 }]) == [-1, -1]
+example expand(main([0, 0, 1])) == [0, 0, 1]
+example not canonical([Run { value = 4, count = 1 }, Run { value = 4, count = 2 }])

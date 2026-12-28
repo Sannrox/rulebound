@@ -1,0 +1,4 @@
+checked: examples: 0 passed
+checked: cases pick: 500 tried, 470 admitted. 470 admitted inputs passed out of 500 generated
+counterexample: cases walk: 8 tried, 3 admitted. failure replayed at line 8 [cycle]: walk([0], [0, 0]): calls walk([0], [0, 0]) again while that call is still active
+counterexample: cases main: 2 tried, 2 admitted. failure replayed at line 8 [cycle]: walk([2], [1, 2]): calls walk([2], [1, 2]) again while that call is still active, called from walk([0], [1, 2]) at line 11, main([0]) at line 14

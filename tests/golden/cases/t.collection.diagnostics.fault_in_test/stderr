@@ -1,0 +1,1 @@
+<stdin>:2:27: run bounds: main([1, 2], 3): index 2 is out of range for a list of length 2 at `xs[i]` with xs = [1, 2], i = 2, while checking main requires clause 1 `all(i in 0..n, xs[i] > 0)`

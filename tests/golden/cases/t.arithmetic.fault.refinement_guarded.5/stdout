@@ -1,0 +1,9 @@
+checked: examples: 0 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Whole refinement predicate is defined (line 3): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 5): verified for admitted inputs
+proved: main callers pass a valid r (line 5): verified for admitted inputs
+proved: main ensures clause 1 (line 6): verified for admitted inputs
+proved: main guard of row 1 is defined (line 7): verified for admitted inputs
+proved: main every valid input hits a row (line 5): verified for admitted inputs
+checked: witness main: 30 tried, 9 admitted. 9 admitted inputs passed out of 30 generated

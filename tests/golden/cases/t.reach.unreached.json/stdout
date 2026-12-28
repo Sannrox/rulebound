@@ -1,0 +1,1 @@
+{"command": "test", "status": "ok", "evidence": [{"obligation": "examples", "kind": "checked", "detail": "1 passed"}, {"obligation": "cases main", "kind": "checked", "detail": "18 tried, 18 admitted. 18 admitted inputs passed out of 18 generated. 3 of 4 rows not taken: lines 5, 6, 7"}]}

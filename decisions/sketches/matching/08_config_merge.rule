@@ -1,0 +1,87 @@
+// Sketch in the syntax proposed by decisions/pattern-matching.md. Not runnable today.
+// Three-way merge of configuration profiles.
+// A profile is a list of settings in a fixed key order. Key i is position i.
+// `base` is the common ancestor of the two edited profiles `ours` and `theirs`.
+type Setting = Unset | Value(Int)
+type Merge = Take(Setting) | Conflict(Setting, Setting)
+type Report = Merged(List<Setting>) | Conflicts(List<Int>)
+type Acc = { merged: List<Setting>, clashes: List<Int> }
+
+// One key. A side that did not change the key gives way to the side that did.
+fn merge3(base: Setting, ours: Setting, theirs: Setting) -> Merge
+  ensures ours == theirs implies result == Take(ours)
+  ensures ours == base implies result == Take(theirs)
+  ensures theirs == base implies result == Take(ours)
+  ensures (ours != theirs and ours != base and theirs != base) implies result == Conflict(ours, theirs)
+  when ours == theirs => Take(ours)
+  when ours != theirs =>
+    when ours == base => Take(theirs)
+    when ours != base =>
+      when theirs == base => Take(ours)
+      when theirs != base => Conflict(ours, theirs)
+
+// The merged value of a key, or the ancestor value when the key is in conflict.
+fn settled(m: Merge, base: Setting) -> Setting
+  match m
+    Take(s) => s
+    Conflict(_, _) => base
+
+// From key i on: every key in `clashes` is in conflict and every conflicting key is in `clashes`.
+fn clashes_exact(base: List<Setting>, ours: List<Setting>, theirs: List<Setting>, clashes: List<Int>, i: Int) -> Bool
+  requires len(ours) == len(base) and len(theirs) == len(base)
+  requires 0 <= i and i <= len(base)
+  when i == len(base) => true
+  when i < len(base) => (i in clashes) == (merge3(base[i], ours[i], theirs[i]) is Conflict(_, _)) and clashes_exact(base, ours, theirs, clashes, i + 1)
+
+// From key i on: each position of `merged` holds the settled value of its key.
+fn merged_exact(base: List<Setting>, ours: List<Setting>, theirs: List<Setting>, merged: List<Setting>, i: Int) -> Bool
+  requires len(ours) == len(base) and len(theirs) == len(base) and len(merged) == len(base)
+  requires 0 <= i and i <= len(base)
+  when i == len(base) => true
+  when i < len(base) => merged[i] == settled(merge3(base[i], ours[i], theirs[i]), base[i]) and merged_exact(base, ours, theirs, merged, i + 1)
+
+fn within(xs: List<Int>, lo: Int, hi: Int) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => lo <= xs[0] and xs[0] < hi and within(xs[1:], lo, hi)
+
+fn sound(base: List<Setting>, ours: List<Setting>, theirs: List<Setting>, r: Report) -> Bool
+  requires len(ours) == len(base) and len(theirs) == len(base)
+  match r
+    Merged(ms) => len(ms) == len(base) and merged_exact(base, ours, theirs, ms, 0) and clashes_exact(base, ours, theirs, [], 0)
+    Conflicts(cs) => len(cs) > 0 and ordered(cs) and within(cs, 0, len(base)) and clashes_exact(base, ours, theirs, cs, 0)
+
+// Walks the keys from i to the end, collecting merged values and the keys in conflict.
+// The second match subject binds what was collected for the later keys to `rest`,
+// and each row puts the outcome of key i in front of it.
+fn walk(base: List<Setting>, ours: List<Setting>, theirs: List<Setting>, i: Int) -> Acc
+  requires len(ours) == len(base) and len(theirs) == len(base)
+  requires 0 <= i and i <= len(base)
+  ensures len(result.merged) == len(base) - i
+  ensures within(result.clashes, i, len(base))
+  ensures ordered(result.clashes)
+  ensures clashes_exact(base, ours, theirs, result.clashes, i)
+  when i == len(base) => Acc { merged = [], clashes = [] }
+  when i < len(base) =>
+    match merge3(base[i], ours[i], theirs[i]), walk(base, ours, theirs, i + 1)
+      Take(s), rest => rest with merged = [s] + rest.merged
+      Conflict(_, _), rest => Acc { merged = [base[i]] + rest.merged, clashes = [i] + rest.clashes }
+
+fn report(a: Acc) -> Report
+  when len(a.clashes) == 0 => Merged(a.merged)
+  when len(a.clashes) > 0 => Conflicts(a.clashes)
+
+fn main(base: List<Setting>, ours: List<Setting>, theirs: List<Setting>) -> Report
+  requires len(ours) == len(base) and len(theirs) == len(base)
+  ensures sound(base, ours, theirs, result)
+  when true => report(walk(base, ours, theirs, 0))
+
+example main([], [], []) == Merged([])
+example main([Value(1)], [Value(1)], [Value(1)]) == Merged([Value(1)])
+example main([Value(1)], [Value(2)], [Value(1)]) == Merged([Value(2)])
+example main([Value(1)], [Value(1)], [Unset]) == Merged([Unset])
+example main([Unset], [Value(5)], [Value(5)]) == Merged([Value(5)])
+example main([Value(1)], [Value(2)], [Value(3)]) == Conflicts([0])
+example main([Value(1), Unset, Value(3)], [Value(2), Value(8), Unset], [Unset, Unset, Value(4)]) == Conflicts([0, 2])
+example main([Value(1), Unset, Value(3)], [Value(1), Value(8), Unset], [Unset, Unset, Value(3)]) == Merged([Unset, Value(8), Unset])
+example merge3(Unset, Value(1), Value(2)) == Conflict(Value(1), Value(2))
+example merge3(Value(4), Unset, Unset) == Take(Unset)

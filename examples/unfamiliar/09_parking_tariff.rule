@@ -1,0 +1,81 @@
+// Car park tariff. Money is in cents and time is in minutes.
+// A short stay inside the grace period is free. After that every started hour is charged,
+// up to a cap for each period of 24 hours.
+type Tariff = { grace: Int, hourly: Int, cap: Int }
+// The cap is at least one hour and at most the price of 24 separate hours.
+type Fair = Tariff where 0 <= self.grace and self.grace < 60 and self.hourly > 0 and self.cap >= self.hourly and self.cap <= times(24, self.hourly)
+
+// n times k by repeated addition. The language has no multiplication operator.
+fn times(n: Int, k: Int) -> Int
+  requires n >= 0 and k >= 0
+  ensures result >= 0
+  ensures n == 0 implies result == 0
+  ensures n > 0 implies result >= k
+  when n == 0 => 0
+  when n > 0 => k + times(n - 1, k)
+
+// Minutes rounded up to whole hours. The language has no division operator.
+fn started_hours(minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures (result == 0) == (minutes == 0)
+  when minutes == 0 => 0
+  when minutes > 0 and minutes <= 60 => 1
+  when minutes > 60 => 1 + started_hours(minutes - 60)
+
+fn least(a: Int, b: Int) -> Int
+  ensures result <= a and result <= b
+  ensures result == a or result == b
+  when a <= b => a
+  when a > b => b
+
+// Reference definition: the price with no grace period and no cap.
+fn uncapped(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  when true => times(started_hours(minutes), t.hourly)
+
+// Charge for a stay of at most one day.
+fn day_charge(t: Fair, minutes: Int) -> Int
+  requires 0 <= minutes and minutes <= 1440
+  ensures 0 <= result and result <= t.cap
+  ensures (result == 0) == (minutes == 0)
+  when true => least(uncapped(t, minutes), t.cap)
+
+fn charge(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures (result == 0) == (minutes == 0)
+  ensures minutes <= 1440 implies result <= t.cap
+  when minutes <= 1440 => day_charge(t, minutes)
+  when minutes > 1440 => t.cap + charge(t, minutes - 1440)
+
+fn main(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures (result == 0) == (minutes <= t.grace)
+  ensures minutes <= 1440 implies result <= t.cap
+  ensures result <= uncapped(t, minutes)
+  when minutes <= t.grace => 0
+  when minutes > t.grace => charge(t, minutes)
+
+// A longer stay never costs less. This relates two calls of main,
+// so it is written as a function that must return true.
+fn never_cheaper(t: Fair, shorter: Int, longer: Int) -> Bool
+  requires 0 <= shorter and shorter <= longer
+  ensures result
+  when true => main(t, shorter) <= main(t, longer)
+
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 0) == 0
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 15) == 0
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 16) == 300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 60) == 300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 61) == 600
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 360) == 1800
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 361) == 2000
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1440) == 2000
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1441) == 2300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 2880) == 4000
+example main(Tariff { grace = 0, hourly = 100, cap = 100 }, 1) == 100
+example started_hours(119) == 2 and started_hours(120) == 2 and started_hours(121) == 3
+example never_cheaper(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1440, 1441)

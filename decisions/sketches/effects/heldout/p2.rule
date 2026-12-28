@@ -1,0 +1,54 @@
+// One library copy, kept in a pickup locker, with a waiting list.
+type Count = Int where self >= 0
+type Place = InLocker | HeldFor(Int, Int) | LentTo(Int, Int)
+type Copy = { version: Count, handled: List<Int>, place: Place, waiting: List<Int> }
+type Wish = Borrow | GiveBack
+type Request = { number: Int, reader: Int, day: Int, wish: Wish }
+type Reply = BringBackBy(Int) | Queued(Count) | AlreadyYours | Thanks | NotYours | AlreadyHandled
+type Task = UnlockLocker(Int) | MailNotice(Int)
+type Turn = { copy: Copy, reply: Reply, tasks: List<Task> }
+
+fn lend(copy: Copy, q: Request) -> Turn
+  when true => Turn { copy = copy with place = LentTo(q.reader, q.day + 21), reply = BringBackBy(q.day + 21), tasks = [UnlockLocker(q.reader)] }
+
+fn say(copy: Copy, reply: Reply) -> Turn
+  when true => Turn { copy = copy, reply = reply, tasks = [] }
+
+fn queue(copy: Copy, reader: Int) -> Turn
+  when reader in copy.waiting => say(copy, Queued(len(copy.waiting)))
+  when reader not in copy.waiting => say(copy with waiting = copy.waiting + [reader], Queued(len(copy.waiting) + 1))
+
+fn take_back(copy: Copy, day: Int) -> Turn
+  when len(copy.waiting) == 0 => say(copy with place = InLocker, Thanks)
+  when len(copy.waiting) > 0 => Turn { copy = (copy with place = HeldFor(copy.waiting[0], day)) with waiting = copy.waiting[1:], reply = Thanks, tasks = [MailNotice(copy.waiting[0])] }
+
+fn serve(copy: Copy, q: Request) -> Turn
+  ensures result.copy.version == copy.version and result.copy.handled == copy.handled
+  match q.wish, copy.place
+    Borrow, InLocker => lend(copy, q)
+    Borrow, HeldFor(reader, _) =>
+      when reader == q.reader => lend(copy, q)
+      when reader != q.reader => queue(copy, q.reader)
+    Borrow, LentTo(reader, _) =>
+      when reader == q.reader => say(copy, AlreadyYours)
+      when reader != q.reader => queue(copy, q.reader)
+    GiveBack, LentTo(reader, _) =>
+      when reader == q.reader => take_back(copy, q.day)
+      when reader != q.reader => say(copy, NotYours)
+    GiveBack, InLocker => say(copy, NotYours)
+    GiveBack, HeldFor(_, _) => say(copy, NotYours)
+
+fn main(copy: Copy, q: Request) -> Turn
+  ensures q.number in copy.handled implies result == Turn { copy = copy, reply = AlreadyHandled, tasks = [] }
+  ensures q.number not in copy.handled implies result.copy.version == copy.version + 1 and q.number in result.copy.handled
+  ensures (result.reply is BringBackBy(_)) == (result.tasks == [UnlockLocker(q.reader)])
+  when q.number in copy.handled => say(copy, AlreadyHandled)
+  when q.number not in copy.handled => serve((copy with version = copy.version + 1) with handled = copy.handled + [q.number], q)
+
+fn repeat_is_harmless(copy: Copy, q: Request) -> Bool
+  ensures result
+  when true => main(main(copy, q).copy, q) == say(main(copy, q).copy, AlreadyHandled)
+
+example main(Copy { version = 0, handled = [], place = InLocker, waiting = [] }, Request { number = 1, reader = 5, day = 10, wish = Borrow }) == Turn { copy = Copy { version = 1, handled = [1], place = LentTo(5, 31), waiting = [] }, reply = BringBackBy(31), tasks = [UnlockLocker(5)] }
+example main(Copy { version = 2, handled = [1, 2], place = LentTo(5, 31), waiting = [8, 9] }, Request { number = 3, reader = 5, day = 20, wish = GiveBack }).tasks == [MailNotice(8)]
+example main(Copy { version = 2, handled = [1, 2], place = HeldFor(8, 20), waiting = [] }, Request { number = 3, reader = 9, day = 21, wish = Borrow }).reply == Queued(1)

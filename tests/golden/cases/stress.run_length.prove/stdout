@@ -1,0 +1,65 @@
+checked: examples: 7 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Count refinement predicate is defined (line 3): verified for admitted inputs
+proved: Run refinement predicate is defined (line 4): verified for admitted inputs
+proved: main termination (line 6): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 6): verified for admitted inputs
+proved: main result satisfies the return type (line 6): verified for admitted inputs
+proved: main ensures clause 1 (line 7): verified for admitted inputs
+proved: main ensures clause 2 (line 8): verified for admitted inputs
+proved: main ensures clause 3 (line 9): verified for admitted inputs
+proved: main guard of row 1 is defined (line 10): verified for admitted inputs
+proved: main guard of row 2 is defined (line 11): verified for admitted inputs
+proved: main every valid input hits a row (line 6): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 11): verified for admitted inputs
+proved: main head and tail decomposition of xs (checked hint) (line 6): verified for admitted inputs
+proved: push reads, slices and calls are defined (line 14): verified for admitted inputs
+proved: push callers pass a valid runs (line 14): verified for admitted inputs
+proved: push callers establish requires clause 1 (line 15): verified for admitted inputs
+proved: push result satisfies the return type (line 14): verified for admitted inputs
+proved: push ensures clause 1 (line 16): verified for admitted inputs
+proved: push ensures clause 2 (line 17): verified for admitted inputs
+proved: push ensures clause 3 (line 18): verified for admitted inputs
+proved: push guard of row 1 is defined (line 19): verified for admitted inputs
+proved: push value built here satisfies its type (line 19): verified for admitted inputs
+proved: push guard of row 2 is defined (line 20): verified for admitted inputs
+proved: push value built here satisfies its type (line 20): verified for admitted inputs
+proved: push guard of row 3 is defined (line 21): verified for admitted inputs
+proved: push value built here satisfies its type (line 21): verified for admitted inputs
+proved: push first element of runs is valid (checked hint) (line 14): verified for admitted inputs
+proved: push every valid input hits a row (line 14): verified for admitted inputs
+proved: push rows 1 and 2 never both hit (line 20): verified for admitted inputs
+proved: push rows 1 and 3 never both hit (line 21): verified for admitted inputs
+proved: push rows 2 and 3 never both hit (line 21): verified for admitted inputs
+proved: push head and tail decomposition of runs (checked hint) (line 14): verified for admitted inputs
+proved: expand termination (line 24): verified for admitted inputs
+proved: expand reads, slices and calls are defined (line 24): verified for admitted inputs
+proved: expand callers pass a valid runs (line 24): verified for admitted inputs
+proved: expand guard of row 1 is defined (line 25): verified for admitted inputs
+proved: expand guard of row 2 is defined (line 26): verified for admitted inputs
+proved: expand first element of runs is valid (checked hint) (line 24): verified for admitted inputs
+proved: expand every valid input hits a row (line 24): verified for admitted inputs
+proved: expand rows 1 and 2 never both hit (line 26): verified for admitted inputs
+proved: expand head and tail decomposition of runs (checked hint) (line 24): verified for admitted inputs
+proved: repeat termination (line 28): verified for admitted inputs
+proved: repeat reads, slices and calls are defined (line 28): verified for admitted inputs
+proved: repeat callers establish requires clause 1 (line 29): verified for admitted inputs
+proved: repeat ensures clause 1 (line 30): verified for admitted inputs
+proved: repeat guard of row 1 is defined (line 31): verified for admitted inputs
+proved: repeat guard of row 2 is defined (line 32): verified for admitted inputs
+proved: repeat every valid input hits a row (line 28): verified for admitted inputs
+proved: repeat rows 1 and 2 never both hit (line 32): verified for admitted inputs
+proved: canonical termination (line 35): verified for admitted inputs
+proved: canonical reads, slices and calls are defined (line 35): verified for admitted inputs
+proved: canonical callers pass a valid runs (line 35): verified for admitted inputs
+proved: canonical guard of row 1 is defined (line 36): verified for admitted inputs
+proved: canonical guard of row 2 is defined (line 37): verified for admitted inputs
+proved: canonical first element of runs is valid (checked hint) (line 35): verified for admitted inputs
+proved: canonical every valid input hits a row (line 35): verified for admitted inputs
+proved: canonical rows 1 and 2 never both hit (line 37): verified for admitted inputs
+proved: canonical head and tail decomposition of runs (checked hint) (line 35): verified for admitted inputs
+checked: witness main: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness push: 300 tried, 100 admitted. 100 admitted inputs passed out of 300 generated
+checked: witness expand: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness repeat: 90 tried, 90 admitted. 90 admitted inputs passed out of 90 generated
+checked: witness canonical: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

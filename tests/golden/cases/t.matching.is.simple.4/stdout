@@ -1,0 +1,5 @@
+checked: examples: 6 passed
+checked: cases delta: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases main: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases bracket: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases same_kind: 225 tried, 225 admitted. 225 admitted inputs passed out of 225 generated

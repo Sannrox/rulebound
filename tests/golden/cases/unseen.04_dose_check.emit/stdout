@@ -1,0 +1,242 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Order = C_Order(d_drug: int, d_dose: int, d_times: int, d_start: int, d_days: int)
+datatype T_Patient = C_Patient(d_weight: int, d_kidney: int)
+datatype T_Limits = C_Limits(d_drug: int, d_single: int, d_daily: int, d_daily_cap: int, d_min_kidney: int, d_tablet: int)
+datatype T_Reason = C_KidneyFunction | C_NoSafeDose
+datatype T_Decision = C_Approve | C_Reduce(a_Reduce_0: int) | C_Refuse(a_Refuse_0: T_Reason)
+/*@Positive*/ /*#1*/ ghost predicate V_Positive(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Natural*/ /*#2*/ ghost predicate V_Natural(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Order*/ /*#3*/ ghost predicate V_Order(v: T_Order)
+{
+  V_Positive(v.d_dose) && V_Positive(v.d_times) && V_Positive(v.d_days)
+}
+/*@Patient*/ /*#4*/ ghost predicate V_Patient(v: T_Patient)
+{
+  V_Positive(v.d_weight) && V_Natural(v.d_kidney)
+}
+/*@Limits*/ /*#5*/ ghost predicate V_Limits(v: T_Limits)
+{
+  V_Positive(v.d_single) && V_Positive(v.d_daily) && V_Positive(v.d_daily_cap) && V_Natural(v.d_min_kidney) && V_Positive(v.d_tablet)
+}
+/*@Decision*/ /*#6*/ ghost predicate V_Decision(v: T_Decision)
+{
+  (v.C_Reduce? ==> V_Positive(v.a_Reduce_0))
+}
+/*@overlaps*/ /*#7*/  ghost function f_overlaps(v_a: T_Order, v_b: T_Order): (v_result: bool)
+  /*#8*/ requires V_Order(v_a)
+  /*#9*/ requires V_Order(v_b)
+{
+  var g0 := true; /*#10*/
+  assert g0; /*#11*/
+  ((v_a.d_start < (v_b.d_start + v_b.d_days)) && (v_b.d_start < (v_a.d_start + v_a.d_days)))
+}
+/*@load*/ /*#13*/  ghost function f_load(v_orders: seq<T_Order>, v_new: T_Order): (v_result: int)
+  /*#14*/ requires (forall i1: int :: 0 <= i1 < |v_orders| ==> V_Order(v_orders[i1]))
+  /*#15*/ requires V_Order(v_new)
+  /*#16*/ ensures V_Natural(v_result)
+  /*#12*/ decreases |v_orders|
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#23*/
+  var g0 := (|v_orders| == 0); /*#17*/
+  var g1 := (|v_orders| > 0); /*#18*/
+  assert g0 || g1; /*#24*/
+  assert !(g0 && g1); /*#25*/
+  assert |v_orders| > 0 ==> v_orders == [v_orders[0]] + v_orders[1..]; /*#26*/
+  if g0 then 0 else
+  (
+    var g1_0 := ((v_orders[0].d_drug == v_new.d_drug) && f_overlaps(v_orders[0], v_new)); /*#19*/
+    var g1_1 := (!((v_orders[0].d_drug == v_new.d_drug) && f_overlaps(v_orders[0], v_new))); /*#20*/
+    assert g1_0 || g1_1; /*#21*/
+    assert !(g1_0 && g1_1); /*#22*/
+    if g1_0 then ((v_orders[0].d_dose * v_orders[0].d_times) + f_load(v_orders[1..], v_new)) else
+    f_load(v_orders[1..], v_new)
+  )
+}
+/*@safe*/ /*#27*/  ghost function f_safe(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_times: int, v_dose: int): (v_result: bool)
+  /*#28*/ requires V_Patient(v_pt)
+  /*#29*/ requires V_Limits(v_lim)
+{
+  var g0 := true; /*#30*/
+  assert g0; /*#31*/
+  ((((v_dose * 1000) <= (v_lim.d_single * v_pt.d_weight)) && (((v_taken + (v_dose * v_times)) * 1000) <= (v_lim.d_daily * v_pt.d_weight))) && ((v_taken + (v_dose * v_times)) <= v_lim.d_daily_cap))
+}
+/*@per_dose*/ /*#32*/  ghost function f_per_dose(v_room: int, v_times: int): (v_result: int)
+  /*#33*/ requires V_Positive(v_times)
+  /*#34*/ ensures (((v_result * v_times) <= v_room) && (v_room < ((v_result * v_times) + v_times)))
+{
+  var g0 := true; /*#35*/
+  assert g0; /*#36*/
+  (var d2 := v_times; assert {:error "divisor might not be positive"} d2 > 0; (v_room / d2))
+}
+/*@times_grows*/ /*#37*/  ghost function f_times_grows(v_a: int, v_b: int, v_times: int): (v_result: bool)
+  /*#38*/ requires V_Positive(v_times)
+  /*#39*/ requires (v_a <= v_b)
+  /*#40*/ ensures v_result
+{
+  var g0 := true; /*#41*/
+  assert g0; /*#42*/
+  ((v_a * v_times) <= (v_b * v_times))
+}
+/*@daily_room*/ /*#43*/  ghost function f_daily_room(v_pt: T_Patient, v_lim: T_Limits, v_taken: int): (v_result: int)
+  /*#44*/ requires V_Patient(v_pt)
+  /*#45*/ requires V_Limits(v_lim)
+{
+  var g0 := true; /*#46*/
+  assert g0; /*#47*/
+  ((if (((v_lim.d_daily * v_pt.d_weight) / 1000) <= v_lim.d_daily_cap) then ((v_lim.d_daily * v_pt.d_weight) / 1000) else v_lim.d_daily_cap) - v_taken)
+}
+/*@ceiling*/ /*#48*/  ghost function f_ceiling(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_times: int): (v_result: int)
+  /*#49*/ requires V_Patient(v_pt)
+  /*#50*/ requires V_Limits(v_lim)
+  /*#51*/ requires V_Positive(v_times)
+  /*#52*/ ensures f_safe(v_pt, v_lim, v_taken, v_times, v_result)
+  /*#53*/ ensures (!f_safe(v_pt, v_lim, v_taken, v_times, (v_result + 1)))
+{
+  var s0 := (if (((v_lim.d_single * v_pt.d_weight) / 1000) <= f_per_dose(f_daily_room(v_pt, v_lim, v_taken), v_times)) then ((v_lim.d_single * v_pt.d_weight) / 1000) else f_per_dose(f_daily_room(v_pt, v_lim, v_taken), v_times)); /*#54*/
+  var g0 := true; /*#55*/
+  assert g0; /*#58*/
+  (var v_best := s0;
+    var g0_0 := f_times_grows(v_best, f_per_dose(f_daily_room(v_pt, v_lim, v_taken), v_times), v_times); /*#56*/
+    assert g0_0; /*#57*/
+    v_best
+  )
+}
+/*@smaller_is_safe*/ /*#59*/  ghost function f_smaller_is_safe(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_times: int, v_small: int, v_large: int): (v_result: bool)
+  /*#60*/ requires V_Patient(v_pt)
+  /*#61*/ requires V_Limits(v_lim)
+  /*#62*/ requires V_Positive(v_times)
+  /*#63*/ requires (v_small <= v_large)
+  /*#64*/ ensures v_result
+{
+  var g0 := f_times_grows(v_small, v_large, v_times); /*#65*/
+  assert g0; /*#66*/
+  (f_safe(v_pt, v_lim, v_taken, v_times, v_large) ==> f_safe(v_pt, v_lim, v_taken, v_times, v_small))
+}
+/*@one_quotient*/ /*#67*/  ghost function f_one_quotient(v_a: int, v_b: int, v_q: int): (v_result: bool)
+  /*#68*/ requires V_Positive(v_b)
+  /*#69*/ requires (((v_q * v_b) <= v_a) && (v_a < ((v_q * v_b) + v_b)))
+  /*#70*/ ensures v_result
+{
+  var g0 := ((var d3 := v_b; assert {:error "divisor might not be positive"} d3 > 0; (v_a / d3)) < v_q); /*#71*/
+  var g1 := ((var d9 := v_b; assert {:error "divisor might not be positive"} d9 > 0; (v_a / d9)) > v_q); /*#72*/
+  var g2 := ((var d13 := v_b; assert {:error "divisor might not be positive"} d13 > 0; (v_a / d13)) == v_q); /*#73*/
+  assert g0 || g1 || g2; /*#74*/
+  assert !(g0 && g1); /*#75*/
+  assert !(g0 && g2); /*#76*/
+  assert !(g1 && g2); /*#77*/
+  if g0 then (((((((var d4 := v_b; assert {:error "divisor might not be positive"} d4 > 0; (v_a / d4)) + 1) * v_b) == (((var d5 := v_b; assert {:error "divisor might not be positive"} d5 > 0; (v_a / d5)) * v_b) + v_b)) && (v_a < (((var d6 := v_b; assert {:error "divisor might not be positive"} d6 > 0; (v_a / d6)) * v_b) + v_b))) && f_times_grows(((var d7 := v_b; assert {:error "divisor might not be positive"} d7 > 0; (v_a / d7)) + 1), v_q, v_b)) && ((var d8 := v_b; assert {:error "divisor might not be positive"} d8 > 0; (v_a / d8)) == v_q)) else
+  if g1 then ((((((v_q + 1) * v_b) == ((v_q * v_b) + v_b)) && (((var d10 := v_b; assert {:error "divisor might not be positive"} d10 > 0; (v_a / d10)) * v_b) <= v_a)) && f_times_grows((v_q + 1), (var d11 := v_b; assert {:error "divisor might not be positive"} d11 > 0; (v_a / d11)), v_b)) && ((var d12 := v_b; assert {:error "divisor might not be positive"} d12 > 0; (v_a / d12)) == v_q)) else
+  true
+}
+/*@round_down*/ /*#78*/  ghost function f_round_down(v_dose: int, v_tablet: int): (v_result: int)
+  /*#79*/ requires V_Positive(v_tablet)
+  /*#80*/ ensures ((var d14 := v_tablet; assert {:error "divisor might not be positive"} d14 > 0; (v_result % d14)) == 0)
+  /*#81*/ ensures ((v_result <= v_dose) && (v_dose < (v_result + v_tablet)))
+{
+  var s0 := f_per_dose(v_dose, v_tablet); /*#82*/
+  var g0 := true; /*#83*/
+  assert g0; /*#86*/
+  (var v_n := s0;
+    var g0_0 := f_one_quotient((v_n * v_tablet), v_tablet, v_n); /*#84*/
+    assert g0_0; /*#85*/
+    (v_n * v_tablet)
+  )
+}
+/*@best_dose*/ /*#87*/  ghost function f_best_dose(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_o: T_Order): (v_result: int)
+  /*#88*/ requires V_Patient(v_pt)
+  /*#89*/ requires V_Limits(v_lim)
+  /*#90*/ requires V_Order(v_o)
+  /*#91*/ ensures ((v_result <= v_o.d_dose) && ((var d15 := v_lim.d_tablet; assert {:error "divisor might not be positive"} d15 > 0; (v_result % d15)) == 0))
+  /*#92*/ ensures f_safe(v_pt, v_lim, v_taken, v_o.d_times, v_result)
+  /*#93*/ ensures (!(((v_result + v_lim.d_tablet) <= v_o.d_dose) && f_safe(v_pt, v_lim, v_taken, v_o.d_times, (v_result + v_lim.d_tablet))))
+{
+  var s0 := f_ceiling(v_pt, v_lim, v_taken, v_o.d_times); /*#94*/
+  var g0 := true; /*#95*/
+  assert g0; /*#101*/
+  (var v_top := s0;
+    var s0_0 := f_round_down((if (v_o.d_dose <= v_top) then v_o.d_dose else v_top), v_lim.d_tablet); /*#96*/
+    var g0_0 := true; /*#97*/
+    assert g0_0; /*#100*/
+    (var v_best := s0_0;
+      var g0_0_0 := (f_smaller_is_safe(v_pt, v_lim, v_taken, v_o.d_times, v_best, v_top) && (((v_top + 1) <= (v_best + v_lim.d_tablet)) ==> f_smaller_is_safe(v_pt, v_lim, v_taken, v_o.d_times, (v_top + 1), (v_best + v_lim.d_tablet)))); /*#98*/
+      assert g0_0_0; /*#99*/
+      v_best
+    )
+  )
+}
+/*@dispensable*/ /*#102*/  ghost function f_dispensable(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_o: T_Order, v_dose: int): (v_result: bool)
+  /*#103*/ requires V_Patient(v_pt)
+  /*#104*/ requires V_Limits(v_lim)
+  /*#105*/ requires V_Order(v_o)
+{
+  var g0 := true; /*#106*/
+  assert g0; /*#107*/
+  (((((v_dose > 0) && (v_dose <= v_o.d_dose)) && ((var d16 := v_lim.d_tablet; assert {:error "divisor might not be positive"} d16 > 0; (v_dose % d16)) == 0)) && (v_pt.d_kidney >= v_lim.d_min_kidney)) && f_safe(v_pt, v_lim, v_taken, v_o.d_times, v_dose))
+}
+/*@right*/ /*#108*/  ghost function f_right(v_pt: T_Patient, v_lim: T_Limits, v_taken: int, v_o: T_Order, v_d: T_Decision): (v_result: bool)
+  /*#109*/ requires V_Patient(v_pt)
+  /*#110*/ requires V_Limits(v_lim)
+  /*#111*/ requires V_Order(v_o)
+  /*#112*/ requires V_Decision(v_d)
+{
+  var s0 := v_d; /*#113*/
+  var g0 := s0.C_Approve?; /*#114*/
+  var g1 := s0.C_Reduce?; /*#115*/
+  var g2 := s0.C_Refuse? && s0.a_Refuse_0.C_KidneyFunction?; /*#116*/
+  var g3 := s0.C_Refuse? && s0.a_Refuse_0.C_NoSafeDose?; /*#117*/
+  assert g0 || g1 || g2 || g3; /*#118*/
+  assert !(g0 && g1); /*#119*/
+  assert !(g0 && g2); /*#120*/
+  assert !(g1 && g2); /*#121*/
+  assert !(g0 && g3); /*#122*/
+  assert !(g1 && g3); /*#123*/
+  assert !(g2 && g3); /*#124*/
+  if g0 then f_dispensable(v_pt, v_lim, v_taken, v_o, v_o.d_dose) else
+  if g1 then (var v_n := s0.a_Reduce_0; (((v_n < v_o.d_dose) && f_dispensable(v_pt, v_lim, v_taken, v_o, v_n)) && (!f_dispensable(v_pt, v_lim, v_taken, v_o, (v_n + v_lim.d_tablet))))) else
+  if g2 then (v_pt.d_kidney < v_lim.d_min_kidney) else
+  ((v_pt.d_kidney >= v_lim.d_min_kidney) && (!f_dispensable(v_pt, v_lim, v_taken, v_o, v_lim.d_tablet)))
+}
+/*@main*/ /*#125*/  ghost function f_main(v_pt: T_Patient, v_lim: T_Limits, v_orders: seq<T_Order>, v_o: T_Order): (v_result: T_Decision)
+  /*#126*/ requires V_Patient(v_pt)
+  /*#127*/ requires V_Limits(v_lim)
+  /*#128*/ requires (forall i17: int :: 0 <= i17 < |v_orders| ==> V_Order(v_orders[i17]))
+  /*#129*/ requires V_Order(v_o)
+  /*#130*/ requires (v_lim.d_drug == v_o.d_drug)
+  /*#131*/ ensures V_Decision(v_result)
+  /*#132*/ ensures f_right(v_pt, v_lim, f_load(v_orders, v_o), v_o, v_result)
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#149*/
+  var g0 := (v_pt.d_kidney < v_lim.d_min_kidney); /*#133*/
+  var g1 := (v_pt.d_kidney >= v_lim.d_min_kidney); /*#135*/
+  assert g0 || g1; /*#150*/
+  assert !(g0 && g1); /*#151*/
+  if g0 then (var c19 := C_Refuse(C_KidneyFunction); assert V_Decision(c19); /*#134*/ c19) else
+  (
+    var s1_0 := f_best_dose(v_pt, v_lim, f_load(v_orders, v_o), v_o); /*#136*/
+    var g1_0 := true; /*#137*/
+    assert g1_0; /*#148*/
+    (var v_best := s1_0;
+      var g1_0_0 := (v_best <= 0); /*#138*/
+      var g1_0_1 := ((v_best > 0) && (v_best < v_o.d_dose)); /*#140*/
+      var g1_0_2 := (v_best >= v_o.d_dose); /*#142*/
+      assert g1_0_0 || g1_0_1 || g1_0_2; /*#144*/
+      assert !(g1_0_0 && g1_0_1); /*#145*/
+      assert !(g1_0_0 && g1_0_2); /*#146*/
+      assert !(g1_0_1 && g1_0_2); /*#147*/
+      if g1_0_0 then (var c21 := C_Refuse(C_NoSafeDose); assert V_Decision(c21); /*#139*/ c21) else
+      if g1_0_1 then (var c22 := C_Reduce(v_best); assert V_Decision(c22); /*#141*/ c22) else
+      (var c23 := C_Approve; assert V_Decision(c23); /*#143*/ c23)
+    )
+  )
+}

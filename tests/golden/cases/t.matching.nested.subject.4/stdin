@@ -1,0 +1,19 @@
+type Tok = Open(Int) | Close(Int) | Text
+
+// Counts the opening tokens. The subject of the match reads ts[0], which the row above
+// makes safe, and the recursion stands only in the rows of the match.
+fn opens(ts: List<Tok>) -> Int
+  ensures result >= 0
+  ensures result <= len(ts)
+  when len(ts) == 0 => 0
+  when len(ts) > 0 =>
+    match ts[0]
+      Open(_) => 1 + opens(ts[1:])
+      Close(_) => opens(ts[1:])
+      Text => opens(ts[1:])
+
+fn main(ts: List<Tok>) -> Int
+  when true => opens(ts)
+
+example main([]) == 0
+example main([Open(1), Text, Open(2), Close(2)]) == 2

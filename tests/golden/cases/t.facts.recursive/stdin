@@ -1,0 +1,8 @@
+// A recursive function that returns Bool and ensures its result. It gets no lemma, since
+// the lemma would name the function that calls it.
+fn main(xs: List<Int>) -> Bool
+  ensures result
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] == xs[0] and main(xs[1:])
+
+example main([1, 2])

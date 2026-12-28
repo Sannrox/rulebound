@@ -1,0 +1,62 @@
+// Comparison copy of examples/unfamiliar/10_packet_reassembly.rule using the collection operations.
+// Receive side of a reliable transport: in-order delivery from out-of-order packets.
+// `next` is the lowest sequence number not yet delivered (the cumulative acknowledgement).
+// `held` are the packets that arrived early and wait for the gap before them to fill.
+type Raw = { next: Int, held: List<Int> }
+type Window = Raw where sound(self)
+
+fn unique(xs: List<Int>) -> Bool
+  when true => all(i in 0..len(xs), xs[i] not in xs[i + 1:])
+
+// Nothing is held twice and nothing held is already deliverable.
+fn sound(w: Raw) -> Bool
+  when true => unique(w.held) and all(x in w.held, x > w.next)
+
+// Removes the first occurrence of x.
+// On a list without repeats the result has no repeats, loses only x and keeps every other element.
+fn remove(xs: List<Int>, x: Int) -> List<Int>
+  requires x in xs
+  ensures len(result) == len(xs) - 1
+  ensures multiset(result + [x]) == multiset(xs)
+  ensures unique(xs) implies unique(result)
+  ensures unique(xs) implies not any(y in result, y not in xs or y == x)
+  ensures unique(xs) implies all(y in xs, y == x or y in result)
+  when xs[0] == x => xs[1:]
+  when xs[0] != x => [xs[0]] + remove(xs[1:], x)
+
+// Accepts one packet. The acknowledgement only moves forward, moves only across packets
+// that have arrived, and stops at the first gap. Packets beyond the gap stay held.
+fn main(w: Window, seq: Int) -> Window
+  ensures result.next >= w.next
+  ensures (seq < w.next or seq in w.held) implies result == w
+  ensures all(s in w.next..result.next, s in w.held + [seq])
+  ensures result.next not in w.held + [seq]
+  ensures all(x in w.held + [seq], x < result.next or x in result.held)
+  ensures all(x in result.held, x in w.held + [seq])
+  when seq < w.next or seq in w.held => w
+  when seq >= w.next and seq not in w.held => drain(w.next, w.held + [seq])
+
+// Delivers held packets for as long as the next expected one is there.
+fn drain(next: Int, held: List<Int>) -> Window
+  requires unique(held)
+  requires all(x in held, x > next - 1)
+  ensures result.next >= next
+  ensures all(s in next..result.next, s in held)
+  ensures result.next not in held
+  ensures all(x in held, x < result.next or x in result.held)
+  ensures all(x in result.held, x in held)
+  when next in held => drain(next + 1, remove(held, next))
+  when next not in held => Raw { next = next, held = held }
+
+example main(Raw { next = 0, held = [] }, 0) == Raw { next = 1, held = [] }
+example main(Raw { next = 0, held = [] }, 2) == Raw { next = 0, held = [2] }
+example main(Raw { next = 0, held = [2] }, 1) == Raw { next = 0, held = [2, 1] }
+example main(Raw { next = 0, held = [2, 1] }, 0) == Raw { next = 3, held = [] }
+example main(Raw { next = 0, held = [2, 1, 4] }, 0) == Raw { next = 3, held = [4] }
+example main(Raw { next = 5, held = [7] }, 3) == Raw { next = 5, held = [7] }
+example main(Raw { next = 5, held = [7] }, 7) == Raw { next = 5, held = [7] }
+example main(Raw { next = 5, held = [7, 9] }, 6) == Raw { next = 5, held = [7, 9, 6] }
+example main(Raw { next = 5, held = [7, 9, 6] }, 5) == Raw { next = 8, held = [9] }
+example not sound(Raw { next = 5, held = [5] })
+example not sound(Raw { next = 5, held = [7, 7] })
+example remove([4, 2, 4], 4) == [2, 4]

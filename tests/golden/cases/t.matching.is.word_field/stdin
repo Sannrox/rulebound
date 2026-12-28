@@ -1,0 +1,3 @@
+type R = { is: Int }
+fn main(r: R) -> Int
+  when true => r.is

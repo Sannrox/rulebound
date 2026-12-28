@@ -1,0 +1,9 @@
+checked: examples: 14 passed
+checked: cases rem: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases leap: 43 tried, 43 admitted. 43 admitted inputs passed out of 43 generated
+checked: cases days_in: 464 tried, 464 admitted. 464 admitted inputs passed out of 464 generated
+checked: cases valid: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases year_length: 43 tried, 43 admitted. 43 admitted inputs passed out of 43 generated
+checked: cases days_before: 419 tried, 419 admitted. 419 admitted inputs passed out of 419 generated
+checked: cases day_of_year: 530 tried, 267 admitted. 267 admitted inputs passed out of 530 generated
+checked: cases main: 767 tried, 426 admitted. 426 admitted inputs passed out of 767 generated

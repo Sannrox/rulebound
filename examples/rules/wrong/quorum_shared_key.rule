@@ -1,0 +1,71 @@
+// Wrong on purpose. It claims that one more approval never hurts, without saying that every key belongs to one person.
+// The counting is that of quorum.rule. An approval with a shared key can come first and block two others.
+// A rule asks for a number of different people. One person with two keys counts once.
+type Needed = Int where self > 0
+// Without groups anybody trusted may approve. With groups the person must be in one of them.
+type Rule = { needed: Needed, groups: List<Int>, exclude_requester: Bool }
+// An automatic approval comes from a policy and not from a person at a keyboard.
+type Approval = { key: Int, person: Int, groups: List<Int>, automatic: Bool }
+// When the rule leaves the requester out and the requester is unknown, nobody is left out. The host has to refuse that case.
+type Requester = Unknown | Known(Int)
+type Tally = { counted: List<Approval>, missing: Int }
+
+fn is_requester(q: Requester, person: Int) -> Bool
+  match q
+    Unknown => false
+    Known(p) => p == person
+
+fn in_groups(r: Rule, a: Approval) -> Bool
+  when true => len(r.groups) == 0 or any(g in a.groups, g in r.groups)
+
+// May this approval count at all?
+fn eligible(r: Rule, a: Approval, q: Requester) -> Bool
+  when true => not (r.needed > 1 and a.automatic)
+    and not (r.exclude_requester and is_requester(q, a.person))
+    and in_groups(r, a)
+
+fn taken(counted: List<Approval>, a: Approval) -> Bool
+  when true => any(c in counted, c.key == a.key or c.person == a.person)
+
+fn all_different(xs: List<Approval>) -> Bool
+  when true => all(i in 0..len(xs), all(j in 0..i, xs[i].key != xs[j].key and xs[i].person != xs[j].person))
+
+fn main(r: Rule, approvals: List<Approval>, q: Requester) -> Tally
+  // Every approval that counts was given, may count, and is from another person and key than the others.
+  ensures all(c in result.counted, c in approvals and eligible(r, c, q))
+  ensures all_different(result.counted)
+  ensures r.needed > 1 implies all(c in result.counted, not c.automatic)
+  ensures r.exclude_requester implies all(c in result.counted, q != Known(c.person))
+  ensures len(r.groups) > 0 implies all(c in result.counted, any(g in c.groups, g in r.groups))
+  ensures result.missing == r.needed - len(result.counted) and result.missing >= 0
+  // A refusal is honest: whoever may count is already counted, by key or by person.
+  ensures result.missing > 0 implies all(a in approvals, eligible(r, a, q) implies taken(result.counted, a))
+  match collect(r, approvals, q, [])
+    counted => Tally { counted = counted, missing = r.needed - len(counted) }
+
+fn add(counted: List<Approval>, a: Approval) -> List<Approval>
+  requires all_different(counted) and not taken(counted, a)
+  ensures all_different(result) and len(result) == len(counted) + 1
+  ensures all(c in result, c in counted or c == a)
+  ensures all(c in counted, c in result) and a in result
+  when true => counted + [a]
+
+fn collect(r: Rule, left: List<Approval>, q: Requester, counted: List<Approval>) -> List<Approval>
+  requires len(counted) <= r.needed and all_different(counted)
+  requires all(c in counted, eligible(r, c, q))
+  ensures len(result) <= r.needed and all_different(result)
+  ensures all(c in result, eligible(r, c, q) and (c in counted or c in left))
+  ensures all(c in counted, c in result)
+  ensures len(result) < r.needed implies all(a in left, eligible(r, a, q) implies taken(result, a))
+  when len(left) == 0 or len(counted) == r.needed => counted
+  when len(left) > 0 and len(counted) < r.needed =>
+    when eligible(r, left[0], q) and not taken(counted, left[0]) => collect(r, left[1:], q, add(counted, left[0]))
+    when not eligible(r, left[0], q) or taken(counted, left[0]) => collect(r, left[1:], q, counted)
+
+fn more_never_hurts(r: Rule, before: List<Approval>, one_more: Approval, q: Requester) -> Bool
+  requires main(r, before, q).missing == 0
+  ensures result
+  when true => main(r, [one_more] + before, q).missing == 0
+
+// The new approval has the key of the first and the person of the second, so neither of them counts any more.
+example more_never_hurts(Rule { needed = 2, groups = [], exclude_requester = false }, [Approval { key = 1, person = 2, groups = [], automatic = false }, Approval { key = 2, person = 1, groups = [], automatic = false }], Approval { key = 1, person = 1, groups = [], automatic = false }, Unknown)

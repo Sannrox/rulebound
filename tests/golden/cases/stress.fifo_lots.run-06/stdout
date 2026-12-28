@@ -1,0 +1,1 @@
+Picked(Taken { picks = [Pick { id = 3, qty = 1 }], rest = [Lot { id = 3, qty = 1 }, Lot { id = 3, qty = 1 }] })

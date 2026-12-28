@@ -1,0 +1,18 @@
+checked: examples: 9 passed
+checked: cases settle_time: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases max_attempts: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases doubt: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases rejected: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases clears: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases outcome_after: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases learn: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases learn_all: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases learn_label: 330 tried, 330 admitted. 330 admitted inputs passed out of 330 generated
+checked: cases learned: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases settled_at: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases right: 1378 tried, 1378 admitted. 1378 admitted inputs passed out of 1378 generated
+checked: cases main: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases next: 1300 tried, 1300 admitted. 1300 admitted inputs passed out of 1300 generated. 1 of 7 rows not taken: line 106
+checked: cases no_second_booking: 1000 tried, 462 admitted. 462 admitted inputs passed out of 1000 generated
+checked: cases restart_does_not_book: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases label_kept: 1000 tried, 359 admitted. 359 admitted inputs passed out of 1000 generated

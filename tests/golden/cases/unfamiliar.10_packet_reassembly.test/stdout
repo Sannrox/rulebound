@@ -1,0 +1,10 @@
+checked: examples: 12 passed
+checked: cases unique: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases all_above: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases sound: 231 tried, 231 admitted. 231 admitted inputs passed out of 231 generated
+checked: cases all_present: 500 tried, 277 admitted. 277 admitted inputs passed out of 500 generated
+checked: cases kept: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases subset: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases remove: 300 tried, 51 admitted. 51 admitted inputs passed out of 300 generated
+checked: cases main: 757 tried, 429 admitted. 429 admitted inputs passed out of 757 generated
+checked: cases drain: 661 tried, 312 admitted. 312 admitted inputs passed out of 661 generated

@@ -1,0 +1,4 @@
+fn main(n: Int) -> Int
+  when n > 0 =>
+    match n
+  when n <= 0 => 0

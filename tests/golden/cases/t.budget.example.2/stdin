@@ -1,0 +1,11 @@
+// The chain of doublings in an example: `check` ends in the step budget.
+fn grow(n: Int, xs: List<Int>) -> Int
+  requires n >= 0
+  when n == 0 => len(xs)
+  when n > 0 => grow(n - 1, xs + xs)
+
+fn main(n: Int) -> Int
+  when true => n
+
+example grow(10, [1]) == 1024
+example grow(19, [1]) > 0

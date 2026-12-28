@@ -1,0 +1,3 @@
+emit
+examples/variants/lift_next_stop.rule
+--json

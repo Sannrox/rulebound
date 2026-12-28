@@ -1,0 +1,3 @@
+fn main(b: Bool) -> Bool
+  when true => not b
+type Tok = Open(Int) | Close(Int) | Text

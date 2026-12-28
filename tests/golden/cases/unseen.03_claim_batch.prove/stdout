@@ -1,0 +1,144 @@
+checked: examples: 7 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Cents refinement predicate is defined (line 2): verified for admitted inputs
+proved: Percent refinement predicate is defined (line 3): verified for admitted inputs
+proved: Plan refinement predicate is defined (line 4): verified for admitted inputs
+proved: Year refinement predicate is defined (line 5): verified for admitted inputs
+proved: Split refinement predicate is defined (line 6): verified for admitted inputs
+proved: Bill refinement predicate is defined (line 7): verified for admitted inputs
+proved: Line refinement predicate is defined (line 8): verified for admitted inputs
+proved: Run refinement predicate is defined (line 9): verified for admitted inputs
+proved: sound reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: sound callers pass a valid plan (line 11): verified for admitted inputs
+proved: sound callers pass a valid year (line 11): verified for admitted inputs
+proved: sound guard of row 1 is defined (line 12): verified for admitted inputs
+proved: sound every valid input hits a row (line 11): verified for admitted inputs
+proved: open_deductible reads, slices and calls are defined (line 16): verified for admitted inputs
+proved: open_deductible callers pass a valid plan (line 16): verified for admitted inputs
+proved: open_deductible callers pass a valid year (line 16): verified for admitted inputs
+proved: open_deductible callers pass a valid bill (line 16): verified for admitted inputs
+proved: open_deductible guard of row 1 is defined (line 17): verified for admitted inputs
+proved: open_deductible every valid input hits a row (line 16): verified for admitted inputs
+proved: owed reads, slices and calls are defined (line 20): verified for admitted inputs
+proved: owed callers pass a valid plan (line 20): verified for admitted inputs
+proved: owed callers pass a valid year (line 20): verified for admitted inputs
+proved: owed callers pass a valid bill (line 20): verified for admitted inputs
+proved: owed guard of row 1 is defined (line 21): verified for admitted inputs
+proved: owed every valid input hits a row (line 20): verified for admitted inputs
+proved: member_share reads, slices and calls are defined (line 24): verified for admitted inputs
+proved: member_share callers pass a valid plan (line 24): verified for admitted inputs
+proved: member_share callers pass a valid year (line 24): verified for admitted inputs
+proved: member_share callers pass a valid bill (line 24): verified for admitted inputs
+proved: member_share guard of row 1 is defined (line 25): verified for admitted inputs
+proved: member_share every valid input hits a row (line 24): verified for admitted inputs
+proved: split reads, slices and calls are defined (line 27): verified for admitted inputs
+proved: split callers pass a valid plan (line 27): verified for admitted inputs
+proved: split callers pass a valid year (line 27): verified for admitted inputs
+proved: split callers pass a valid bill (line 27): verified for admitted inputs
+proved: split callers establish requires clause 1 (line 28): verified for admitted inputs
+proved: split result satisfies the return type (line 27): verified for admitted inputs
+proved: split ensures clause 1 (line 29): verified for admitted inputs
+proved: split ensures clause 2 (line 30): verified for admitted inputs
+proved: split ensures clause 3 (line 31): verified for admitted inputs
+proved: split ensures clause 4 (line 32): verified for admitted inputs
+proved: split guard of row 1 is defined (line 33): verified for admitted inputs
+proved: split value built here satisfies its type (line 36): verified for admitted inputs
+proved: split value built here satisfies its type (line 33): verified for admitted inputs
+proved: split every valid input hits a row (line 27): verified for admitted inputs
+proved: paid_by_member termination (line 40): verified for admitted inputs
+proved: paid_by_member reads, slices and calls are defined (line 40): verified for admitted inputs
+proved: paid_by_member callers pass a valid lines (line 40): verified for admitted inputs
+proved: paid_by_member guard of row 1 is defined (line 41): verified for admitted inputs
+proved: paid_by_member guard of row 2 is defined (line 42): verified for admitted inputs
+proved: paid_by_member first element of lines is valid (checked hint) (line 40): verified for admitted inputs
+proved: paid_by_member every valid input hits a row (line 40): verified for admitted inputs
+proved: paid_by_member rows 1 and 2 never both hit (line 42): verified for admitted inputs
+proved: paid_by_member head and tail decomposition of lines (checked hint) (line 40): verified for admitted inputs
+proved: matches reads, slices and calls are defined (line 45): verified for admitted inputs
+proved: matches callers pass a valid bills (line 45): verified for admitted inputs
+proved: matches callers pass a valid lines (line 45): verified for admitted inputs
+proved: matches guard of row 1 is defined (line 46): verified for admitted inputs
+proved: matches element satisfies its type (line 47): verified for admitted inputs
+proved: matches element satisfies its type (line 47): verified for admitted inputs
+proved: matches element satisfies its type (line 48): verified for admitted inputs
+proved: matches element satisfies its type (line 48): verified for admitted inputs
+proved: matches element satisfies its type (line 48): verified for admitted inputs
+proved: matches first element of bills is valid (checked hint) (line 45): verified for admitted inputs
+proved: matches first element of lines is valid (checked hint) (line 45): verified for admitted inputs
+proved: matches every valid input hits a row (line 45): verified for admitted inputs
+proved: once_each reads, slices and calls are defined (line 51): verified for admitted inputs
+proved: once_each callers pass a valid bills (line 51): verified for admitted inputs
+proved: once_each guard of row 1 is defined (line 52): verified for admitted inputs
+proved: once_each element satisfies its type (line 52): verified for admitted inputs
+proved: once_each element satisfies its type (line 52): verified for admitted inputs
+proved: once_each first element of bills is valid (checked hint) (line 51): verified for admitted inputs
+proved: once_each every valid input hits a row (line 51): verified for admitted inputs
+proved: main termination (line 54): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 54): verified for admitted inputs
+proved: main callers pass a valid plan (line 54): verified for admitted inputs
+proved: main callers pass a valid year (line 54): verified for admitted inputs
+proved: main callers pass a valid bills (line 54): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 55): verified for admitted inputs
+proved: main callers establish requires clause 2 (line 56): verified for admitted inputs
+proved: main result satisfies the return type (line 54): verified for admitted inputs
+proved: main ensures clause 1 (line 57): verified for admitted inputs
+proved: main ensures clause 2 (line 58): verified for admitted inputs
+proved: main ensures clause 3 (line 59): verified for admitted inputs
+proved: main guard of row 1 is defined (line 60): verified for admitted inputs
+proved: main value built here satisfies its type (line 60): verified for admitted inputs
+proved: main guard of row 2 is defined (line 61): verified for admitted inputs
+proved: main first element of bills is valid (checked hint) (line 54): verified for admitted inputs
+proved: main every valid input hits a row (line 54): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 61): verified for admitted inputs
+proved: main head and tail decomposition of bills (checked hint) (line 54): verified for admitted inputs
+proved: join reads, slices and calls are defined (line 64): verified for admitted inputs
+proved: join callers pass a valid b (line 64): verified for admitted inputs
+proved: join callers pass a valid s (line 64): verified for admitted inputs
+proved: join callers pass a valid rest (line 64): verified for admitted inputs
+proved: join result satisfies the return type (line 64): verified for admitted inputs
+proved: join guard of row 1 is defined (line 65): verified for admitted inputs
+proved: join value built here satisfies its type (line 65): verified for admitted inputs
+proved: join value built here satisfies its type (line 65): verified for admitted inputs
+proved: join every valid input hits a row (line 64): verified for admitted inputs
+proved: agrees_with_split reads, slices and calls are defined (line 68): verified for admitted inputs
+proved: agrees_with_split callers pass a valid plan (line 68): verified for admitted inputs
+proved: agrees_with_split callers pass a valid year (line 68): verified for admitted inputs
+proved: agrees_with_split callers pass a valid bills (line 68): verified for admitted inputs
+proved: agrees_with_split callers establish requires clause 1 (line 69): verified for admitted inputs
+proved: agrees_with_split callers establish requires clause 2 (line 70): verified for admitted inputs
+proved: agrees_with_split ensures clause 1 (line 71): verified for admitted inputs
+proved: agrees_with_split guard of row 1 is defined (line 72): verified for admitted inputs
+proved: agrees_with_split first element of bills is valid (checked hint) (line 68): verified for admitted inputs
+proved: agrees_with_split every valid input hits a row (line 68): verified for admitted inputs
+proved: agrees_with_split head and tail decomposition of bills (checked hint) (line 68): verified for admitted inputs
+proved: cut_does_not_matter termination (line 77): verified for admitted inputs
+proved: cut_does_not_matter reads, slices and calls are defined (line 77): verified for admitted inputs
+proved: cut_does_not_matter callers pass a valid plan (line 77): verified for admitted inputs
+proved: cut_does_not_matter callers pass a valid year (line 77): verified for admitted inputs
+proved: cut_does_not_matter callers pass a valid early (line 77): verified for admitted inputs
+proved: cut_does_not_matter callers pass a valid late (line 77): verified for admitted inputs
+proved: cut_does_not_matter callers establish requires clause 1 (line 78): verified for admitted inputs
+proved: cut_does_not_matter callers establish requires clause 2 (line 79): verified for admitted inputs
+proved: cut_does_not_matter ensures clause 1 (line 80): verified for admitted inputs
+proved: cut_does_not_matter guard of row 1 is defined (line 81): verified for admitted inputs
+proved: cut_does_not_matter value built here satisfies its type (line 81): verified for admitted inputs
+proved: cut_does_not_matter value built here satisfies its type (line 83): verified for admitted inputs
+proved: cut_does_not_matter guard of row 2 is defined (line 86): verified for admitted inputs
+proved: cut_does_not_matter value built here satisfies its type (line 88): verified for admitted inputs
+proved: cut_does_not_matter first element of early is valid (checked hint) (line 77): verified for admitted inputs
+proved: cut_does_not_matter first element of late is valid (checked hint) (line 77): verified for admitted inputs
+proved: cut_does_not_matter every valid input hits a row (line 77): verified for admitted inputs
+proved: cut_does_not_matter rows 1 and 2 never both hit (line 86): verified for admitted inputs
+proved: cut_does_not_matter head and tail decomposition of early (checked hint) (line 77): verified for admitted inputs
+checked: witness sound: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness open_deductible: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness owed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness member_share: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness split: 500 tried, 107 admitted. 107 admitted inputs passed out of 500 generated
+checked: witness paid_by_member: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness matches: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness once_each: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 500 tried, 58 admitted. 58 admitted inputs passed out of 500 generated
+checked: witness join: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness agrees_with_split: 500 tried, 41 admitted. 41 admitted inputs passed out of 500 generated
+checked: witness cut_does_not_matter: 500 tried, 49 admitted. 49 admitted inputs passed out of 500 generated

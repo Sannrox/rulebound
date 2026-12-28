@@ -1,0 +1,79 @@
+checked: examples: 7 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Policy refinement predicate is defined (line 3): verified for admitted inputs
+proved: Days refinement predicate is defined (line 5): verified for admitted inputs
+proved: filing_days reads, slices and calls are defined (line 9): verified for admitted inputs
+proved: filing_days guard of row 1 is defined (line 10): verified for admitted inputs
+proved: filing_days every valid input hits a row (line 9): verified for admitted inputs
+proved: in_force reads, slices and calls are defined (line 12): verified for admitted inputs
+proved: in_force callers pass a valid p (line 12): verified for admitted inputs
+proved: in_force guard of row 1 is defined (line 13): verified for admitted inputs
+proved: in_force every valid input hits a row (line 12): verified for admitted inputs
+proved: waited reads, slices and calls are defined (line 16): verified for admitted inputs
+proved: waited callers pass a valid p (line 16): verified for admitted inputs
+proved: waited guard of row 1 is defined (line 17): verified for admitted inputs
+proved: waited every valid input hits a row (line 16): verified for admitted inputs
+proved: in_time reads, slices and calls are defined (line 19): verified for admitted inputs
+proved: in_time guard of row 1 is defined (line 20): verified for admitted inputs
+proved: in_time every valid input hits a row (line 19): verified for admitted inputs
+proved: entitled reads, slices and calls are defined (line 22): verified for admitted inputs
+proved: entitled callers pass a valid p (line 22): verified for admitted inputs
+proved: entitled guard of row 1 is defined (line 23): verified for admitted inputs
+proved: entitled every valid input hits a row (line 22): verified for admitted inputs
+proved: justified reads, slices and calls are defined (line 27): verified for admitted inputs
+proved: justified callers pass a valid p (line 27): verified for admitted inputs
+proved: justified match subject 1 is defined (line 28): verified for admitted inputs
+proved: justified patterns of row 1 are defined (line 29): verified for admitted inputs
+proved: justified patterns of row 2 are defined (line 30): verified for admitted inputs
+proved: justified patterns of row 3 are defined (line 31): verified for admitted inputs
+proved: justified patterns of row 4 are defined (line 32): verified for admitted inputs
+proved: justified patterns of row 5 are defined (line 33): verified for admitted inputs
+proved: justified every valid input hits a row (line 27): verified for admitted inputs
+proved: justified rows 1 and 2 never both hit (line 30): verified for admitted inputs
+proved: justified rows 1 and 3 never both hit (line 31): verified for admitted inputs
+proved: justified rows 2 and 3 never both hit (line 31): verified for admitted inputs
+proved: justified rows 1 and 4 never both hit (line 32): verified for admitted inputs
+proved: justified rows 2 and 4 never both hit (line 32): verified for admitted inputs
+proved: justified rows 3 and 4 never both hit (line 32): verified for admitted inputs
+proved: justified rows 1 and 5 never both hit (line 33): verified for admitted inputs
+proved: justified rows 2 and 5 never both hit (line 33): verified for admitted inputs
+proved: justified rows 3 and 5 never both hit (line 33): verified for admitted inputs
+proved: justified rows 4 and 5 never both hit (line 33): verified for admitted inputs
+proved: honest reads, slices and calls are defined (line 35): verified for admitted inputs
+proved: honest callers pass a valid p (line 35): verified for admitted inputs
+proved: honest match subject 1 is defined (line 36): verified for admitted inputs
+proved: honest patterns of row 1 are defined (line 37): verified for admitted inputs
+proved: honest patterns of row 2 are defined (line 38): verified for admitted inputs
+proved: honest every valid input hits a row (line 35): verified for admitted inputs
+proved: honest rows 1 and 2 never both hit (line 38): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 40): verified for admitted inputs
+proved: main callers pass a valid p (line 40): verified for admitted inputs
+proved: main ensures clause 1 (line 41): verified for admitted inputs
+proved: main ensures clause 2 (line 42): verified for admitted inputs
+proved: main ensures clause 3 (line 44): verified for admitted inputs
+proved: main guard of row 1 is defined (line 45): verified for admitted inputs
+proved: main guard of row 2 is defined (line 46): verified for admitted inputs
+proved: main guard of row 1 in the body at line 47 is defined (line 47): verified for admitted inputs
+proved: main guard of row 2 in the body at line 47 is defined (line 48): verified for admitted inputs
+proved: main guard of row 3 in the body at line 47 is defined (line 49): verified for admitted inputs
+proved: main guard of row 1 in the body at line 50 is defined (line 50): verified for admitted inputs
+proved: main guard of row 2 in the body at line 50 is defined (line 51): verified for admitted inputs
+proved: main guard of row 3 in the body at line 50 is defined (line 52): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 50 (line 50): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 50 never both hit (line 51): verified for admitted inputs
+proved: main rows 1 and 3 in the body at line 50 never both hit (line 52): verified for admitted inputs
+proved: main rows 2 and 3 in the body at line 50 never both hit (line 52): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 47 (line 47): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 47 never both hit (line 48): verified for admitted inputs
+proved: main rows 1 and 3 in the body at line 47 never both hit (line 49): verified for admitted inputs
+proved: main rows 2 and 3 in the body at line 47 never both hit (line 49): verified for admitted inputs
+proved: main every valid input hits a row (line 40): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 46): verified for admitted inputs
+checked: witness filing_days: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: witness in_force: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness waited: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness in_time: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness entitled: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness justified: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness honest: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

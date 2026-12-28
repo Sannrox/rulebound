@@ -1,0 +1,11 @@
+type Cents = Int where self >= 0
+type Amount = Int where self > 0
+type Account = { id: Int, balance: Cents }
+type Outcome = Ok(Account) | Insufficient
+
+fn main(a: Account, n: Amount) -> Outcome
+  ensures (result == Insufficient) == (n > a.balance)
+  ensures n <= a.balance implies result == Ok(a with balance = a.balance - n)
+  when n >= a.balance => Insufficient
+  when n <= a.balance => Ok(a with balance = a.balance - n)
+

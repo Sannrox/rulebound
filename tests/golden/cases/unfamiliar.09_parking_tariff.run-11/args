@@ -1,0 +1,4 @@
+run
+examples/unfamiliar/09_parking_tariff.rule
+Tariff { grace = 0, hourly = 100, cap = 100 }
+1

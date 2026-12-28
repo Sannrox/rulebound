@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Held(7, 2, 700)
+Confirm(7, 1)
+450

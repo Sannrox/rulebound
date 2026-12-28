@@ -1,0 +1,200 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Plan = C_Plan(d_deductible: int, d_coinsurance: int, d_out_max: int)
+datatype T_Year = C_Year(d_met: int, d_spent: int)
+datatype T_Split = C_Split(d_member: int, d_insurer: int, d_year: T_Year)
+datatype T_Bill = C_Bill(d_claim: int, d_amount: int)
+datatype T_Line = C_Line(d_claim: int, d_member: int, d_insurer: int)
+datatype T_Run = C_Run(d_lines: seq<T_Line>, d_year: T_Year)
+/*@Cents*/ /*#1*/ ghost predicate V_Cents(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Percent*/ /*#2*/ ghost predicate V_Percent(v_self: int)
+{
+  ((0 <= v_self) && (v_self <= 100))
+}
+/*@Plan*/ /*#3*/ ghost predicate V_Plan(v: T_Plan)
+{
+  V_Cents(v.d_deductible) && V_Percent(v.d_coinsurance) && V_Cents(v.d_out_max)
+}
+/*@Year*/ /*#4*/ ghost predicate V_Year(v: T_Year)
+{
+  V_Cents(v.d_met) && V_Cents(v.d_spent)
+}
+/*@Split*/ /*#5*/ ghost predicate V_Split(v: T_Split)
+{
+  V_Cents(v.d_member) && V_Cents(v.d_insurer) && V_Year(v.d_year)
+}
+/*@Bill*/ /*#6*/ ghost predicate V_Bill(v: T_Bill)
+{
+  V_Cents(v.d_amount)
+}
+/*@Line*/ /*#7*/ ghost predicate V_Line(v: T_Line)
+{
+  V_Cents(v.d_member) && V_Cents(v.d_insurer)
+}
+/*@Run*/ /*#8*/ ghost predicate V_Run(v: T_Run)
+{
+  (forall i1: int :: 0 <= i1 < |v.d_lines| ==> V_Line(v.d_lines[i1])) && V_Year(v.d_year)
+}
+/*@sound*/ /*#9*/  ghost function f_sound(v_plan: T_Plan, v_year: T_Year): (v_result: bool)
+  /*#10*/ requires V_Plan(v_plan)
+  /*#11*/ requires V_Year(v_year)
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  (((((v_plan.d_deductible <= v_plan.d_out_max) && (v_year.d_met <= v_plan.d_deductible)) && (v_year.d_met <= v_year.d_spent)) && (v_year.d_spent <= v_plan.d_out_max)) && ((v_year.d_met < v_plan.d_deductible) ==> (v_year.d_spent == v_year.d_met)))
+}
+/*@open_deductible*/ /*#14*/  ghost function f_open_deductible(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#15*/ requires V_Plan(v_plan)
+  /*#16*/ requires V_Year(v_year)
+  /*#17*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  (if (v_bill <= (v_plan.d_deductible - v_year.d_met)) then v_bill else (v_plan.d_deductible - v_year.d_met))
+}
+/*@owed*/ /*#20*/  ghost function f_owed(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#21*/ requires V_Plan(v_plan)
+  /*#22*/ requires V_Year(v_year)
+  /*#23*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#24*/
+  assert g0; /*#25*/
+  (f_open_deductible(v_plan, v_year, v_bill) + (((v_bill - f_open_deductible(v_plan, v_year, v_bill)) * v_plan.d_coinsurance) / 100))
+}
+/*@member_share*/ /*#26*/  ghost function f_member_share(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#27*/ requires V_Plan(v_plan)
+  /*#28*/ requires V_Year(v_year)
+  /*#29*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#30*/
+  assert g0; /*#31*/
+  (if (f_owed(v_plan, v_year, v_bill) <= (v_plan.d_out_max - v_year.d_spent)) then f_owed(v_plan, v_year, v_bill) else (v_plan.d_out_max - v_year.d_spent))
+}
+/*@split*/ /*#32*/  ghost function f_split(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: T_Split)
+  /*#33*/ requires V_Plan(v_plan)
+  /*#34*/ requires V_Year(v_year)
+  /*#35*/ requires V_Cents(v_bill)
+  /*#36*/ requires f_sound(v_plan, v_year)
+  /*#37*/ ensures V_Split(v_result)
+  /*#38*/ ensures ((v_result.d_member + v_result.d_insurer) == v_bill)
+  /*#39*/ ensures (v_result.d_member == f_member_share(v_plan, v_year, v_bill))
+  /*#40*/ ensures (v_result.d_year.d_spent == (v_year.d_spent + v_result.d_member))
+  /*#41*/ ensures f_sound(v_plan, v_result.d_year)
+{
+  var g0 := true; /*#42*/
+  assert g0; /*#45*/
+  (var c3 := C_Split(f_member_share(v_plan, v_year, v_bill), (v_bill - f_member_share(v_plan, v_year, v_bill)), (var c2 := C_Year((v_year.d_met + f_open_deductible(v_plan, v_year, v_bill)), (v_year.d_spent + f_member_share(v_plan, v_year, v_bill))); assert V_Year(c2); /*#43*/ c2)); assert V_Split(c3); /*#44*/ c3)
+}
+/*@paid_by_member*/ /*#47*/  ghost function f_paid_by_member(v_lines: seq<T_Line>): (v_result: int)
+  /*#48*/ requires (forall i4: int :: 0 <= i4 < |v_lines| ==> V_Line(v_lines[i4]))
+  /*#46*/ decreases |v_lines|
+{
+  assert |v_lines| > 0 ==> V_Line(v_lines[0]); /*#51*/
+  var g0 := (|v_lines| == 0); /*#49*/
+  var g1 := (|v_lines| > 0); /*#50*/
+  assert g0 || g1; /*#52*/
+  assert !(g0 && g1); /*#53*/
+  assert |v_lines| > 0 ==> v_lines == [v_lines[0]] + v_lines[1..]; /*#54*/
+  if g0 then 0 else
+  (v_lines[0].d_member + f_paid_by_member(v_lines[1..]))
+}
+/*@matches*/ /*#55*/  ghost function f_matches(v_bills: seq<T_Bill>, v_lines: seq<T_Line>): (v_result: bool)
+  /*#56*/ requires (forall i5: int :: 0 <= i5 < |v_bills| ==> V_Bill(v_bills[i5]))
+  /*#57*/ requires (forall i6: int :: 0 <= i6 < |v_lines| ==> V_Line(v_lines[i6]))
+{
+  assert |v_bills| > 0 ==> V_Bill(v_bills[0]); /*#64*/
+  assert |v_lines| > 0 ==> V_Line(v_lines[0]); /*#65*/
+  var g0 := true; /*#58*/
+  assert g0; /*#66*/
+  ((|v_lines| == |v_bills|) && (forall v_i: int :: 0 <= v_i < |v_bills| ==> (((v_i < |v_lines|) && ((var c7 := v_lines[v_i]; assert V_Line(c7); /*#59*/ c7).d_claim == (var c8 := v_bills[v_i]; assert V_Bill(c8); /*#60*/ c8).d_claim)) && (((var c9 := v_lines[v_i]; assert V_Line(c9); /*#61*/ c9).d_member + (var c10 := v_lines[v_i]; assert V_Line(c10); /*#62*/ c10).d_insurer) == (var c11 := v_bills[v_i]; assert V_Bill(c11); /*#63*/ c11).d_amount))))
+}
+/*@once_each*/ /*#67*/  ghost function f_once_each(v_bills: seq<T_Bill>): (v_result: bool)
+  /*#68*/ requires (forall i12: int :: 0 <= i12 < |v_bills| ==> V_Bill(v_bills[i12]))
+{
+  assert |v_bills| > 0 ==> V_Bill(v_bills[0]); /*#72*/
+  var g0 := true; /*#69*/
+  assert g0; /*#73*/
+  (forall v_i: int :: 0 <= v_i < |v_bills| ==> (forall v_j: int :: 0 <= v_j < v_i ==> ((var c13 := v_bills[v_i]; assert V_Bill(c13); /*#70*/ c13).d_claim != (var c14 := v_bills[v_j]; assert V_Bill(c14); /*#71*/ c14).d_claim)))
+}
+/*@main*/ /*#75*/  ghost function f_main(v_plan: T_Plan, v_year: T_Year, v_bills: seq<T_Bill>): (v_result: T_Run)
+  /*#76*/ requires V_Plan(v_plan)
+  /*#77*/ requires V_Year(v_year)
+  /*#78*/ requires (forall i15: int :: 0 <= i15 < |v_bills| ==> V_Bill(v_bills[i15]))
+  /*#79*/ requires f_sound(v_plan, v_year)
+  /*#80*/ requires f_once_each(v_bills)
+  /*#81*/ ensures V_Run(v_result)
+  /*#82*/ ensures f_matches(v_bills, v_result.d_lines)
+  /*#83*/ ensures (v_result.d_year.d_spent == (v_year.d_spent + f_paid_by_member(v_result.d_lines)))
+  /*#84*/ ensures f_sound(v_plan, v_result.d_year)
+  /*#74*/ decreases |v_bills|
+{
+  assert |v_bills| > 0 ==> V_Bill(v_bills[0]); /*#88*/
+  var g0 := (|v_bills| == 0); /*#85*/
+  var g1 := (|v_bills| > 0); /*#87*/
+  assert g0 || g1; /*#89*/
+  assert !(g0 && g1); /*#90*/
+  assert |v_bills| > 0 ==> v_bills == [v_bills[0]] + v_bills[1..]; /*#91*/
+  if g0 then (var c17 := C_Run((var nil16: seq<T_Line> := []; nil16), v_year); assert V_Run(c17); /*#86*/ c17) else
+  f_join(v_bills[0], f_split(v_plan, v_year, v_bills[0].d_amount), f_main(v_plan, f_split(v_plan, v_year, v_bills[0].d_amount).d_year, v_bills[1..]))
+}
+/*@join*/ /*#92*/  ghost function f_join(v_b: T_Bill, v_s: T_Split, v_rest: T_Run): (v_result: T_Run)
+  /*#93*/ requires V_Bill(v_b)
+  /*#94*/ requires V_Split(v_s)
+  /*#95*/ requires V_Run(v_rest)
+  /*#96*/ ensures V_Run(v_result)
+{
+  var g0 := true; /*#97*/
+  assert g0; /*#100*/
+  (var c19 := v_rest.(d_lines := ([(var c18 := C_Line(v_b.d_claim, v_s.d_member, v_s.d_insurer); assert V_Line(c18); /*#98*/ c18)] + v_rest.d_lines)); assert V_Run(c19); /*#99*/ c19)
+}
+/*@agrees_with_split*/ /*#101*/  ghost function f_agrees_with_split(v_plan: T_Plan, v_year: T_Year, v_bills: seq<T_Bill>): (v_result: bool)
+  /*#102*/ requires V_Plan(v_plan)
+  /*#103*/ requires V_Year(v_year)
+  /*#104*/ requires (forall i20: int :: 0 <= i20 < |v_bills| ==> V_Bill(v_bills[i20]))
+  /*#105*/ requires f_sound(v_plan, v_year)
+  /*#106*/ requires (f_once_each(v_bills) && (|v_bills| > 0))
+  /*#107*/ ensures v_result
+{
+  assert |v_bills| > 0 ==> V_Bill(v_bills[0]); /*#109*/
+  var g0 := true; /*#108*/
+  assert g0; /*#110*/
+  assert |v_bills| > 0 ==> v_bills == [v_bills[0]] + v_bills[1..]; /*#111*/
+  fact_agrees_with_split(v_plan, v_year, v_bills);
+  (((|f_main(v_plan, v_year, v_bills).d_lines| > 0) && (f_main(v_plan, v_year, v_bills).d_lines[0].d_member == f_split(v_plan, v_year, v_bills[0].d_amount).d_member)) && (f_main(v_plan, v_year, v_bills).d_year == f_main(v_plan, f_split(v_plan, v_year, v_bills[0].d_amount).d_year, v_bills[1..]).d_year))
+}
+/*@agrees_with_split*/ lemma fact_agrees_with_split(v_plan: T_Plan, v_year: T_Year, v_bills: seq<T_Bill>)
+  requires V_Plan(v_plan)
+  requires V_Year(v_year)
+  requires (forall i20: int :: 0 <= i20 < |v_bills| ==> V_Bill(v_bills[i20]))
+  requires f_sound(v_plan, v_year)
+  requires (f_once_each(v_bills) && (|v_bills| > 0))
+  /*#107*/ ensures (true ==> (((|f_main(v_plan, v_year, v_bills).d_lines| > 0) && (f_main(v_plan, v_year, v_bills).d_lines[0].d_member == f_split(v_plan, v_year, v_bills[0].d_amount).d_member)) && (f_main(v_plan, v_year, v_bills).d_year == f_main(v_plan, f_split(v_plan, v_year, v_bills[0].d_amount).d_year, v_bills[1..]).d_year)))
+{
+}
+/*@cut_does_not_matter*/ /*#113*/  ghost function f_cut_does_not_matter(v_plan: T_Plan, v_year: T_Year, v_early: seq<T_Bill>, v_late: seq<T_Bill>): (v_result: bool)
+  /*#114*/ requires V_Plan(v_plan)
+  /*#115*/ requires V_Year(v_year)
+  /*#116*/ requires (forall i21: int :: 0 <= i21 < |v_early| ==> V_Bill(v_early[i21]))
+  /*#117*/ requires (forall i22: int :: 0 <= i22 < |v_late| ==> V_Bill(v_late[i22]))
+  /*#118*/ requires f_sound(v_plan, v_year)
+  /*#119*/ requires ((f_once_each(v_early) && f_once_each(v_late)) && f_once_each((v_early + v_late)))
+  /*#120*/ ensures v_result
+  /*#112*/ decreases |v_early|
+{
+  assert |v_early| > 0 ==> V_Bill(v_early[0]); /*#126*/
+  assert |v_late| > 0 ==> V_Bill(v_late[0]); /*#127*/
+  var g0 := (|v_early| == 0); /*#121*/
+  var g1 := (|v_early| > 0); /*#124*/
+  assert g0 || g1; /*#128*/
+  assert !(g0 && g1); /*#129*/
+  assert |v_early| > 0 ==> v_early == [v_early[0]] + v_early[1..]; /*#130*/
+  if g0 then (((((v_early + v_late) == v_late) && (f_main(v_plan, v_year, v_early) == (var c24 := C_Run((var nil23: seq<T_Line> := []; nil23), v_year); assert V_Run(c24); /*#122*/ c24))) && (((var nil25: seq<T_Line> := []; nil25) + f_main(v_plan, v_year, v_late).d_lines) == f_main(v_plan, v_year, v_late).d_lines)) && (f_main(v_plan, v_year, (v_early + v_late)) == (var c26 := C_Run((f_main(v_plan, v_year, v_early).d_lines + f_main(v_plan, f_main(v_plan, v_year, v_early).d_year, v_late).d_lines), f_main(v_plan, f_main(v_plan, v_year, v_early).d_year, v_late).d_year); assert V_Run(c26); /*#123*/ c26))) else
+  (((((v_early + v_late)[0] == v_early[0]) && ((v_early + v_late)[1..] == (v_early[1..] + v_late))) && f_cut_does_not_matter(v_plan, f_split(v_plan, v_year, v_early[0].d_amount).d_year, v_early[1..], v_late)) && (f_main(v_plan, v_year, (v_early + v_late)) == (var c27 := C_Run((f_main(v_plan, v_year, v_early).d_lines + f_main(v_plan, f_main(v_plan, v_year, v_early).d_year, v_late).d_lines), f_main(v_plan, f_main(v_plan, v_year, v_early).d_year, v_late).d_year); assert V_Run(c27); /*#125*/ c27)))
+}

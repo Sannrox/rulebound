@@ -1,0 +1,7 @@
+// min and max give the backend no term, as + and - give none.
+fn main(n: Int) -> Bool
+  requires n >= 0
+  ensures result
+  when true => all(i in 0..n, min(i, n) == i)
+
+example main(0) and main(9)

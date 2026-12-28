@@ -1,0 +1,5 @@
+run
+examples/unseen/variants/08_job_lease.rule
+Job { version = 0, token = 0, max_claims = 2, phase = Waiting }
+Claim(7)
+100

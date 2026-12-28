@@ -1,0 +1,4 @@
+fn is(n: Int) -> Int
+  when true => n
+fn main(n: Int) -> Int
+  when true => is(n)

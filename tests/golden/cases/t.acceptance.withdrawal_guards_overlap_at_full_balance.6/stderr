@@ -1,0 +1,1 @@
+<stdin>:6:1: run definition: main(Account { id = 42, balance = 100 }, 100): 2 rows match, row 1 at line 9, row 2 at line 10, called from example 1 at line 12

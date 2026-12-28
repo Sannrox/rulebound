@@ -1,0 +1,46 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Page = C_Page(d_lines: seq<seq<int>>, d_width: int)
+/*@Word*/ /*#1*/ ghost predicate V_Word(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Line*/ /*#2*/ ghost predicate V_Line(v_self: seq<int>)
+{
+  (forall i1: int :: 0 <= i1 < |v_self| ==> V_Word(v_self[i1])) && (|v_self| > 0)
+}
+/*@Page*/ /*#3*/ ghost predicate V_Page(v: T_Page)
+{
+  (forall i2: int :: 0 <= i2 < |v.d_lines| ==> V_Line(v.d_lines[i2])) && V_Word(v.d_width)
+}
+/*@width*/ /*#5*/  ghost function f_width(v_line: seq<int>): (v_result: int)
+  /*#6*/ requires (forall i3: int :: 0 <= i3 < |v_line| ==> V_Word(v_line[i3]))
+  /*#4*/ decreases |v_line|
+{
+  assert |v_line| > 0 ==> V_Word(v_line[0]); /*#9*/
+  var g0 := (|v_line| == 0); /*#7*/
+  var g1 := (|v_line| > 0); /*#8*/
+  assert g0 || g1; /*#10*/
+  assert !(g0 && g1); /*#11*/
+  assert |v_line| > 0 ==> v_line == [v_line[0]] + v_line[1..]; /*#12*/
+  if g0 then 0 else
+  (v_line[0] + f_width(v_line[1..]))
+}
+/*@main*/ /*#13*/  ghost function f_main(v_page: T_Page, v_lines: seq<seq<int>>, v_xs: seq<int>, v_n: int): (v_result: bool)
+  /*#14*/ requires V_Page(v_page)
+  /*#15*/ requires (forall i4: int :: 0 <= i4 < |v_lines| ==> V_Line(v_lines[i4]))
+  /*#16*/ requires (0 <= v_n < (|v_xs| + 1))
+  /*#17*/ requires (!((|v_xs| + 1) <= v_n < (|v_xs| + 3)))
+  /*#18*/ requires (forall k5: int :: 0 <= k5 < |v_lines| ==> (assert V_Line(v_lines[k5]); /*#19*/ (f_width(v_lines[k5]) <= v_page.d_width)))
+  /*#20*/ requires (var list6 := v_page.d_lines; forall k7: int :: 0 <= k7 < |list6| ==> (assert V_Line(list6[k7]); /*#21*/ (var list8 := list6[k7]; (exists k9: int :: 0 <= k9 < |list8| && (assert V_Word(list8[k9]); /*#22*/ (list8[k9] == (var c10 := list6[k7][0]; assert V_Word(c10); /*#23*/ c10)))) || (exists v_word: int :: v_word in list8 && (assert V_Word(v_word); /*#24*/ (v_word == (var c11 := list6[k7][0]; assert V_Word(c11); /*#25*/ c11)))))))
+  /*#26*/ ensures (v_result ==> ((exists k12: int :: 0 <= k12 < |v_lines| && (assert V_Line(v_lines[k12]); /*#27*/ (f_width(v_lines[k12]) > v_n))) || (exists v_line: seq<int> :: v_line in v_lines && (assert V_Line(v_line); /*#28*/ (f_width(v_line) > v_n)))))
+{
+  assert |v_lines| > 0 ==> V_Line(v_lines[0]); /*#35*/
+  var g0 := true; /*#29*/
+  assert g0; /*#36*/
+  (((((exists k13: int :: 0 <= k13 < |v_lines| && (assert V_Line(v_lines[k13]); /*#30*/ (forall v_i: int :: 0 <= v_i < |v_lines[k13]| ==> (((var c14 := v_lines[k13][v_i]; assert V_Word(c14); /*#31*/ c14) + v_n) > v_page.d_width)))) || (exists v_line: seq<int> :: v_line in v_lines && (assert V_Line(v_line); /*#32*/ (forall v_i: int :: 0 <= v_i < |v_line| ==> (((var c15 := v_line[v_i]; assert V_Word(c15); /*#33*/ c15) + v_n) > v_page.d_width))))) && (var list16 := (v_xs[..v_n] + v_xs[v_n..|v_xs|]); forall k17: int :: 0 <= k17 < |list16| ==> (list16[k17] in v_xs))) && (forall v_x: int :: v_x in v_xs ==> (v_n >= 0))) && (exists v_i: int :: v_n <= v_i < |v_xs| && (v_xs[v_i] in (var c18 := v_lines[0]; assert V_Line(c18); /*#34*/ c18))))
+}

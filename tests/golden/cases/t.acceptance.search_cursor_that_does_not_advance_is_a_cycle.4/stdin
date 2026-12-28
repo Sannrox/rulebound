@@ -1,0 +1,22 @@
+type Position = Found(Int) | Missing
+
+fn valid(xs: List<Int>, target: Int, start: Int, p: Position) -> Bool
+  requires 0 <= start and start <= len(xs)
+  match p
+    Missing => target not in xs[start:]
+    Found(i) => start <= i and i < len(xs) and xs[i] == target
+
+fn main(xs: List<Int>, target: Int) -> Position
+  ensures valid(xs, target, 0, result)
+  when true => scan(xs, target, 0)
+
+fn scan(xs: List<Int>, target: Int, i: Int) -> Position
+  requires 0 <= i and i <= len(xs)
+  ensures valid(xs, target, i, result)
+  when i == len(xs) => Missing
+  when i < len(xs) and xs[i] == target => Found(i)
+  when i < len(xs) and xs[i] != target => scan(xs, target, i)
+
+example main([], 7) == Missing
+example main([4, 7], 7) == Found(1)
+example valid([7, 7], 7, 0, main([7, 7], 7))

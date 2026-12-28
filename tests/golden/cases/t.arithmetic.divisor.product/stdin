@@ -1,0 +1,5 @@
+// The divisor is a product.
+fn main(a: Int, b: Int, c: Int) -> Int
+  requires c > 0
+  when b * b == 1522756 => a % (c * -2)
+  when b * b != 1522756 => 0

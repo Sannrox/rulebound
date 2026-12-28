@@ -1,0 +1,3 @@
+check
+examples/stress/token_bucket.rule
+--json

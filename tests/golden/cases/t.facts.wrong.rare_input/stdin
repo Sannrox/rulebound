@@ -1,0 +1,12 @@
+// Wrong: the second half of the claim fails only at b = 10, where tri(b) is 55. The
+// witness search tries no such input.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn main(a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => tri(a) <= tri(b) and tri(b) != 55

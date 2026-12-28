@@ -1,0 +1,4 @@
+type X = Int where A(self) == A(self)
+type S = A(X) | B
+fn main(x: Int) -> Int
+  when true => x

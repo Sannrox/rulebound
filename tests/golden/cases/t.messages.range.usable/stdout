@@ -1,0 +1,51 @@
+checked: examples: 1 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: pick reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: pick ensures clause 1 (line 4): verified for admitted inputs
+proved: pick guard of row 1 is defined (line 5): verified for admitted inputs
+proved: pick every valid input hits a row (line 3): verified for admitted inputs
+proved: pair reads, slices and calls are defined (line 7): verified for admitted inputs
+proved: pair ensures clause 1 (line 8): verified for admitted inputs
+proved: pair guard of row 1 is defined (line 9): verified for admitted inputs
+proved: pair every valid input hits a row (line 7): verified for admitted inputs
+proved: inside reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: inside guard of row 1 is defined (line 12): verified for admitted inputs
+proved: inside every valid input hits a row (line 11): verified for admitted inputs
+proved: call reads, slices and calls are defined (line 16): verified for admitted inputs
+proved: call guard of row 1 is defined (line 17): verified for admitted inputs
+proved: call every valid input hits a row (line 16): verified for admitted inputs
+proved: second reads, slices and calls are defined (line 19): verified for admitted inputs
+proved: second guard of row 1 is defined (line 20): verified for admitted inputs
+proved: second every valid input hits a row (line 19): verified for admitted inputs
+proved: read reads, slices and calls are defined (line 22): verified for admitted inputs
+proved: read callers establish requires clause 1 (line 23): verified for admitted inputs
+proved: read guard of row 1 is defined (line 24): verified for admitted inputs
+proved: read every valid input hits a row (line 22): verified for admitted inputs
+proved: slice reads, slices and calls are defined (line 26): verified for admitted inputs
+proved: slice callers establish requires clause 1 (line 27): verified for admitted inputs
+proved: slice guard of row 1 is defined (line 28): verified for admitted inputs
+proved: slice every valid input hits a row (line 26): verified for admitted inputs
+proved: member reads, slices and calls are defined (line 30): verified for admitted inputs
+proved: member guard of row 1 is defined (line 31): verified for admitted inputs
+proved: member every valid input hits a row (line 30): verified for admitted inputs
+proved: built reads, slices and calls are defined (line 33): verified for admitted inputs
+proved: built guard of row 1 is defined (line 34): verified for admitted inputs
+proved: built every valid input hits a row (line 33): verified for admitted inputs
+proved: record reads, slices and calls are defined (line 36): verified for admitted inputs
+proved: record guard of row 1 is defined (line 37): verified for admitted inputs
+proved: record every valid input hits a row (line 36): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 39): verified for admitted inputs
+proved: main ensures clause 1 (line 40): verified for admitted inputs
+proved: main guard of row 1 is defined (line 41): verified for admitted inputs
+proved: main every valid input hits a row (line 39): verified for admitted inputs
+checked: witness pick: 14 tried, 14 admitted. 14 admitted inputs passed out of 14 generated
+checked: witness pair: 49 tried, 49 admitted. 49 admitted inputs passed out of 49 generated
+checked: witness inside: 210 tried, 210 admitted. 210 admitted inputs passed out of 210 generated
+checked: witness call: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness second: 49 tried, 49 admitted. 49 admitted inputs passed out of 49 generated
+checked: witness read: 210 tried, 66 admitted. 66 admitted inputs passed out of 210 generated
+checked: witness slice: 500 tried, 157 admitted. 157 admitted inputs passed out of 500 generated
+checked: witness member: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness built: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness record: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 7 tried, 7 admitted. 7 admitted inputs passed out of 7 generated

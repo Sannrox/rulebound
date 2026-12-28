@@ -1,0 +1,19 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@D*/ /*#1*/ ghost predicate V_D(v_self: int)
+{
+  (v_self > 0)
+}
+/*@main*/ /*#2*/  ghost function f_main(v_a: int, v_ds: seq<int>): (v_result: int)
+  /*#3*/ requires (forall i1: int :: 0 <= i1 < |v_ds| ==> V_D(v_ds[i1]))
+  /*#4*/ requires (|v_ds| > 1)
+{
+  assert |v_ds| > 0 ==> V_D(v_ds[0]); /*#7*/
+  var g0 := true; /*#5*/
+  assert g0; /*#8*/
+  (var d2 := v_ds[1]; assert {:error "divisor might not satisfy the type of its list"} V_D(d2); /*#6*/ assert {:error "divisor might not be positive"} d2 > 0; (v_a / d2))
+}

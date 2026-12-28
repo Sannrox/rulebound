@@ -1,0 +1,41 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@Count*/ /*#1*/ ghost predicate V_Count(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@tri*/ /*#3*/ /*#2*/ ghost function f_tri(v_n: int): (v_result: int)
+  /*#4*/ requires V_Count(v_n)
+  /*#5*/ ensures (v_result >= 0)
+{
+  var g0 := (v_n == 0); /*#6*/
+  var g1 := (v_n > 0); /*#7*/
+  assert g0 || g1; /*#8*/
+  assert !(g0 && g1); /*#9*/
+  if g0 then 0 else
+  (v_n + f_tri((v_n - 1)))
+}
+/*@main*/ /*#10*/  ghost function f_main(v_a: int, v_b: int): (v_result: bool)
+  /*#11*/ requires V_Count(v_a)
+  /*#12*/ requires V_Count(v_b)
+  /*#13*/ ensures v_result
+{
+  var g0 := (v_a <= v_b); /*#14*/
+  var g1 := (v_a > v_b); /*#15*/
+  assert g0 || g1; /*#16*/
+  assert !(g0 && g1); /*#17*/
+  fact_main(v_a, v_b);
+  if g0 then (f_tri(v_a) <= f_tri(v_b)) else
+  (f_tri(v_a) >= f_tri(v_b))
+}
+/*@main*/ lemma fact_main(v_a: int, v_b: int)
+  requires V_Count(v_a)
+  requires V_Count(v_b)
+  /*#13*/ ensures ((v_a <= v_b) ==> (f_tri(v_a) <= f_tri(v_b)))
+  /*#13*/ ensures ((v_a > v_b) ==> (f_tri(v_a) >= f_tri(v_b)))
+{
+}

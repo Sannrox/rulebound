@@ -1,0 +1,7 @@
+fn main(a: Int) -> Int
+  ensures result * 2 <= a and a < (result + 1) * 2
+  when true => a / 2
+
+example main(7) == 3
+example main(-8) == -4
+example main(-7) == -4

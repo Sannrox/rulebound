@@ -1,0 +1,3 @@
+// A host argument is an expression and may multiply and divide.
+fn main(a: Int) -> Int
+  when true => a

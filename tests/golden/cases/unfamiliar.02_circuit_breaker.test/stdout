@@ -1,0 +1,10 @@
+checked: examples: 12 passed
+checked: cases well_formed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases is_open: 21 tried, 21 admitted. 21 admitted inputs passed out of 21 generated
+checked: cases failures: 21 tried, 21 admitted. 21 admitted inputs passed out of 21 generated
+checked: cases admits: 210 tried, 210 admitted. 210 admitted inputs passed out of 210 generated
+checked: cases pick: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases step: 1000 tried, 860 admitted. 860 admitted inputs passed out of 1000 generated
+checked: cases in_order: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases no_failure: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 1000 tried, 740 admitted. 740 admitted inputs passed out of 1000 generated

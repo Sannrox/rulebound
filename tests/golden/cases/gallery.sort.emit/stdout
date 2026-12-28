@@ -1,0 +1,37 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#2*/  ghost function f_main(v_xs: seq<int>): (v_result: seq<int>)
+  /*#3*/ ensures ordered(v_result)
+  /*#4*/ ensures (multiset(v_result) == multiset(v_xs))
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#5*/
+  var g1 := (|v_xs| > 0); /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#9*/
+  if g0 then (var nil1: seq<int> := []; nil1) else
+  f_insert(v_xs[0], f_main(v_xs[1..]))
+}
+/*@insert*/ /*#11*/  ghost function f_insert(v_x: int, v_xs: seq<int>): (v_result: seq<int>)
+  /*#12*/ requires ordered(v_xs)
+  /*#13*/ ensures ordered(v_result)
+  /*#14*/ ensures (multiset(v_result) == multiset(([v_x] + v_xs)))
+  /*#10*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#15*/
+  var g1 := ((|v_xs| > 0) && (v_x <= v_xs[0])); /*#16*/
+  var g2 := ((|v_xs| > 0) && (v_x > v_xs[0])); /*#17*/
+  assert g0 || g1 || g2; /*#18*/
+  assert !(g0 && g1); /*#19*/
+  assert !(g0 && g2); /*#20*/
+  assert !(g1 && g2); /*#21*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#22*/
+  if g0 then [v_x] else
+  if g1 then ([v_x] + v_xs) else
+  ([v_xs[0]] + f_insert(v_x, v_xs[1..]))
+}

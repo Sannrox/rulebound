@@ -1,0 +1,8 @@
+checked: examples: 0 passed
+checked: cases cut: 120 tried, 96 admitted. 96 admitted inputs passed out of 120 generated
+checked: cases minus_zero: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases plus_zero: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+counterexample: cases by_parameter: 3 tried, 3 admitted. failure replayed at line 17 [cycle]: by_parameter([0], 0): calls by_parameter([0], 0) again while that call is still active
+counterexample: cases by_minus_zero: 2 tried, 2 admitted. failure replayed at line 22 [cycle]: by_minus_zero([0]): calls by_minus_zero([0]) again while that call is still active
+counterexample: cases by_plus_zero: 2 tried, 2 admitted. failure replayed at line 26 [cycle]: by_plus_zero([0]): calls by_plus_zero([0]) again while that call is still active
+counterexample: cases main: 2 tried, 2 admitted. failure replayed at line 17 [cycle]: by_parameter([0], 0): calls by_parameter([0], 0) again while that call is still active, called from main([0]) at line 31

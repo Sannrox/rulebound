@@ -1,0 +1,11 @@
+checked: examples: 11 passed
+checked: cases safe: 8 tried, 8 admitted. 8 admitted inputs passed out of 8 generated
+checked: cases shut: 8 tried, 8 admitted. 8 admitted inputs passed out of 8 generated
+checked: cases calm: 88 tried, 56 admitted. 56 admitted inputs passed out of 88 generated
+checked: cases gates_kept: 88 tried, 56 admitted. 56 admitted inputs passed out of 88 generated
+checked: cases main: 40 tried, 20 admitted. 20 admitted inputs passed out of 40 generated
+checked: cases open_upper: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: cases open_lower: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: cases close: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: cases fill: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: cases drain: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated

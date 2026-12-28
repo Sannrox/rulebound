@@ -1,0 +1,3 @@
+fn main(a: Int, b: Int) -> Int
+  requires a < b
+  when true => b - a

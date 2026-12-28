@@ -1,0 +1,23 @@
+// The law of division: for every a and every b > 0, a is the quotient times b plus the
+// remainder, and the remainder lies from 0 up to but not including b.
+fn main(a: Int, b: Int) -> Bool
+  requires b > 0
+  ensures result
+  when true => a == (a / b) * b + a % b
+
+fn bounded(a: Int, b: Int) -> Int
+  requires b > 0
+  ensures 0 <= result and result < b
+  ensures result == a - (a / b) * b
+  when true => a % b
+
+// Rounding up needs no operator.
+fn up(a: Int, b: Int) -> Int
+  requires b > 0
+  ensures result * b >= a
+  ensures (result - 1) * b < a
+  when true => (a + b - 1) / b
+
+example main(7, 2) and main(-7, 2) and main(0, 5) and main(-1, 1000000007)
+example bounded(-7, 2) == 1 and bounded(-7, 7) == 0 and bounded(-8, 7) == 6
+example up(7, 2) == 4 and up(8, 2) == 4 and up(-7, 2) == -3 and up(0, 9) == 0

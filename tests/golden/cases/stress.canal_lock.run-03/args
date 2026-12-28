@@ -1,0 +1,4 @@
+run
+examples/stress/canal_lock.rule
+Lock { level = High, upper = Shut, lower = Shut }
+Fill

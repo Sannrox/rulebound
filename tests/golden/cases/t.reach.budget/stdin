@@ -1,0 +1,23 @@
+// `climb` takes about as many steps as its argument is large. The normal pass tries the
+// first ten numbers, all small, and passes. `climb` has a body under a row, so it gets a
+// second pass, which also tries the larger numbers of the program. Three of them end in
+// the step budget. They count as tried, not as admitted, and the function stays checked,
+// since the normal pass alone found it so.
+fn climb(n: Int) -> Int
+  requires n >= 0
+  ensures result == n
+  when n == 0 => 0
+  when n > 0 =>
+    when n < 10 => 1 + climb(n - 1)
+    when n >= 10 => 1 + climb(n - 1)
+
+fn main(n: Int) -> Int
+  requires n >= 0 and n < 500000
+  when n < 20 => 20
+  when n >= 20 and n < 30 => 30
+  when n >= 30 and n < 40 => 40
+  when n >= 40 and n < 50 => 50
+  when n >= 50 and n < 60 => 60
+  when n >= 60 => 70
+
+example climb(3) == 3

@@ -1,0 +1,5 @@
+run
+examples/unseen/05_interaction.rule
+[Rule { a = 1, b = 2, severity = Forbidden }]
+[Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }]
+Order { drug = 2, dose = 5, times = 1, start = 9, days = 3 }

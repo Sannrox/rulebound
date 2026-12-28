@@ -1,0 +1,21 @@
+type Small = List<Int> where all(i in 0..len(self), i < 3)
+type Flag = Yes | No
+fn flag(found: Bool) -> Flag
+  when found => Yes
+  when not found => No
+fn pick(found: Bool) -> Int
+  match flag(found and any(i in 0..3, i + i == 4))
+    Yes => 1
+    No => 0
+fn low(n: Int) -> Bool
+  when true => all(i in 0..n, i >= 0)
+fn main(n: Int, m: Int) -> Int
+  requires all(i in 0..n, i < m)
+  requires all(i in 0..n, i in 0..m)
+  ensures all(k in 0..n, all(j in 0..n, k != j or j == k))
+  when all(i in 0..n, i != m) => n
+  when not all(i in 0..n, i != m) => m
+
+example main(2, 5) == 2
+example pick(true) == 1
+example all(i in 0..2, i < 2)

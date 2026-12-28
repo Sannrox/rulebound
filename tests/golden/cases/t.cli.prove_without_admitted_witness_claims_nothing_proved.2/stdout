@@ -1,0 +1,7 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): a function lacks an admitted witness or a counterexample exists, so the proof may be vacuous
+unresolved: main reads, slices and calls are defined (line 1): a function lacks an admitted witness or a counterexample exists, so the proof may be vacuous
+unresolved: main callers establish requires clause 1 (line 2): a function lacks an admitted witness or a counterexample exists, so the proof may be vacuous
+unresolved: main guard of row 1 is defined (line 3): a function lacks an admitted witness or a counterexample exists, so the proof may be vacuous
+unresolved: main every valid input hits a row (line 1): a function lacks an admitted witness or a counterexample exists, so the proof may be vacuous
+unresolved: witness main: 0 tried, 0 admitted. input restrictions give x a lower bound above its upper bound

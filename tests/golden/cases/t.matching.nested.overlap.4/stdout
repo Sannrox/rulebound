@@ -1,0 +1,2 @@
+checked: examples: 3 passed
+counterexample: cases main: 5 tried, 5 admitted. failure replayed at line 2 [definition]: main(1, 1): 2 rows match, row 1 at line 8, row 2 at line 9

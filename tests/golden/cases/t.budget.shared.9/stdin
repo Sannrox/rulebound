@@ -1,0 +1,30 @@
+// Seven levels of eight fields that share one value hold two million parts in a few steps.
+// An answer whose text would hold more than a million parts is a
+// resource limit.
+type R0 = { v: Bool }
+type R1 = { a: R0, b: R0, c: R0, d: R0, e: R0, f: R0, g: R0, h: R0 }
+type R2 = { a: R1, b: R1, c: R1, d: R1, e: R1, f: R1, g: R1, h: R1 }
+type R3 = { a: R2, b: R2, c: R2, d: R2, e: R2, f: R2, g: R2, h: R2 }
+type R4 = { a: R3, b: R3, c: R3, d: R3, e: R3, f: R3, g: R3, h: R3 }
+type R5 = { a: R4, b: R4, c: R4, d: R4, e: R4, f: R4, g: R4, h: R4 }
+type R6 = { a: R5, b: R5, c: R5, d: R5, e: R5, f: R5, g: R5, h: R5 }
+type R7 = { a: R6, b: R6, c: R6, d: R6, e: R6, f: R6, g: R6, h: R6 }
+type Shown = Small(R4) | Large(R7)
+
+fn main(deep: Bool) -> Shown
+  match R1 { a = R0 { v = true }, b = R0 { v = true }, c = R0 { v = true }, d = R0 { v = true }, e = R0 { v = true }, f = R0 { v = true }, g = R0 { v = true }, h = R0 { v = true } }
+    v1 =>
+      match R2 { a = v1, b = v1, c = v1, d = v1, e = v1, f = v1, g = v1, h = v1 }
+        v2 =>
+          match R3 { a = v2, b = v2, c = v2, d = v2, e = v2, f = v2, g = v2, h = v2 }
+            v3 =>
+              match R4 { a = v3, b = v3, c = v3, d = v3, e = v3, f = v3, g = v3, h = v3 }
+                v4 =>
+                  match R5 { a = v4, b = v4, c = v4, d = v4, e = v4, f = v4, g = v4, h = v4 }
+                    v5 =>
+                      match R6 { a = v5, b = v5, c = v5, d = v5, e = v5, f = v5, g = v5, h = v5 }
+                        v6 =>
+                          match R7 { a = v6, b = v6, c = v6, d = v6, e = v6, f = v6, g = v6, h = v6 }
+                            v7 =>
+                              when not deep => Small(v4)
+                              when deep => Large(v7)

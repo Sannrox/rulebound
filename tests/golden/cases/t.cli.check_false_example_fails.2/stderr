@@ -1,0 +1,1 @@
+<stdin>:4:1: run example: example 1: evaluated to false: `main(1) == 2` with main(1) = 1

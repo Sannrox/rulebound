@@ -1,0 +1,8 @@
+fn power(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 3
+  when n > 0 => power(n - 1) * power(n - 1)
+
+fn main(n: Int) -> Int
+  requires n >= 1
+  when true => (power(n) + 1) % power(n - 1)

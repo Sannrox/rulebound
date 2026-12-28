@@ -1,0 +1,4 @@
+checked: examples: 1 passed
+unresolved: main reads, slices and calls are defined (line 6): `when true => all(r in k..i, quiet(xs, r, r + 1, len(xs)))`: the backend cannot use this range test. It needs r as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness quiet: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

@@ -1,0 +1,23 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@indices*/ /*#2*/  ghost function f_indices(v_xs: seq<int>, v_n: int): (v_result: bool)
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#3*/
+  var g1 := (|v_xs| > 0); /*#4*/
+  assert g0 || g1; /*#5*/
+  assert !(g0 && g1); /*#6*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#7*/
+  if g0 then true else
+  (((0 <= v_xs[0]) && (v_xs[0] < v_n)) && f_indices(v_xs[1..], v_n))
+}
+/*@main*/ /*#8*/  ghost function f_main(v_xs: seq<int>, v_n: int): (v_result: bool)
+{
+  var g0 := true; /*#9*/
+  assert g0; /*#10*/
+  f_indices(v_xs, v_n)
+}

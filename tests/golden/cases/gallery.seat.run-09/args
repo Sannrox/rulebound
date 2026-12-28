@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Held(7, 1, 400)
+Release(7, 1)
+100

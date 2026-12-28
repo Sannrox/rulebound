@@ -1,0 +1,12 @@
+// Wrong: the second row claims a strict order the wrong way round.
+type Count = Int where self >= 0
+
+fn tri(n: Count) -> Int
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn main(a: Count, b: Count) -> Bool
+  ensures result
+  when a <= b => tri(a) <= tri(b)
+  when a > b => tri(a) < tri(b)

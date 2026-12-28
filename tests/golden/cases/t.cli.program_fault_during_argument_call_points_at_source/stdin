@@ -1,0 +1,5 @@
+fn inner(x: Int) -> Int
+  ensures result > x
+  when true => x
+fn main(x: Int) -> Int
+  when true => x

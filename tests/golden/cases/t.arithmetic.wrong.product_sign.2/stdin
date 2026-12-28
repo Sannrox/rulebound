@@ -1,0 +1,8 @@
+// The area of a rectangle given by two corners. Wrong: a width below zero gives a negative
+// area.
+fn main(x1: Int, x2: Int, h: Int) -> Int
+  requires h >= 0
+  ensures result >= 0
+  when true => (x2 - x1) * h
+
+example main(1, 4, 2) == 6

@@ -1,0 +1,8 @@
+checked: examples: 0 passed
+checked: cases sound: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases open_deductible: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owed: 610 tried, 610 admitted. 610 admitted inputs passed out of 610 generated
+checked: cases member_share: 610 tried, 610 admitted. 610 admitted inputs passed out of 610 generated
+counterexample: cases main: 47 tried, 20 admitted. failure replayed at line 31 [post]: main(Plan { deductible = 0, coinsurance = 1, out_max = 0 }, Year { met = 0, spent = 0 }, 100): ensures clause 2 failed for result Split { member = 1, insurer = 99, year = Year { met = 0, spent = 1 } }: `result.member == member_share(plan, year, bill)` with result.member = 1, member_share(plan, year, bill) = 0, plan = Plan { deductible = 0, coinsurance = 1, out_max = 0 }, year = Year { met = 0, spent = 0 }, bill = 100
+counterexample: cases dearer_not_cheaper: 107 tried, 33 admitted. failure replayed at line 31 [post]: main(Plan { deductible = 0, coinsurance = 1, out_max = 0 }, Year { met = 0, spent = 0 }, 100): ensures clause 2 failed for result Split { member = 1, insurer = 99, year = Year { met = 0, spent = 1 } }: `result.member == member_share(plan, year, bill)` with result.member = 1, member_share(plan, year, bill) = 0, plan = Plan { deductible = 0, coinsurance = 1, out_max = 0 }, year = Year { met = 0, spent = 0 }, bill = 100, called from dearer_not_cheaper(Plan { deductible = 0, coinsurance = 1, out_max = 0 }, Year { met = 0, spent = 0 }, 0, 100) at line 48
+checked: cases percent_grows: 486 tried, 270 admitted. 270 admitted inputs passed out of 486 generated

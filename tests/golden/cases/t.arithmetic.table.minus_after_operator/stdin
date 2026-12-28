@@ -1,0 +1,6 @@
+// 2 * -3 is -6: a unary minus may follow an operator.
+fn main() -> List<Int>
+  ensures result == [-6, -6, 6]
+  when true => [2 * -3, 2 * - 3, 2 * - -3]
+
+example main() == [-6, -6, 6]

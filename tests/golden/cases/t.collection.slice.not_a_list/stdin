@@ -1,0 +1,2 @@
+fn main(n: Int) -> Int
+  when true => len(n[:1])

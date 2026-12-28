@@ -1,0 +1,6 @@
+fn inner(x: Int) -> Int
+  requires x > 0
+  when true => x
+fn main(x: Int) -> Int
+  when true => inner(x)
+example inner(0) == 0

@@ -1,0 +1,8 @@
+type Found = Some(Int) | None
+// The binder stands in a body under the row that binds x.
+fn main(found: Found, xs: List<Int>) -> Bool
+  match found
+    None => false
+    Some(x) =>
+      when x > 0 => any(x in xs, x > 0)
+      when x <= 0 => false

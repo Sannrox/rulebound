@@ -1,0 +1,47 @@
+// The translation asks of every type whether it holds a refinement. Each level names the
+// one below it twice, so asking level by level would take two to the power 40 steps.
+type R0 = { v: Int }
+type R1 = { a: R0, b: R0 }
+type R2 = { a: R1, b: R1 }
+type R3 = { a: R2, b: R2 }
+type R4 = { a: R3, b: R3 }
+type R5 = { a: R4, b: R4 }
+type R6 = { a: R5, b: R5 }
+type R7 = { a: R6, b: R6 }
+type R8 = { a: R7, b: R7 }
+type R9 = { a: R8, b: R8 }
+type R10 = { a: R9, b: R9 }
+type R11 = { a: R10, b: R10 }
+type R12 = { a: R11, b: R11 }
+type R13 = { a: R12, b: R12 }
+type R14 = { a: R13, b: R13 }
+type R15 = { a: R14, b: R14 }
+type R16 = { a: R15, b: R15 }
+type R17 = { a: R16, b: R16 }
+type R18 = { a: R17, b: R17 }
+type R19 = { a: R18, b: R18 }
+type R20 = { a: R19, b: R19 }
+type R21 = { a: R20, b: R20 }
+type R22 = { a: R21, b: R21 }
+type R23 = { a: R22, b: R22 }
+type R24 = { a: R23, b: R23 }
+type R25 = { a: R24, b: R24 }
+type R26 = { a: R25, b: R25 }
+type R27 = { a: R26, b: R26 }
+type R28 = { a: R27, b: R27 }
+type R29 = { a: R28, b: R28 }
+type R30 = { a: R29, b: R29 }
+type R31 = { a: R30, b: R30 }
+type R32 = { a: R31, b: R31 }
+type R33 = { a: R32, b: R32 }
+type R34 = { a: R33, b: R33 }
+type R35 = { a: R34, b: R34 }
+type R36 = { a: R35, b: R35 }
+type R37 = { a: R36, b: R36 }
+type R38 = { a: R37, b: R37 }
+type R39 = { a: R38, b: R38 }
+type R40 = { a: R39, b: R39 }
+
+fn main(r: R40) -> Int
+  ensures result == 1
+  when true => 1

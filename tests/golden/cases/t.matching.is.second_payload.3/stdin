@@ -1,0 +1,17 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+type Box = Wrap(Shape, Shape) | Plain
+
+fn second_round(b: Box) -> Bool
+  match b
+    Wrap(_, Circle(_)) => true
+    Wrap(_, Square(_)) => false
+    Wrap(_, Empty) => false
+    Plain => false
+
+// The pattern inside stands at the second payload, and the first payload is not asked.
+fn main(b: Box) -> Bool
+  ensures result == second_round(b)
+  when true => b is Wrap(_, Circle(_))
+
+example main(Wrap(Empty, Circle(1)))
+example not main(Wrap(Circle(1), Empty))

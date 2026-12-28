@@ -1,0 +1,107 @@
+checked: examples: 1 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: rest termination (line 4): verified for admitted inputs
+proved: rest reads, slices and calls are defined (line 4): verified for admitted inputs
+proved: rest callers establish requires clause 1 (line 5): verified for admitted inputs
+proved: rest ensures clause 1 (line 6): verified for admitted inputs
+proved: rest guard of row 1 is defined (line 7): verified for admitted inputs
+proved: rest guard of row 2 is defined (line 8): verified for admitted inputs
+proved: rest every valid input hits a row (line 4): verified for admitted inputs
+proved: rest rows 1 and 2 never both hit (line 8): verified for admitted inputs
+proved: rest head and tail decomposition of xs (checked hint) (line 4): verified for admitted inputs
+proved: less reads, slices and calls are defined (line 10): verified for admitted inputs
+proved: less callers establish requires clause 1 (line 11): verified for admitted inputs
+proved: less ensures clause 1 (line 12): verified for admitted inputs
+proved: less guard of row 1 is defined (line 13): verified for admitted inputs
+proved: less every valid input hits a row (line 10): verified for admitted inputs
+proved: less_exchanged reads, slices and calls are defined (line 15): verified for admitted inputs
+proved: less_exchanged callers establish requires clause 1 (line 16): verified for admitted inputs
+proved: less_exchanged ensures clause 1 (line 17): verified for admitted inputs
+proved: less_exchanged guard of row 1 is defined (line 18): verified for admitted inputs
+proved: less_exchanged every valid input hits a row (line 15): verified for admitted inputs
+proved: minus reads, slices and calls are defined (line 20): verified for admitted inputs
+proved: minus callers establish requires clause 1 (line 21): verified for admitted inputs
+proved: minus ensures clause 1 (line 22): verified for admitted inputs
+proved: minus guard of row 1 is defined (line 23): verified for admitted inputs
+proved: minus every valid input hits a row (line 20): verified for admitted inputs
+proved: minus_exchanged reads, slices and calls are defined (line 25): verified for admitted inputs
+proved: minus_exchanged callers establish requires clause 1 (line 26): verified for admitted inputs
+proved: minus_exchanged ensures clause 1 (line 27): verified for admitted inputs
+proved: minus_exchanged guard of row 1 is defined (line 28): verified for admitted inputs
+proved: minus_exchanged every valid input hits a row (line 25): verified for admitted inputs
+proved: plus reads, slices and calls are defined (line 30): verified for admitted inputs
+proved: plus callers establish requires clause 1 (line 31): verified for admitted inputs
+proved: plus ensures clause 1 (line 32): verified for admitted inputs
+proved: plus guard of row 1 is defined (line 33): verified for admitted inputs
+proved: plus every valid input hits a row (line 30): verified for admitted inputs
+proved: plus_exchanged reads, slices and calls are defined (line 35): verified for admitted inputs
+proved: plus_exchanged callers establish requires clause 1 (line 36): verified for admitted inputs
+proved: plus_exchanged ensures clause 1 (line 37): verified for admitted inputs
+proved: plus_exchanged guard of row 1 is defined (line 38): verified for admitted inputs
+proved: plus_exchanged every valid input hits a row (line 35): verified for admitted inputs
+proved: after reads, slices and calls are defined (line 41): verified for admitted inputs
+proved: after callers establish requires clause 1 (line 42): verified for admitted inputs
+proved: after ensures clause 1 (line 43): verified for admitted inputs
+proved: after guard of row 1 is defined (line 44): verified for admitted inputs
+proved: after every valid input hits a row (line 41): verified for admitted inputs
+proved: by_less termination (line 46): verified for admitted inputs
+proved: by_less reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: by_less guard of row 1 is defined (line 47): verified for admitted inputs
+proved: by_less guard of row 2 is defined (line 48): verified for admitted inputs
+proved: by_less every valid input hits a row (line 46): verified for admitted inputs
+proved: by_less rows 1 and 2 never both hit (line 48): verified for admitted inputs
+proved: by_less_exchanged termination (line 50): verified for admitted inputs
+proved: by_less_exchanged reads, slices and calls are defined (line 50): verified for admitted inputs
+proved: by_less_exchanged guard of row 1 is defined (line 51): verified for admitted inputs
+proved: by_less_exchanged guard of row 2 is defined (line 52): verified for admitted inputs
+proved: by_less_exchanged every valid input hits a row (line 50): verified for admitted inputs
+proved: by_less_exchanged rows 1 and 2 never both hit (line 52): verified for admitted inputs
+proved: by_minus termination (line 54): verified for admitted inputs
+proved: by_minus reads, slices and calls are defined (line 54): verified for admitted inputs
+proved: by_minus guard of row 1 is defined (line 55): verified for admitted inputs
+proved: by_minus guard of row 2 is defined (line 56): verified for admitted inputs
+proved: by_minus every valid input hits a row (line 54): verified for admitted inputs
+proved: by_minus rows 1 and 2 never both hit (line 56): verified for admitted inputs
+proved: by_minus_exchanged termination (line 58): verified for admitted inputs
+proved: by_minus_exchanged reads, slices and calls are defined (line 58): verified for admitted inputs
+proved: by_minus_exchanged guard of row 1 is defined (line 59): verified for admitted inputs
+proved: by_minus_exchanged guard of row 2 is defined (line 60): verified for admitted inputs
+proved: by_minus_exchanged every valid input hits a row (line 58): verified for admitted inputs
+proved: by_minus_exchanged rows 1 and 2 never both hit (line 60): verified for admitted inputs
+proved: by_plus termination (line 62): verified for admitted inputs
+proved: by_plus reads, slices and calls are defined (line 62): verified for admitted inputs
+proved: by_plus guard of row 1 is defined (line 63): verified for admitted inputs
+proved: by_plus guard of row 2 is defined (line 64): verified for admitted inputs
+proved: by_plus every valid input hits a row (line 62): verified for admitted inputs
+proved: by_plus rows 1 and 2 never both hit (line 64): verified for admitted inputs
+proved: by_plus_exchanged termination (line 66): verified for admitted inputs
+proved: by_plus_exchanged reads, slices and calls are defined (line 66): verified for admitted inputs
+proved: by_plus_exchanged guard of row 1 is defined (line 67): verified for admitted inputs
+proved: by_plus_exchanged guard of row 2 is defined (line 68): verified for admitted inputs
+proved: by_plus_exchanged every valid input hits a row (line 66): verified for admitted inputs
+proved: by_plus_exchanged rows 1 and 2 never both hit (line 68): verified for admitted inputs
+proved: by_second termination (line 70): verified for admitted inputs
+proved: by_second reads, slices and calls are defined (line 70): verified for admitted inputs
+proved: by_second guard of row 1 is defined (line 71): verified for admitted inputs
+proved: by_second guard of row 2 is defined (line 72): verified for admitted inputs
+proved: by_second every valid input hits a row (line 70): verified for admitted inputs
+proved: by_second rows 1 and 2 never both hit (line 72): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 74): verified for admitted inputs
+proved: main guard of row 1 is defined (line 75): verified for admitted inputs
+proved: main every valid input hits a row (line 74): verified for admitted inputs
+checked: witness rest: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness less: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness less_exchanged: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness minus: 30 tried, 25 admitted. 25 admitted inputs passed out of 30 generated
+checked: witness minus_exchanged: 30 tried, 25 admitted. 25 admitted inputs passed out of 30 generated
+checked: witness plus: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness plus_exchanged: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness after: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness by_less: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_less_exchanged: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_minus: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_minus_exchanged: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_plus: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_plus_exchanged: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness by_second: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

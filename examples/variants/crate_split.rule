@@ -1,0 +1,53 @@
+// Comparison copy of examples/stress/crate_split.rule using multiplication and division.
+// Layer based packing for a shipping line, splitting a shipment into equal crates.
+// The packable amount is layers times items per layer, capped by the order capacity. Units are whole items.
+type Layers = Int where self > 0 and self <= 30
+type ItemsPerLayer = Int where self > 0 and self <= 8
+type Crates = Int where self > 0 and self <= 4
+type Capacity = Int where self > 0
+type Items = Int where self >= 0
+// layers is how many layers are stacked on the pallet.
+// items_per_layer is how many items sit in one layer.
+// crates is how many identical crates the shipment is split into.
+// capacity is the maximum number of items the order allows to ship.
+type Shipment = { layers: Layers, items_per_layer: ItemsPerLayer, crates: Crates, capacity: Capacity }
+// per_crate is the item count placed in every crate, rounded down.
+// packed is the number of items available to pack after the capacity limit, before leftovers are set aside.
+// Only crates times per_crate items actually ship.
+// capped is true when the capacity limit cut the shipment below layers times items per layer.
+// Floor division can leave items over, which is packed minus crates times per_crate.
+// The leftover is always smaller than the crate count and stays out of the crates.
+type Packing = { per_crate: Items, packed: Items, capped: Bool }
+type Plan = Pack(Packing) | Reroute
+
+fn main(s: Shipment) -> Plan
+  ensures (result == Reroute) == (loadable(s) < s.crates)
+  ensures fits_shipment(s, result)
+  when loadable(s) < s.crates => Reroute
+  when loadable(s) >= s.crates => Pack(Packing { per_crate = loadable(s) / s.crates, packed = loadable(s), capped = s.layers * s.items_per_layer > s.capacity })
+
+// A crate that would round down to zero items sends the shipment to manual handling instead.
+// The check confirms the capacity limit, the capped flag, and the floor division of packed items into crates.
+fn fits_shipment(s: Shipment, p: Plan) -> Bool
+  match p
+    Reroute => true
+    Pack(k) => k.packed <= s.capacity
+      and (k.capped == (s.layers * s.items_per_layer > s.capacity))
+      and (k.capped implies k.packed == s.capacity)
+      and (not k.capped implies k.packed == s.layers * s.items_per_layer)
+      and s.crates * k.per_crate <= k.packed
+      and k.packed < s.crates * (k.per_crate + 1)
+
+// Items to ship after the capacity limit.
+fn loadable(s: Shipment) -> Int
+  ensures result > 0
+  ensures result <= s.capacity
+  when s.layers * s.items_per_layer > s.capacity => s.capacity
+  when s.layers * s.items_per_layer <= s.capacity => s.layers * s.items_per_layer
+
+example main(Shipment { layers = 10, items_per_layer = 6, crates = 3, capacity = 120 }) == Pack(Packing { per_crate = 20, packed = 60, capped = false })
+example main(Shipment { layers = 30, items_per_layer = 8, crates = 4, capacity = 200 }) == Pack(Packing { per_crate = 50, packed = 200, capped = true })
+example main(Shipment { layers = 7, items_per_layer = 5, crates = 3, capacity = 100 }) == Pack(Packing { per_crate = 11, packed = 35, capped = false })
+example main(Shipment { layers = 10, items_per_layer = 6, crates = 4, capacity = 60 }) == Pack(Packing { per_crate = 15, packed = 60, capped = false })
+example main(Shipment { layers = 1, items_per_layer = 1, crates = 4, capacity = 50 }) == Reroute
+example main(Shipment { layers = 3, items_per_layer = 1, crates = 3, capacity = 2 }) == Reroute

@@ -1,0 +1,22 @@
+[package]
+name = "rulebound"
+version = "0.1.0"
+edition = "2024"
+description = "A small contract language for decisions, with a checker, generated tests and proofs."
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "rulebound"
+path = "src/main.rs"
+
+# No dependency so far. A new entry names its reason.
+#
+# Integers: unbounded integers are written in this crate (src/int.rs) instead of pulling in
+# an arbitrary precision crate. The language parses, adds, subtracts, negates, multiplies,
+# divides by a positive number with remainder, compares and prints integers. Limbs in base
+# 10^9 make parsing and printing linear in the number of digits. Multiplication and division
+# are the schoolbook methods, quadratic in the number of limbs, and the runner charges its
+# step budget for them. That is about 400 lines against three crates in every build. Revisit
+# when programs need numbers long enough for the quadratic methods to be the limit.
+[dependencies]

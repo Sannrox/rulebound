@@ -1,0 +1,98 @@
+// Sketch in the syntax proposed by decisions/pattern-matching.md. Not runnable today.
+// Comparison only: item D, an `otherwise` row, on top of items A and B.
+// Markup nesting check over a token stream with several bracket kinds.
+// The scanner keeps a stack of open kinds. The contract checks it against an
+// independent rewriting oracle that deletes adjacent matching pairs.
+type Tok = Open(Int) | Close(Int) | Text
+type Verdict = Balanced | Mismatch(Int) | Unclosed(Int)
+
+fn main(ts: List<Tok>) -> Verdict
+  ensures located(ts, result)
+  ensures fits(ts, 0, result)
+  ensures (result == Balanced) == nested(ts)
+  when true => scan(ts, 0, [])
+
+// stack holds the kinds of open brackets, innermost first.
+fn scan(ts: List<Tok>, i: Int, stack: List<Int>) -> Verdict
+  requires 0 <= i and i <= len(ts)
+  ensures located(ts, result)
+  ensures fits(ts[i:], len(stack), result)
+  when i == len(ts) =>
+    when len(stack) == 0 => Balanced
+    when len(stack) > 0 => Unclosed(len(stack))
+  when i < len(ts) =>
+    match ts[i]
+      Text => scan(ts, i + 1, stack)
+      Open(k) => scan(ts, i + 1, [k] + stack)
+      Close(k) =>
+        when len(stack) > 0 and stack[0] == k => scan(ts, i + 1, stack[1:])
+        otherwise => Mismatch(i)
+
+// A mismatch points at a closing token. An unclosed verdict counts at least one bracket.
+fn located(ts: List<Tok>, v: Verdict) -> Bool
+  match v
+    Balanced => true
+    Mismatch(p) => 0 <= p and p < len(ts) and ts[p] is Close(_)
+    Unclosed(n) => n > 0
+
+// Depth bookkeeping promised for a suffix scanned from depth d, ignoring kinds.
+fn fits(ts: List<Tok>, d: Int, v: Verdict) -> Bool
+  match v
+    Balanced => d + net(ts) == 0 and never_negative(ts, d)
+    Unclosed(n) => d + net(ts) == n and n > 0 and never_negative(ts, d)
+    Mismatch(_) => true
+
+fn delta(t: Tok) -> Int
+  match t
+    Open(_) => 1
+    Close(_) => -1
+    Text => 0
+
+fn net(ts: List<Tok>) -> Int
+  when len(ts) == 0 => 0
+  when len(ts) > 0 => delta(ts[0]) + net(ts[1:])
+
+fn never_negative(ts: List<Tok>, d: Int) -> Bool
+  when len(ts) == 0 => true
+  when len(ts) > 0 => d + delta(ts[0]) >= 0 and never_negative(ts[1:], d + delta(ts[0]))
+
+// Oracle. Drop text, then repeatedly delete the first adjacent matching pair.
+fn nested(ts: List<Tok>) -> Bool
+  when true => reduces(strip(ts), len(ts))
+
+fn strip(ts: List<Tok>) -> List<Tok>
+  ensures len(result) <= len(ts)
+  when len(ts) == 0 => []
+  when len(ts) > 0 =>
+    when ts[0] == Text => strip(ts[1:])
+    when ts[0] != Text => [ts[0]] + strip(ts[1:])
+
+fn pair(a: Tok, b: Tok) -> Bool
+  match a, b
+    Open(x), Close(y) => x == y
+    otherwise => false
+
+fn cancel(ts: List<Tok>) -> List<Tok>
+  ensures len(result) <= len(ts)
+  when len(ts) < 2 => ts
+  when len(ts) >= 2 =>
+    when pair(ts[0], ts[1]) => ts[2:]
+    when not pair(ts[0], ts[1]) => [ts[0]] + cancel(ts[1:])
+
+// fuel only exists to give the checker a decreasing measure. Each cancel removes two tokens.
+fn reduces(ts: List<Tok>, fuel: Int) -> Bool
+  requires fuel >= 0
+  when fuel == 0 => len(ts) == 0
+  when fuel > 0 =>
+    when cancel(ts) == ts => len(ts) == 0
+    when cancel(ts) != ts => reduces(cancel(ts), fuel - 1)
+
+example main([]) == Balanced
+example main([Text, Open(0), Text, Close(0)]) == Balanced
+example main([Open(0), Open(1), Close(1), Close(0)]) == Balanced
+example main([Open(0), Close(1)]) == Mismatch(1)
+example main([Close(0), Open(0)]) == Mismatch(0)
+example main([Open(0), Open(0), Close(0)]) == Unclosed(1)
+example main([Open(0), Open(1), Close(0), Close(1)]) == Mismatch(2)
+example not nested([Open(0), Open(1), Close(0), Close(1)])
+example nested([Open(2), Open(2), Close(2), Open(3), Close(3), Close(2)])

@@ -1,0 +1,45 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Tok = C_Open(a_Open_0: int) | C_Close(a_Close_0: int) | C_Text
+/*@delta*/ /*#1*/  ghost function f_delta(v_t: T_Tok): (v_result: int)
+{
+  var s0 := v_t; /*#2*/
+  var g0 := s0.C_Open?; /*#3*/
+  var g1 := s0.C_Close?; /*#4*/
+  var g2 := s0.C_Text?; /*#5*/
+  assert g0 || g1 || g2; /*#6*/
+  assert !(g0 && g1); /*#7*/
+  assert !(g0 && g2); /*#8*/
+  assert !(g1 && g2); /*#9*/
+  if g0 then 1 else
+  if g1 then (-1) else
+  0
+}
+/*@main*/ /*#10*/  ghost function f_main(v_t: T_Tok): (v_result: bool)
+  /*#11*/ ensures (v_result == (f_delta(v_t) == 1))
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  v_t.C_Open?
+}
+/*@bracket*/ /*#14*/  ghost function f_bracket(v_t: T_Tok): (v_result: bool)
+  /*#15*/ ensures (v_result == (f_delta(v_t) != 0))
+{
+  var g0 := ((!v_t.C_Open?) && (!v_t.C_Close?)); /*#16*/
+  var g1 := (v_t.C_Open? || v_t.C_Close?); /*#17*/
+  assert g0 || g1; /*#18*/
+  assert !(g0 && g1); /*#19*/
+  if g0 then false else
+  true
+}
+/*@same_kind*/ /*#20*/  ghost function f_same_kind(v_a: T_Tok, v_b: T_Tok): (v_result: bool)
+  /*#21*/ ensures (v_result == (f_delta(v_a) == f_delta(v_b)))
+{
+  var g0 := true; /*#22*/
+  assert g0; /*#23*/
+  ((v_a.C_Open? == v_b.C_Open?) && (v_a.C_Close? == v_b.C_Close?))
+}

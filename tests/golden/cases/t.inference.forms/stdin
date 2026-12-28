@@ -1,0 +1,77 @@
+// Every form of a clause that makes the result of a call shorter than a list it is given:
+// the three forms, and each with its two sides exchanged. Each helper goes through rest, so
+// only its clause says that its result is shorter.
+fn rest(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) == len(xs) - 1
+  when len(xs) == 1 => []
+  when len(xs) > 1 => [xs[0]] + rest(xs[1:])
+
+fn less(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) < len(xs)
+  when true => rest(xs)
+
+fn less_exchanged(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(xs) > len(result)
+  when true => rest(xs)
+
+fn minus(xs: List<Int>) -> List<Int>
+  requires len(xs) > 1
+  ensures len(result) == len(xs) - 2
+  when true => rest(rest(xs))
+
+fn minus_exchanged(xs: List<Int>) -> List<Int>
+  requires len(xs) > 1
+  ensures len(xs) - 2 == len(result)
+  when true => rest(rest(xs))
+
+fn plus(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) + 1 == len(xs)
+  when true => rest(xs)
+
+fn plus_exchanged(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(xs) == len(result) + 1
+  when true => rest(xs)
+
+// The list is the second parameter of this helper.
+fn after(n: Int, xs: List<Int>) -> List<Int>
+  requires n == 1 and len(xs) > 0
+  ensures len(result) < len(xs)
+  when true => rest(xs)
+
+fn by_less(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_less(less(xs))
+
+fn by_less_exchanged(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_less_exchanged(less_exchanged(xs))
+
+fn by_minus(xs: List<Int>) -> Int
+  when len(xs) < 2 => 0
+  when len(xs) >= 2 => 1 + by_minus(minus(xs))
+
+fn by_minus_exchanged(xs: List<Int>) -> Int
+  when len(xs) < 2 => 0
+  when len(xs) >= 2 => 1 + by_minus_exchanged(minus_exchanged(xs))
+
+fn by_plus(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_plus(plus(xs))
+
+fn by_plus_exchanged(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_plus_exchanged(plus_exchanged(xs))
+
+fn by_second(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_second(after(1, xs))
+
+fn main(xs: List<Int>) -> Int
+  when true => by_less(xs) + by_less_exchanged(xs) + by_minus(xs) + by_minus_exchanged(xs) + by_plus(xs) + by_plus_exchanged(xs) + by_second(xs)
+
+example main([4, 5, 6]) == 3 + 3 + 1 + 1 + 3 + 3 + 3

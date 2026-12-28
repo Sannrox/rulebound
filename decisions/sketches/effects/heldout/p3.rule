@@ -1,0 +1,58 @@
+// A repeat prescription at a pharmacy. A pack lasts 28 days.
+type Count = Int where self >= 0
+type Packs = Int where self > 0
+type Renewal = NotAsked | AskedOn(Int)
+type File = { version: Count, seen: Count, packs: Count, nextPack: Int, renewal: Renewal }
+type News = PatientCame | DoctorApproved(Packs) | DoctorSilent
+type Entry = { number: Count, day: Int, news: News }
+type Answer = HereYouAre | TooEarly(Int) | WaitingForDoctor | Renewed | Noted | KnownVisit
+type Job = DispensePack | AskDoctor(Int) | NoJob
+type Outcome = Unchanged(Answer) | Recorded(File, Answer, Job)
+
+fn ask(file: File, day: Int) -> Outcome
+  when true => Recorded(file with renewal = AskedOn(day), WaitingForDoctor, AskDoctor(day))
+
+fn visit(file: File, day: Int) -> Outcome
+  when day < file.nextPack => Recorded(file, TooEarly(file.nextPack), NoJob)
+  when day >= file.nextPack and file.packs > 0 => Recorded((file with packs = file.packs - 1) with nextPack = day + 28, HereYouAre, DispensePack)
+  when day >= file.nextPack and file.packs == 0 =>
+    match file.renewal
+      NotAsked => ask(file, day)
+      AskedOn(_) => Recorded(file, WaitingForDoctor, NoJob)
+
+fn decide(file: File, e: Entry) -> Outcome
+  match e.news, file.renewal
+    PatientCame, _ => visit(file, e.day)
+    DoctorApproved(n), _ => Recorded((file with packs = file.packs + n) with renewal = NotAsked, Renewed, NoJob)
+    DoctorSilent, NotAsked => Recorded(file, Noted, NoJob)
+    DoctorSilent, AskedOn(day) =>
+      when e.day >= day + 3 => ask(file, e.day)
+      when e.day < day + 3 => Recorded(file, WaitingForDoctor, NoJob)
+
+fn main(file: File, e: Entry) -> Outcome
+  ensures (result == Unchanged(KnownVisit)) == (e.number <= file.seen)
+  ensures e.number > file.seen implies raised(file, e, result)
+  ensures dispensed(result) implies file.packs > 0 and e.day >= file.nextPack
+  when e.number <= file.seen => Unchanged(KnownVisit)
+  when e.number > file.seen => decide((file with version = file.version + 1) with seen = e.number, e)
+
+fn raised(file: File, e: Entry, o: Outcome) -> Bool
+  match o
+    Unchanged(_) => false
+    Recorded(f, _, _) => f.version == file.version + 1 and f.seen == e.number
+
+fn dispensed(o: Outcome) -> Bool
+  when true => o is Recorded(_, _, DispensePack)
+
+fn after(file: File, o: Outcome) -> File
+  match o
+    Unchanged(_) => file
+    Recorded(f, _, _) => f
+
+fn repeat_gives_no_second_pack(file: File, e: Entry) -> Bool
+  ensures result
+  when true => main(after(file, main(file, e)), e) == Unchanged(KnownVisit)
+
+example main(File { version = 1, seen = 1, packs = 2, nextPack = 50, renewal = NotAsked }, Entry { number = 2, day = 50, news = PatientCame }) == Recorded(File { version = 2, seen = 2, packs = 1, nextPack = 78, renewal = NotAsked }, HereYouAre, DispensePack)
+example main(File { version = 1, seen = 1, packs = 0, nextPack = 50, renewal = NotAsked }, Entry { number = 2, day = 60, news = PatientCame }) == Recorded(File { version = 2, seen = 2, packs = 0, nextPack = 50, renewal = AskedOn(60) }, WaitingForDoctor, AskDoctor(60))
+example main(File { version = 2, seen = 2, packs = 0, nextPack = 50, renewal = AskedOn(60) }, Entry { number = 2, day = 60, news = PatientCame }) == Unchanged(KnownVisit)

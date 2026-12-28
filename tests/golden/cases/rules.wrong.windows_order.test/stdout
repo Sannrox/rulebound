@@ -1,0 +1,12 @@
+checked: examples: 1 passed
+checked: cases closes: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases covers: 397 tried, 397 admitted. 397 admitted inputs passed out of 397 generated
+checked: cases open_at: 650 tried, 650 admitted. 650 admitted inputs passed out of 650 generated
+checked: cases broken_at: 636 tried, 636 admitted. 636 admitted inputs passed out of 636 generated
+checked: cases main: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases both: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases any_order: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases answer: 1981 tried, 1981 admitted. 1981 admitted inputs passed out of 1981 generated
+checked: cases latest: 2300 tried, 2300 admitted. 2300 admitted inputs passed out of 2300 generated
+checked: cases next: 1729 tried, 1729 admitted. 1729 admitted inputs passed out of 1729 generated
+counterexample: cases order_is_free: 12 tried, 12 admitted. failure replayed at line 114 [post]: order_is_free(Span { opens = 0, length = 1, sound = false }, Span { opens = 0, length = 1, sound = true }, -1): ensures clause 1 failed for result false: `result`

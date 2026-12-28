@@ -1,0 +1,4 @@
+type Word = Int where self > 0
+fn main(words: List<Word>, w: Word) -> Int
+  requires all(x in words, x <= w)
+  when true => len(words)

@@ -1,0 +1,1 @@
+<stdin>:2:9: run refinement: main([[1], [0]]): argument xss = [[1], [0]] violates Pos where `self > 0` with self = 0

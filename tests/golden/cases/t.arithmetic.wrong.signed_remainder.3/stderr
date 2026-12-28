@@ -1,0 +1,1 @@
+<stdin>:5:3: run post: main(-7, 5): ensures clause 1 failed for result -2: `0 <= result and result < n` at `0 <= result`

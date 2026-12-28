@@ -1,0 +1,4 @@
+run
+examples/graph.rule
+[[1, 2], [3], [], [0]]
+0

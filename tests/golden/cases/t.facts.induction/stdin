@@ -1,0 +1,14 @@
+// A fact that relates two calls of the recursive function tri. It can be no clause of tri,
+// so it is stated as a function that must return true.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn main(a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => tri(a) <= tri(b)
+
+example main(2, 5)

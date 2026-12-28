@@ -1,0 +1,7 @@
+// The divisor is a call without arguments.
+fn below() -> Int
+  when true => -2
+
+fn main(a: Int, b: Int) -> Int
+  when b * b == 1522756 => a / below()
+  when b * b != 1522756 => 0

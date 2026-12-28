@@ -1,0 +1,22 @@
+checked: examples: 9 passed
+checked: cases largest: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases sound: 700 tried, 700 admitted. 700 admitted inputs passed out of 700 generated
+checked: cases live: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases held_by: 2000 tried, 2000 admitted. 2000 admitted inputs passed out of 2000 generated
+checked: cases other_holds: 2000 tried, 2000 admitted. 2000 admitted inputs passed out of 2000 generated
+checked: cases own_live: 2000 tried, 2000 admitted. 2000 admitted inputs passed out of 2000 generated
+checked: cases end_of: 225 tried, 225 admitted. 225 admitted inputs passed out of 225 generated
+checked: cases right: 10000 tried, 10000 admitted. 10000 admitted inputs passed out of 10000 generated
+checked: cases main: 4000 tried, 2155 admitted. 2155 admitted inputs passed out of 4000 generated
+checked: cases acquire: 6000 tried, 6000 admitted. 6000 admitted inputs passed out of 6000 generated
+checked: cases take: 3717 tried, 3717 admitted. 3717 admitted inputs passed out of 3717 generated
+checked: cases granted: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases renew: 6000 tried, 6000 admitted. 6000 admitted inputs passed out of 6000 generated
+checked: cases release: 3590 tried, 3590 admitted. 3590 admitted inputs passed out of 3590 generated
+checked: cases history: 2900 tried, 1616 admitted. 1616 admitted inputs passed out of 2900 generated
+checked: cases old_token_stays_lost: 4000 tried, 1889 admitted. 1889 admitted inputs passed out of 4000 generated
+checked: cases admits: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases raised: 591 tried, 591 admitted. 591 admitted inputs passed out of 591 generated
+checked: cases newest_still_passes: 591 tried, 591 admitted. 591 admitted inputs passed out of 591 generated
+checked: cases older_is_refused: 2584 tried, 1276 admitted. 1276 admitted inputs passed out of 2584 generated
+counterexample: cases stale_write_refused: 1350 tried, 1 admitted. failure replayed at line 167 [post]: stale_write_refused(Slot { last_token = 1, hold = Held(0, 1, 0) }, 0, 0, 0): ensures clause 1 failed for result false: `result`

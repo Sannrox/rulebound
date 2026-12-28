@@ -1,0 +1,8 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: Whole refinement predicate is defined (line 3)
+unresolved: Whole refinement predicate is defined (line 3): `type Whole = Ratio where self.num % self.den == 0`: divisor might not be positive
+unresolved: main reads, slices and calls are defined (line 5): `fn main(r: Whole) -> Int`: the program is not proved. Failed: Whole refinement predicate is defined (line 3)
+unresolved: main callers pass a valid r (line 5): `fn main(r: Whole) -> Int`: the program is not proved. Failed: Whole refinement predicate is defined (line 3)
+unresolved: main guard of row 1 is defined (line 6): `when true => r.num`: the program is not proved. Failed: Whole refinement predicate is defined (line 3)
+unresolved: main every valid input hits a row (line 5): `fn main(r: Whole) -> Int`: the program is not proved. Failed: Whole refinement predicate is defined (line 3)
+counterexample: witness main: 1 tried, 0 admitted. failure replayed at line 3 [bounds]: main(Ratio { num = 0, den = 0 }): divisor 0 is not positive at `self.num % self.den` with self.num = 0, self.den = 0, self = Ratio { num = 0, den = 0 }

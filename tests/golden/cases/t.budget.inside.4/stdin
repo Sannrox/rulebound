@@ -1,0 +1,20 @@
+// What a call reads is counted at every level: the elements of a list of lists and of the
+// lists inside it, the list inside a record and its elements, and a long number as its length in groups of
+// nine digits. `with` copies no list and costs nothing more.
+type Box = { items: List<Int>, tag: Int }
+
+fn rows(k: Int, xss: List<List<Int>>) -> Int
+  requires k >= 0
+  when k == 0 => len(xss)
+  when k > 0 => rows(k - 1, xss)
+
+fn boxed(k: Int, b: Box) -> Int
+  requires k >= 0
+  when k == 0 => b.tag
+  when k > 0 => boxed(k - 1, b with tag = 0)
+
+fn main(k: Int, xss: List<List<Int>>, b: Box, kind: Int) -> Int
+  requires k >= 0
+  when kind == 1 => rows(k, xss)
+  when kind == 2 => boxed(k, b)
+  when kind < 1 or kind > 2 => 0

@@ -1,0 +1,3 @@
+prove
+examples/unfamiliar/01_thermostat.rule
+--json

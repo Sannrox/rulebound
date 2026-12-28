@@ -1,0 +1,13 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#1*/  ghost function f_main(v_a: int, v_b: int, v_c: int): (v_result: seq<int>)
+  /*#2*/ requires ((v_b > 0) && (v_c > 0))
+{
+  var g0 := true; /*#3*/
+  assert g0; /*#4*/
+  [(v_a + (v_b * v_c)), ((v_a * v_b) + v_c), (v_a - (v_b * v_c)), ((v_a - v_b) - v_c), (var d2 := v_c; assert {:error "divisor might not be positive"} d2 > 0; ((var d1 := v_b; assert {:error "divisor might not be positive"} d1 > 0; (v_a / d1)) / d2)), ((var d3 := v_b; assert {:error "divisor might not be positive"} d3 > 0; (v_a / d3)) * v_c), (var d4 := v_b; assert {:error "divisor might not be positive"} d4 > 0; ((v_a * v_c) / d4)), ((var d5 := v_b; assert {:error "divisor might not be positive"} d5 > 0; (v_a % d5)) * v_c), (var d6 := v_c; assert {:error "divisor might not be positive"} d6 > 0; ((v_a * v_b) % d6)), (var d7 := v_b; assert {:error "divisor might not be positive"} d7 > 0; ((-v_a) / d7)), (var d8 := v_b; assert {:error "divisor might not be positive"} d8 > 0; ((-v_a) % d8)), (-(var d9 := v_b; assert {:error "divisor might not be positive"} d9 > 0; (v_a / d9))), (v_a - ((-v_b) * v_c)), ((v_a * v_b) + v_c), ((var d10 := v_b; assert {:error "divisor might not be positive"} d10 > 0; (v_a / d10)) - v_c), (var d11 := v_b; assert {:error "divisor might not be positive"} d11 > 0; (v_a % d11))]
+}

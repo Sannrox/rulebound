@@ -1,0 +1,2 @@
+checked: examples: 1 passed
+counterexample: cases main: 2 tried, 1 admitted. failure replayed at line 1 [bounds]: main([[]]): index 0 is out of range for a list of length 0 at `self[0]` with self = []

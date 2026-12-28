@@ -1,0 +1,1 @@
+<stdin>:2:3: run requires: main([1, -2, 3, -4]): requires clause 1 failed: `not any(x in xs, x < 0)` with xs = [1, -2, 3, -4], any(...) true at x = -2

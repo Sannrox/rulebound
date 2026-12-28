@@ -1,0 +1,5 @@
+// The divisor is the result, in a guarantee.
+fn main(a: Int, b: Int) -> Int
+  ensures result != 0 implies a % result >= 0
+  when b * b == 1522756 => -1
+  when b * b != 1522756 => 1

@@ -1,0 +1,92 @@
+checked: examples: 11 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Word refinement predicate is defined (line 5): verified for admitted inputs
+proved: Line refinement predicate is defined (line 6): verified for admitted inputs
+proved: width termination (line 9): verified for admitted inputs
+proved: width reads, slices and calls are defined (line 9): verified for admitted inputs
+proved: width callers pass a valid line (line 9): verified for admitted inputs
+proved: width ensures clause 1 (line 10): verified for admitted inputs
+proved: width ensures clause 2 (line 11): verified for admitted inputs
+proved: width guard of row 1 is defined (line 12): verified for admitted inputs
+proved: width guard of row 2 is defined (line 13): verified for admitted inputs
+proved: width guard of row 3 is defined (line 14): verified for admitted inputs
+proved: width first element of line is valid (checked hint) (line 9): verified for admitted inputs
+proved: width every valid input hits a row (line 9): verified for admitted inputs
+proved: width rows 1 and 2 never both hit (line 13): verified for admitted inputs
+proved: width rows 1 and 3 never both hit (line 14): verified for admitted inputs
+proved: width rows 2 and 3 never both hit (line 14): verified for admitted inputs
+proved: width head and tail decomposition of line (checked hint) (line 9): verified for admitted inputs
+proved: flatten termination (line 16): verified for admitted inputs
+proved: flatten reads, slices and calls are defined (line 16): verified for admitted inputs
+proved: flatten callers pass a valid lines (line 16): verified for admitted inputs
+proved: flatten result satisfies the return type (line 16): verified for admitted inputs
+proved: flatten guard of row 1 is defined (line 17): verified for admitted inputs
+proved: flatten guard of row 2 is defined (line 18): verified for admitted inputs
+proved: flatten first element of lines is valid (checked hint) (line 16): verified for admitted inputs
+proved: flatten every valid input hits a row (line 16): verified for admitted inputs
+proved: flatten rows 1 and 2 never both hit (line 18): verified for admitted inputs
+proved: flatten head and tail decomposition of lines (checked hint) (line 16): verified for admitted inputs
+proved: greedy reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: greedy callers pass a valid lines (line 21): verified for admitted inputs
+proved: greedy guard of row 1 is defined (line 23): verified for admitted inputs
+proved: greedy element satisfies its type (line 23): verified for admitted inputs
+proved: greedy element satisfies its type (line 23): verified for admitted inputs
+proved: greedy element satisfies its type (line 23): verified for admitted inputs
+proved: greedy first element of lines is valid (checked hint) (line 21): verified for admitted inputs
+proved: greedy every valid input hits a row (line 21): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 25): verified for admitted inputs
+proved: main callers pass a valid words (line 25): verified for admitted inputs
+proved: main callers pass a valid w (line 25): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 26): verified for admitted inputs
+proved: main element satisfies its type (line 26): verified for admitted inputs
+proved: main result satisfies the return type (line 25): verified for admitted inputs
+proved: main ensures clause 1 (line 27): verified for admitted inputs
+proved: main ensures clause 2 (line 28): verified for admitted inputs
+proved: main element satisfies its type (line 28): verified for admitted inputs
+proved: main ensures clause 3 (line 29): verified for admitted inputs
+proved: main guard of row 1 is defined (line 30): verified for admitted inputs
+proved: main guard of row 2 is defined (line 31): verified for admitted inputs
+proved: main first element of words is valid (checked hint) (line 25): verified for admitted inputs
+proved: main every valid input hits a row (line 25): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 31): verified for admitted inputs
+proved: main head and tail decomposition of words (checked hint) (line 25): verified for admitted inputs
+proved: wrap termination (line 34): verified for admitted inputs
+proved: wrap reads, slices and calls are defined (line 34): verified for admitted inputs
+proved: wrap callers pass a valid words (line 34): verified for admitted inputs
+proved: wrap callers pass a valid current (line 34): verified for admitted inputs
+proved: wrap callers pass a valid w (line 34): verified for admitted inputs
+proved: wrap callers establish requires clause 1 (line 35): verified for admitted inputs
+proved: wrap element satisfies its type (line 35): verified for admitted inputs
+proved: wrap callers establish requires clause 2 (line 36): verified for admitted inputs
+proved: wrap result satisfies the return type (line 34): verified for admitted inputs
+proved: wrap ensures clause 1 (line 37): verified for admitted inputs
+proved: wrap ensures clause 2 (line 38): verified for admitted inputs
+proved: wrap ensures clause 3 (line 39): verified for admitted inputs
+proved: wrap element satisfies its type (line 39): verified for admitted inputs
+proved: wrap ensures clause 4 (line 40): verified for admitted inputs
+proved: wrap guard of row 1 is defined (line 41): verified for admitted inputs
+proved: wrap guard of row 2 is defined (line 42): verified for admitted inputs
+proved: wrap guard of row 3 is defined (line 43): verified for admitted inputs
+proved: wrap first element of words is valid (checked hint) (line 34): verified for admitted inputs
+proved: wrap every valid input hits a row (line 34): verified for admitted inputs
+proved: wrap rows 1 and 2 never both hit (line 42): verified for admitted inputs
+proved: wrap rows 1 and 3 never both hit (line 43): verified for admitted inputs
+proved: wrap rows 2 and 3 never both hit (line 43): verified for admitted inputs
+proved: wrap head and tail decomposition of words (checked hint) (line 34): verified for admitted inputs
+proved: push termination (line 46): verified for admitted inputs
+proved: push reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: push callers pass a valid line (line 46): verified for admitted inputs
+proved: push callers pass a valid x (line 46): verified for admitted inputs
+proved: push result satisfies the return type (line 46): verified for admitted inputs
+proved: push ensures clause 1 (line 47): verified for admitted inputs
+proved: push ensures clause 2 (line 48): verified for admitted inputs
+proved: push guard of row 1 is defined (line 49): verified for admitted inputs
+proved: push guard of row 2 is defined (line 50): verified for admitted inputs
+proved: push every valid input hits a row (line 46): verified for admitted inputs
+proved: push rows 1 and 2 never both hit (line 50): verified for admitted inputs
+checked: witness width: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness flatten: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness greedy: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness main: 300 tried, 252 admitted. 252 admitted inputs passed out of 300 generated
+checked: witness wrap: 500 tried, 231 admitted. 231 admitted inputs passed out of 500 generated
+checked: witness push: 300 tried, 290 admitted. 290 admitted inputs passed out of 300 generated

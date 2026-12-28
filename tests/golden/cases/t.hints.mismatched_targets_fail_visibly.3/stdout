@@ -1,0 +1,13 @@
+checked: examples: 7 passed
+unresolved: strictly proof hints (line 34): `fn strictly(d: Dir, y: Int, f: Int) -> Bool`: proof hint rejected: nearest.dfy is stale, f_strictly is now f_strictly(v_d: T_Dir, v_y: int, v_f: int): (v_result: bool)
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness keeps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness flip: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: witness ahead: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: witness strictly: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: witness any_ahead: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness no_closer: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness nearest: 500 tried, 337 admitted. 337 admitted inputs passed out of 500 generated
+checked: witness closer: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: witness least: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: witness most: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated

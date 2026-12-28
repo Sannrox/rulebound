@@ -1,0 +1,17 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri termination (line 2): `fn tri(n: Int) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri reads, slices and calls are defined (line 2): `fn tri(n: Int) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri callers establish requires clause 1 (line 3): `requires n >= 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri ensures clause 1 (line 4): `ensures result >= 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri guard of row 1 is defined (line 5): `when n == 0 => 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri guard of row 2 is defined (line 6): `when n > 0 => n + tri(n - 1)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri every valid input hits a row (line 2): `fn tri(n: Int) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri rows 1 and 2 never both hit (line 6): `when n > 0 => n + tri(n - 1)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main reads, slices and calls are defined (line 8): `fn main(a: Int, b: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main callers establish requires clause 1 (line 9): `requires 0 <= a and 0 <= b`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main ensures clause 1 (line 10): `ensures result`: a postcondition could not be proved for row 1 (line 11)
+unresolved: main guard of row 1 is defined (line 11): `when true => tri(a) <= tri(b)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main every valid input hits a row (line 8): `fn main(a: Int, b: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+checked: witness tri: 4 tried, 4 admitted. 4 admitted inputs passed out of 4 generated
+counterexample: witness main: 3 tried, 3 admitted. failure replayed at line 10 [post]: main(1, 0): ensures clause 1 failed for result false: `result`

@@ -1,0 +1,1 @@
+<stdin>:2:3: run requires: main([1, 2, 3], [3, 1]): requires clause 1 failed: `all(x in xs, any(y in ys, x == y))` with xs = [1, 2, 3], ys = [3, 1], all(...) false at x = 2

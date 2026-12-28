@@ -1,0 +1,7 @@
+// The same with any, which is translated over positions and over elements.
+type D = Int where self > 0
+
+fn main(a: Int, ds: List<D>) -> Bool
+  when true => any(d in ds[:len(ds)], a % d == 0) or not any(d in ds[:len(ds)], a % d == 0)
+
+example main(7, [1, 2])

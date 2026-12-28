@@ -1,0 +1,1 @@
+<stdin>:2:16: run bounds: main([1, 2, 3], 2, 1): slice 2:1 is out of range for a list of length 3 at `xs[i:j]` with xs = [1, 2, 3], i = 2, j = 1

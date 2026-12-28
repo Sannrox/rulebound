@@ -1,0 +1,9 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+// A name bound in a body under a row is not visible behind that body.
+fn main(s: Shape, n: Int) -> Int
+  when n > 0 =>
+    match s
+      Circle(r) => r
+      Square(w) => w
+      Empty => 0
+  when n <= 0 => r

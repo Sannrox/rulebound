@@ -1,0 +1,98 @@
+checked: examples: 12 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: count termination (line 10): verified for admitted inputs
+proved: count reads, slices and calls are defined (line 10): verified for admitted inputs
+proved: count ensures clause 1 (line 11): verified for admitted inputs
+proved: count guard of row 1 is defined (line 12): verified for admitted inputs
+proved: count guard of row 2 is defined (line 13): verified for admitted inputs
+proved: count guard of row 3 is defined (line 14): verified for admitted inputs
+proved: count every valid input hits a row (line 10): verified for admitted inputs
+proved: count rows 1 and 2 never both hit (line 13): verified for admitted inputs
+proved: count rows 1 and 3 never both hit (line 14): verified for admitted inputs
+proved: count rows 2 and 3 never both hit (line 14): verified for admitted inputs
+proved: count head and tail decomposition of ballots (checked hint) (line 10): verified for admitted inputs
+proved: beats_rest reads, slices and calls are defined (line 17): verified for admitted inputs
+proved: beats_rest callers establish requires clause 1 (line 18): verified for admitted inputs
+proved: beats_rest guard of row 1 is defined (line 19): verified for admitted inputs
+proved: beats_rest every valid input hits a row (line 17): verified for admitted inputs
+proved: decided reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: decided callers establish requires clause 1 (line 22): verified for admitted inputs
+proved: decided match subject 1 is defined (line 23): verified for admitted inputs
+proved: decided patterns of row 1 are defined (line 24): verified for admitted inputs
+proved: decided patterns of row 2 are defined (line 25): verified for admitted inputs
+proved: decided every valid input hits a row (line 21): verified for admitted inputs
+proved: decided rows 1 and 2 never both hit (line 25): verified for admitted inputs
+proved: zeros termination (line 28): verified for admitted inputs
+proved: zeros reads, slices and calls are defined (line 28): verified for admitted inputs
+proved: zeros callers establish requires clause 1 (line 29): verified for admitted inputs
+proved: zeros ensures clause 1 (line 30): verified for admitted inputs
+proved: zeros ensures clause 2 (line 31): verified for admitted inputs
+proved: zeros guard of row 1 is defined (line 32): verified for admitted inputs
+proved: zeros guard of row 2 is defined (line 33): verified for admitted inputs
+proved: zeros every valid input hits a row (line 28): verified for admitted inputs
+proved: zeros rows 1 and 2 never both hit (line 33): verified for admitted inputs
+proved: bump reads, slices and calls are defined (line 36): verified for admitted inputs
+proved: bump callers establish requires clause 1 (line 37): verified for admitted inputs
+proved: bump ensures clause 1 (line 38): verified for admitted inputs
+proved: bump ensures clause 2 (line 39): verified for admitted inputs
+proved: bump ensures clause 3 (line 40): verified for admitted inputs
+proved: bump ensures clause 4 (line 41): verified for admitted inputs
+proved: bump guard of row 1 is defined (line 42): verified for admitted inputs
+proved: bump every valid input hits a row (line 36): verified for admitted inputs
+proved: tally termination (line 44): verified for admitted inputs
+proved: tally reads, slices and calls are defined (line 44): verified for admitted inputs
+proved: tally callers establish requires clause 1 (line 45): verified for admitted inputs
+proved: tally callers establish requires clause 2 (line 46): verified for admitted inputs
+proved: tally ensures clause 1 (line 47): verified for admitted inputs
+proved: tally ensures clause 2 (line 48): verified for admitted inputs
+proved: tally guard of row 1 is defined (line 49): verified for admitted inputs
+proved: tally guard of row 2 is defined (line 50): verified for admitted inputs
+proved: tally every valid input hits a row (line 44): verified for admitted inputs
+proved: tally rows 1 and 2 never both hit (line 50): verified for admitted inputs
+proved: tally head and tail decomposition of ballots (checked hint) (line 44): verified for admitted inputs
+proved: top reads, slices and calls are defined (line 53): verified for admitted inputs
+proved: top callers establish requires clause 1 (line 54): verified for admitted inputs
+proved: top guard of row 1 is defined (line 55): verified for admitted inputs
+proved: top every valid input hits a row (line 53): verified for admitted inputs
+proved: lead termination (line 59): verified for admitted inputs
+proved: lead reads, slices and calls are defined (line 59): verified for admitted inputs
+proved: lead callers establish requires clause 1 (line 60): verified for admitted inputs
+proved: lead callers establish requires clause 2 (line 61): verified for admitted inputs
+proved: lead ensures clause 1 (line 62): verified for admitted inputs
+proved: lead guard of row 1 is defined (line 63): verified for admitted inputs
+proved: lead guard of row 2 is defined (line 64): verified for admitted inputs
+proved: lead guard of row 3 is defined (line 65): verified for admitted inputs
+proved: lead guard of row 4 is defined (line 66): verified for admitted inputs
+proved: lead every valid input hits a row (line 59): verified for admitted inputs
+proved: lead rows 1 and 2 never both hit (line 64): verified for admitted inputs
+proved: lead rows 1 and 3 never both hit (line 65): verified for admitted inputs
+proved: lead rows 2 and 3 never both hit (line 65): verified for admitted inputs
+proved: lead rows 1 and 4 never both hit (line 66): verified for admitted inputs
+proved: lead rows 2 and 4 never both hit (line 66): verified for admitted inputs
+proved: lead rows 3 and 4 never both hit (line 66): verified for admitted inputs
+proved: verdict reads, slices and calls are defined (line 68): verified for admitted inputs
+proved: verdict guard of row 1 is defined (line 69): verified for admitted inputs
+proved: verdict guard of row 2 is defined (line 70): verified for admitted inputs
+proved: verdict every valid input hits a row (line 68): verified for admitted inputs
+proved: verdict rows 1 and 2 never both hit (line 70): verified for admitted inputs
+proved: from_counts reads, slices and calls are defined (line 72): verified for admitted inputs
+proved: from_counts callers establish requires clause 1 (line 73): verified for admitted inputs
+proved: from_counts guard of row 1 is defined (line 74): verified for admitted inputs
+proved: from_counts every valid input hits a row (line 72): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 76): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 77): verified for admitted inputs
+proved: main callers establish requires clause 2 (line 78): verified for admitted inputs
+proved: main ensures clause 1 (line 79): verified for admitted inputs
+proved: main guard of row 1 is defined (line 80): verified for admitted inputs
+proved: main every valid input hits a row (line 76): verified for admitted inputs
+checked: witness count: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness beats_rest: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness decided: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness zeros: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated
+checked: witness bump: 270 tried, 66 admitted. 66 admitted inputs passed out of 270 generated
+checked: witness tally: 240 tried, 138 admitted. 138 admitted inputs passed out of 240 generated
+checked: witness top: 500 tried, 223 admitted. 223 admitted inputs passed out of 500 generated
+checked: witness lead: 500 tried, 18 admitted. 18 admitted inputs passed out of 500 generated
+checked: witness verdict: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness from_counts: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: witness main: 240 tried, 138 admitted. 138 admitted inputs passed out of 240 generated

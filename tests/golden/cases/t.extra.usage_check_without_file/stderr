@@ -1,0 +1,2 @@
+usage: python3 -m rulebound check [-h] [--json] [--version] FILE
+python3 -m rulebound check: error: the following arguments are required: FILE

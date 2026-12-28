@@ -1,0 +1,5 @@
+run
+examples/unfamiliar/08_config_merge.rule
+[Unset]
+[Value(5)]
+[Value(5)]

@@ -1,0 +1,3 @@
+fn main(xs: List<Int>) -> Int
+  requires not any(x in xs, x < 0)
+  when true => len(xs)

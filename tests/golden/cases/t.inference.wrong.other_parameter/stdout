@@ -1,0 +1,30 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@pick*/ /*#1*/  ghost function f_pick(v_a: seq<int>, v_b: seq<int>): (v_result: seq<int>)
+  /*#2*/ requires (|v_a| > 0)
+  /*#3*/ ensures (|v_result| == (|v_a| - 1))
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  v_a[1..]
+}
+/*@walk*/ /*#7*/ /*#6*/ ghost function f_walk(v_xs: seq<int>, v_ys: seq<int>): (v_result: int)
+  /*#8*/ requires (|v_ys| > 1)
+{
+  var g0 := (|v_xs| == 0); /*#9*/
+  var g1 := (|v_xs| > 0); /*#10*/
+  assert g0 || g1; /*#11*/
+  assert !(g0 && g1); /*#12*/
+  if g0 then 0 else
+  (1 + f_walk(f_pick(v_ys, v_xs), v_ys))
+}
+/*@main*/ /*#13*/  ghost function f_main(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := true; /*#14*/
+  assert g0; /*#15*/
+  f_walk(v_xs, [1, 2])
+}

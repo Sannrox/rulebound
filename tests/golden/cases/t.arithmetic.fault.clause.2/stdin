@@ -1,0 +1,5 @@
+// A division in a clause is checked like one in a row.
+fn main(a: Int, b: Int) -> Int
+  ensures a % b == 0 implies result * b == a
+  when b > 0 => a / b
+  when b <= 0 => 0

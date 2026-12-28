@@ -1,0 +1,4 @@
+run
+examples/unseen/01_claim_coverage.rule
+Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }
+Claim { id = 1, treatment = 4, treated = 130, filed = 220, accident = false }

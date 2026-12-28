@@ -1,0 +1,1 @@
+<stdin>:3:3: run post: least(5, 2): ensures clause 1 failed for result 5: `result == min(a, b)` with min(a, b) = 2, a = 5, b = 2, called from main(5, 2) at line 8

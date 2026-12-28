@@ -1,0 +1,1 @@
+<stdin>:3:23: check syntax: a pattern without _ is a whole value, write ts[0] != Text

@@ -1,0 +1,5 @@
+// a / 60 * h multiplies the quotient, which differs from a * h / 60 under rounding down.
+fn main(a: Int, h: Int) -> List<Int>
+  when true => [a / 60 * h, a * h / 60, (a / 60) * h, a / (60 * h + 1)]
+
+example main(90, 7) == [7, 10, 7, 0]

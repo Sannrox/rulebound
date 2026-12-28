@@ -1,0 +1,123 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Policy = C_Policy(d_starts: int, d_ends: int, d_waiting: int, d_excluded: seq<int>)
+datatype T_Claim = C_Claim(d_id: int, d_treatment: int, d_treated: int, d_filed: int, d_accident: bool)
+datatype T_Reason = C_NotInForce | C_InWaitingPeriod | C_Excluded | C_FiledLate | C_FiledBeforeTreatment
+datatype T_Verdict = C_Covered | C_Denied(a_Denied_0: T_Reason)
+/*@Policy*/ /*#1*/ ghost predicate V_Policy(v: T_Policy)
+{
+  V_Days(v.d_waiting)
+}
+/*@Days*/ /*#2*/ ghost predicate V_Days(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@filing_days*/ /*#3*/  ghost function f_filing_days(): (v_result: int)
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  90
+}
+/*@in_force*/ /*#6*/  ghost function f_in_force(v_p: T_Policy, v_c: T_Claim): (v_result: bool)
+  /*#7*/ requires V_Policy(v_p)
+{
+  var g0 := true; /*#8*/
+  assert g0; /*#9*/
+  (v_p.d_starts <= v_c.d_treated < v_p.d_ends)
+}
+/*@waited*/ /*#10*/  ghost function f_waited(v_p: T_Policy, v_c: T_Claim): (v_result: bool)
+  /*#11*/ requires V_Policy(v_p)
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  (v_c.d_accident || (v_c.d_treated >= (v_p.d_starts + v_p.d_waiting)))
+}
+/*@in_time*/ /*#14*/  ghost function f_in_time(v_c: T_Claim): (v_result: bool)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  (v_c.d_filed <= (v_c.d_treated + f_filing_days()))
+}
+/*@entitled*/ /*#17*/  ghost function f_entitled(v_p: T_Policy, v_c: T_Claim): (v_result: bool)
+  /*#18*/ requires V_Policy(v_p)
+{
+  var g0 := true; /*#19*/
+  assert g0; /*#20*/
+  (((((v_c.d_filed >= v_c.d_treated) && f_in_force(v_p, v_c)) && f_waited(v_p, v_c)) && (v_c.d_treatment !in v_p.d_excluded)) && f_in_time(v_c))
+}
+/*@justified*/ /*#21*/  ghost function f_justified(v_p: T_Policy, v_c: T_Claim, v_r: T_Reason): (v_result: bool)
+  /*#22*/ requires V_Policy(v_p)
+{
+  var s0 := v_r; /*#23*/
+  var g0 := s0.C_FiledBeforeTreatment?; /*#24*/
+  var g1 := s0.C_NotInForce?; /*#25*/
+  var g2 := s0.C_InWaitingPeriod?; /*#26*/
+  var g3 := s0.C_Excluded?; /*#27*/
+  var g4 := s0.C_FiledLate?; /*#28*/
+  assert g0 || g1 || g2 || g3 || g4; /*#29*/
+  assert !(g0 && g1); /*#30*/
+  assert !(g0 && g2); /*#31*/
+  assert !(g1 && g2); /*#32*/
+  assert !(g0 && g3); /*#33*/
+  assert !(g1 && g3); /*#34*/
+  assert !(g2 && g3); /*#35*/
+  assert !(g0 && g4); /*#36*/
+  assert !(g1 && g4); /*#37*/
+  assert !(g2 && g4); /*#38*/
+  assert !(g3 && g4); /*#39*/
+  if g0 then (v_c.d_filed < v_c.d_treated) else
+  if g1 then (!f_in_force(v_p, v_c)) else
+  if g2 then (f_in_force(v_p, v_c) && (!f_waited(v_p, v_c))) else
+  if g3 then (v_c.d_treatment in v_p.d_excluded) else
+  (!f_in_time(v_c))
+}
+/*@honest*/ /*#40*/  ghost function f_honest(v_p: T_Policy, v_c: T_Claim, v_v: T_Verdict): (v_result: bool)
+  /*#41*/ requires V_Policy(v_p)
+{
+  var s0 := v_v; /*#42*/
+  var g0 := s0.C_Covered?; /*#43*/
+  var g1 := s0.C_Denied?; /*#44*/
+  assert g0 || g1; /*#45*/
+  assert !(g0 && g1); /*#46*/
+  if g0 then f_entitled(v_p, v_c) else
+  (var v_r := s0.a_Denied_0; f_justified(v_p, v_c, v_r))
+}
+/*@main*/ /*#47*/  ghost function f_main(v_p: T_Policy, v_c: T_Claim): (v_result: T_Verdict)
+  /*#48*/ requires V_Policy(v_p)
+  /*#49*/ ensures ((v_result == C_Covered) == f_entitled(v_p, v_c))
+  /*#50*/ ensures f_honest(v_p, v_c, v_result)
+  /*#51*/ ensures ((v_result == C_Denied(C_FiledLate)) ==> f_entitled(v_p, v_c.(d_filed := v_c.d_treated)))
+{
+  var g0 := (v_c.d_filed < v_c.d_treated); /*#52*/
+  var g1 := (v_c.d_filed >= v_c.d_treated); /*#53*/
+  assert g0 || g1; /*#68*/
+  assert !(g0 && g1); /*#69*/
+  if g0 then C_Denied(C_FiledBeforeTreatment) else
+  (
+    var g1_0 := (!f_in_force(v_p, v_c)); /*#54*/
+    var g1_1 := (f_in_force(v_p, v_c) && (!f_waited(v_p, v_c))); /*#55*/
+    var g1_2 := (f_in_force(v_p, v_c) && f_waited(v_p, v_c)); /*#56*/
+    assert g1_0 || g1_1 || g1_2; /*#64*/
+    assert !(g1_0 && g1_1); /*#65*/
+    assert !(g1_0 && g1_2); /*#66*/
+    assert !(g1_1 && g1_2); /*#67*/
+    if g1_0 then C_Denied(C_NotInForce) else
+    if g1_1 then C_Denied(C_InWaitingPeriod) else
+    (
+      var g1_2_0 := (v_c.d_treatment in v_p.d_excluded); /*#57*/
+      var g1_2_1 := ((v_c.d_treatment !in v_p.d_excluded) && (!f_in_time(v_c))); /*#58*/
+      var g1_2_2 := ((v_c.d_treatment !in v_p.d_excluded) && f_in_time(v_c)); /*#59*/
+      assert g1_2_0 || g1_2_1 || g1_2_2; /*#60*/
+      assert !(g1_2_0 && g1_2_1); /*#61*/
+      assert !(g1_2_0 && g1_2_2); /*#62*/
+      assert !(g1_2_1 && g1_2_2); /*#63*/
+      if g1_2_0 then C_Denied(C_Excluded) else
+      if g1_2_1 then C_Denied(C_FiledLate) else
+      C_Covered
+    )
+  )
+}

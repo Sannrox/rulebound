@@ -1,0 +1,11 @@
+// Three obligations fail: no row of step takes 0, its second row breaks its guarantee, and
+// main breaks its own. A line without a cause names the three in source order, which is
+// not the order of the report: the rows of step are covered on line 3.
+fn step(n: Int) -> Int
+  ensures result > n
+  when n > 0 => n + 1
+  when n < 0 => n
+
+fn main(n: Int) -> Int
+  ensures result > 0
+  when true => n

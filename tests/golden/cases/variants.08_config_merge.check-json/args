@@ -1,0 +1,3 @@
+check
+examples/variants/08_config_merge.rule
+--json

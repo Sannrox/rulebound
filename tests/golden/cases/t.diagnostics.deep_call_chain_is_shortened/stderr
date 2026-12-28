@@ -1,0 +1,1 @@
+<stdin>:2:3: run post: down(0): ensures clause 1 failed for result 0: `result > 0`, called from down(1) at line 4, down(2) at line 4, 4 more, main(6) at line 6

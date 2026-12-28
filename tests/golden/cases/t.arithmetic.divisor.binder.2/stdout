@@ -1,0 +1,12 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: Below refinement predicate is defined (line 2): `type Below = Int where self < 0`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main reads, slices and calls are defined (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Bool`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main callers pass a valid ds (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Bool`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main guard of row 1 is defined (line 5): `when b * b == 1522756 => all(d in ds, a / d <= a)`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main element satisfies its type (line 5): `when b * b == 1522756 => all(d in ds, a / d <= a)`: divisor might not be positive
+unresolved: main guard of row 2 is defined (line 6): `when b * b != 1522756 => true`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main first element of ds is valid (checked hint) (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Bool`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main every valid input hits a row (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Bool`: the program is not proved. Failed: main element satisfies its type (line 5)
+unresolved: main rows 1 and 2 never both hit (line 6): `when b * b != 1522756 => true`: the program is not proved. Failed: main element satisfies its type (line 5)
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

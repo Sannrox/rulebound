@@ -1,0 +1,8 @@
+type Found = Some(Int) | None
+fn main(a: Found, b: Found) -> Int
+  match a
+    None => 0
+    Some(x) =>
+      match b
+        None => x
+        Some(x) => x

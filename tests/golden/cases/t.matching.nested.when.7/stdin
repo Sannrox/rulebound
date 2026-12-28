@@ -1,0 +1,15 @@
+// Adds up the elements that are not negative. The guards of the body under the second row
+// read xs[0], which only that row makes safe.
+fn total(xs: List<Int>) -> Int
+  ensures result >= 0
+  when len(xs) == 0 => 0
+  when len(xs) > 0 =>
+    when xs[0] >= 0 => xs[0] + total(xs[1:])
+    when xs[0] < 0 => total(xs[1:])
+
+fn main(xs: List<Int>) -> Int
+  ensures result >= 0
+  when true => total(xs)
+
+example main([]) == 0
+example main([3, -1, 4]) == 7

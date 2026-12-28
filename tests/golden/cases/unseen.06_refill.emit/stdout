@@ -1,0 +1,134 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Order = C_Order(d_drug: int, d_dose: int, d_times: int, d_start: int, d_days: int)
+datatype T_Prescription = C_Prescription(d_order: T_Order, d_refills: int, d_valid_until: int)
+datatype T_Decision = C_Dispense | C_TooEarly(a_TooEarly_0: int) | C_UsedUp | C_NeedsRenewal
+/*@Positive*/ /*#1*/ ghost predicate V_Positive(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Natural*/ /*#2*/ ghost predicate V_Natural(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Order*/ /*#3*/ ghost predicate V_Order(v: T_Order)
+{
+  V_Positive(v.d_dose) && V_Positive(v.d_times) && V_Positive(v.d_days)
+}
+/*@Prescription*/ /*#4*/ ghost predicate V_Prescription(v: T_Prescription)
+{
+  V_Order(v.d_order) && V_Natural(v.d_refills)
+}
+/*@supplied_until*/ /*#6*/  ghost function f_supplied_until(v_o: T_Order, v_fills: seq<int>): (v_result: int)
+  /*#7*/ requires V_Order(v_o)
+  /*#5*/ decreases |v_fills|
+{
+  var g0 := (|v_fills| == 0); /*#8*/
+  var g1 := (|v_fills| > 0); /*#9*/
+  assert g0 || g1; /*#10*/
+  assert !(g0 && g1); /*#11*/
+  assert |v_fills| > 0 ==> v_fills == [v_fills[0]] + v_fills[1..]; /*#12*/
+  if g0 then v_o.d_start else
+  f_after_fill(v_o, f_supplied_until(v_o, v_fills[1..]), v_fills[0])
+}
+/*@after_fill*/ /*#13*/  ghost function f_after_fill(v_o: T_Order, v_until: int, v_day: int): (v_result: int)
+  /*#14*/ requires V_Order(v_o)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  ((if (v_until >= v_day) then v_until else v_day) + v_o.d_days)
+}
+/*@latest_first*/ /*#17*/  ghost function f_latest_first(v_fills: seq<int>): (v_result: bool)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  (forall v_i: int :: 1 <= v_i < |v_fills| ==> (v_fills[v_i] <= v_fills[(v_i - 1)]))
+}
+/*@earliest*/ /*#20*/  ghost function f_earliest(v_o: T_Order, v_fills: seq<int>): (v_result: int)
+  /*#21*/ requires V_Order(v_o)
+{
+  var g0 := (|v_fills| == 0); /*#22*/
+  var g1 := (|v_fills| > 0); /*#23*/
+  assert g0 || g1; /*#24*/
+  assert !(g0 && g1); /*#25*/
+  if g0 then v_o.d_start else
+  (f_supplied_until(v_o, v_fills) - (v_o.d_days / 4))
+}
+/*@in_hand*/ /*#26*/  ghost function f_in_hand(v_o: T_Order, v_fills: seq<int>, v_today: int): (v_result: int)
+  /*#27*/ requires V_Order(v_o)
+{
+  var g0 := true; /*#28*/
+  assert g0; /*#29*/
+  (f_after_fill(v_o, f_supplied_until(v_o, v_fills), v_today) - v_today)
+}
+/*@right*/ /*#30*/  ghost function f_right(v_p: T_Prescription, v_fills: seq<int>, v_today: int, v_d: T_Decision): (v_result: bool)
+  /*#31*/ requires V_Prescription(v_p)
+{
+  var s0 := v_d; /*#32*/
+  var g0 := s0.C_Dispense?; /*#33*/
+  var g1 := s0.C_TooEarly?; /*#34*/
+  var g2 := s0.C_UsedUp?; /*#35*/
+  var g3 := s0.C_NeedsRenewal?; /*#36*/
+  assert g0 || g1 || g2 || g3; /*#37*/
+  assert !(g0 && g1); /*#38*/
+  assert !(g0 && g2); /*#39*/
+  assert !(g1 && g2); /*#40*/
+  assert !(g0 && g3); /*#41*/
+  assert !(g1 && g3); /*#42*/
+  assert !(g2 && g3); /*#43*/
+  if g0 then ((((v_today >= f_earliest(v_p.d_order, v_fills)) && (v_today < v_p.d_valid_until)) && (|v_fills| <= v_p.d_refills)) && (f_in_hand(v_p.d_order, v_fills, v_today) <= (v_p.d_order.d_days + (v_p.d_order.d_days / 4)))) else
+  if g1 then (var v_day := s0.a_TooEarly_0; ((((v_today < v_day) && (v_day == f_earliest(v_p.d_order, v_fills))) && (v_day < v_p.d_valid_until)) && (|v_fills| <= v_p.d_refills))) else
+  if g2 then (|v_fills| > v_p.d_refills) else
+  ((|v_fills| <= v_p.d_refills) && ((if (v_today >= f_earliest(v_p.d_order, v_fills)) then v_today else f_earliest(v_p.d_order, v_fills)) >= v_p.d_valid_until))
+}
+/*@main*/ /*#44*/  ghost function f_main(v_p: T_Prescription, v_fills: seq<int>, v_today: int): (v_result: T_Decision)
+  /*#45*/ requires V_Prescription(v_p)
+  /*#46*/ requires f_latest_first(v_fills)
+  /*#47*/ requires (forall k1: int :: 0 <= k1 < |v_fills| ==> (v_fills[k1] <= v_today))
+  /*#48*/ ensures f_right(v_p, v_fills, v_today, v_result)
+{
+  var g0 := (|v_fills| > v_p.d_refills); /*#49*/
+  var g1 := (|v_fills| <= v_p.d_refills); /*#50*/
+  assert g0 || g1; /*#58*/
+  assert !(g0 && g1); /*#59*/
+  if g0 then C_UsedUp else
+  (
+    var g1_0 := ((if (v_today >= f_earliest(v_p.d_order, v_fills)) then v_today else f_earliest(v_p.d_order, v_fills)) >= v_p.d_valid_until); /*#51*/
+    var g1_1 := (((if (v_today >= f_earliest(v_p.d_order, v_fills)) then v_today else f_earliest(v_p.d_order, v_fills)) < v_p.d_valid_until) && (v_today < f_earliest(v_p.d_order, v_fills))); /*#52*/
+    var g1_2 := (((if (v_today >= f_earliest(v_p.d_order, v_fills)) then v_today else f_earliest(v_p.d_order, v_fills)) < v_p.d_valid_until) && (v_today >= f_earliest(v_p.d_order, v_fills))); /*#53*/
+    assert g1_0 || g1_1 || g1_2; /*#54*/
+    assert !(g1_0 && g1_1); /*#55*/
+    assert !(g1_0 && g1_2); /*#56*/
+    assert !(g1_1 && g1_2); /*#57*/
+    if g1_0 then C_NeedsRenewal else
+    if g1_1 then C_TooEarly(f_earliest(v_p.d_order, v_fills)) else
+    C_Dispense
+  )
+}
+/*@promise_kept*/ /*#60*/  ghost function f_promise_kept(v_p: T_Prescription, v_fills: seq<int>, v_today: int): (v_result: bool)
+  /*#61*/ requires V_Prescription(v_p)
+  /*#62*/ requires f_latest_first(v_fills)
+  /*#63*/ requires (forall k6: int :: 0 <= k6 < |v_fills| ==> (v_fills[k6] <= v_today))
+  /*#64*/ ensures v_result
+{
+  var s0 := f_main(v_p, v_fills, v_today); /*#65*/
+  var g0 := s0.C_TooEarly?; /*#66*/
+  var g1 := s0.C_Dispense?; /*#67*/
+  var g2 := s0.C_UsedUp?; /*#68*/
+  var g3 := s0.C_NeedsRenewal?; /*#69*/
+  assert g0 || g1 || g2 || g3; /*#70*/
+  assert !(g0 && g1); /*#71*/
+  assert !(g0 && g2); /*#72*/
+  assert !(g1 && g2); /*#73*/
+  assert !(g0 && g3); /*#74*/
+  assert !(g1 && g3); /*#75*/
+  assert !(g2 && g3); /*#76*/
+  if g0 then (var v_day := s0.a_TooEarly_0; (f_main(v_p, v_fills, v_day) == C_Dispense)) else
+  if g1 then true else
+  if g2 then true else
+  true
+}

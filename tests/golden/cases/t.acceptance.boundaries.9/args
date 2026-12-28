@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Free
+Confirm(7, 1)
+0

@@ -1,0 +1,25 @@
+checked: examples: 0 passed
+checked: cases quorum: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases quote_age: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases saved_age: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases fresh: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases one_vote_each: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases usable: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases quote_of: 433 tried, 433 admitted. 433 admitted inputs passed out of 433 generated
+checked: cases at_most: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases at_least: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases middle: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases saved_usable: 366 tried, 366 admitted. 366 admitted inputs passed out of 366 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+counterexample: cases main: 1937 tried, 1560 admitted. failure replayed at line 68 [post]: main([Answer { provider = -1, reply = Quote(1, 0) }, Answer { provider = 0, reply = TimedOut }, Answer { provider = 1, reply = Quote(1, 0) }], NoRate, 0): ensures clause 1 failed for result Live(1): `right(usable(answers, now), saved, now, result)` with usable(answers, now) = [1, 1], saved = NoRate, now = 0, answers = [Answer { provider = -1, reply = Quote(1, 0) }, Answer { provider = 0, reply = TimedOut }, Answer { provider = 1, reply = Quote(1, 0) }]
+checked: cases median: 368 tried, 367 admitted. 367 admitted inputs passed out of 368 generated
+checked: cases sort: 268 tried, 268 admitted. 268 admitted inputs passed out of 268 generated
+checked: cases insert: 300 tried, 190 admitted. 190 admitted inputs passed out of 300 generated
+checked: cases sorted_counts: 743 tried, 127 admitted. 127 admitted inputs passed out of 743 generated
+checked: cases all_at_least: 500 tried, 145 admitted. 145 admitted inputs passed out of 500 generated
+checked: cases same_counts: 749 tried, 749 admitted. 749 admitted inputs passed out of 749 generated
+checked: cases one_if: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: cases front_counts: 741 tried, 741 admitted. 741 admitted inputs passed out of 741 generated
+checked: cases insert_counts: 942 tried, 704 admitted. 704 admitted inputs passed out of 942 generated
+checked: cases one_liar_is_harmless: 1500 tried, 1086 admitted. 1086 admitted inputs passed out of 1500 generated. 1 of 3 rows not taken: line 153
+checked: cases split_counts: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated

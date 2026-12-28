@@ -1,0 +1,418 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Hold = C_Free | C_Held(a_Held_0: int, a_Held_1: int, a_Held_2: int)
+datatype T_Slot = C_Slot(d_last_token: int, d_hold: T_Hold)
+datatype T_Command = C_Acquire(a_Acquire_0: int, a_Acquire_1: int) | C_Renew(a_Renew_0: int, a_Renew_1: int, a_Renew_2: int) | C_Release(a_Release_0: int, a_Release_1: int)
+datatype T_Answer = C_Granted(a_Granted_0: int, a_Granted_1: int) | C_Released | C_Contended(a_Contended_0: int, a_Contended_1: int) | C_Lost(a_Lost_0: int) | C_Full
+datatype T_Step = C_Step(d_slot: T_Slot, d_answer: T_Answer)
+datatype T_Event = C_Event(d_command: T_Command, d_now: int)
+/*@Natural*/ /*#1*/ ghost predicate V_Natural(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Hold*/ /*#2*/ ghost predicate V_Hold(v: T_Hold)
+{
+  (v.C_Held? ==> V_Natural(v.a_Held_1))
+}
+/*@Slot*/ /*#3*/ ghost predicate V_Slot(v: T_Slot)
+{
+  V_Natural(v.d_last_token) && V_Hold(v.d_hold)
+}
+/*@Command*/ /*#4*/ ghost predicate V_Command(v: T_Command)
+{
+  (v.C_Acquire? ==> V_Natural(v.a_Acquire_1)) && (v.C_Renew? ==> V_Natural(v.a_Renew_2))
+}
+/*@Answer*/ /*#5*/ ghost predicate V_Answer(v: T_Answer)
+{
+  (v.C_Granted? ==> V_Natural(v.a_Granted_0)) && (v.C_Contended? ==> V_Natural(v.a_Contended_1)) && (v.C_Lost? ==> V_Natural(v.a_Lost_0))
+}
+/*@Step*/ /*#6*/ ghost predicate V_Step(v: T_Step)
+{
+  V_Slot(v.d_slot) && V_Answer(v.d_answer)
+}
+/*@Event*/ /*#7*/ ghost predicate V_Event(v: T_Event)
+{
+  V_Command(v.d_command) && V_Natural(v.d_now)
+}
+/*@largest*/ /*#8*/  ghost function f_largest(): (v_result: int)
+{
+  var g0 := true; /*#9*/
+  assert g0; /*#10*/
+  18446744073709551615
+}
+/*@sound*/ /*#11*/  ghost function f_sound(v_s: T_Slot): (v_result: bool)
+  /*#12*/ requires V_Slot(v_s)
+{
+  var s0 := v_s.d_hold; /*#13*/
+  var g0 := s0.C_Free?; /*#14*/
+  var g1 := s0.C_Held?; /*#15*/
+  assert g0 || g1; /*#16*/
+  assert !(g0 && g1); /*#17*/
+  if g0 then (v_s.d_last_token <= f_largest()) else
+  (var v_t := s0.a_Held_1; (((v_t == v_s.d_last_token) && (v_t > 0)) && (v_t <= f_largest())))
+}
+/*@live*/ /*#18*/  ghost function f_live(v_s: T_Slot, v_now: int): (v_result: bool)
+  /*#19*/ requires V_Slot(v_s)
+{
+  var s0 := v_s.d_hold; /*#20*/
+  var g0 := s0.C_Free?; /*#21*/
+  var g1 := s0.C_Held?; /*#22*/
+  assert g0 || g1; /*#23*/
+  assert !(g0 && g1); /*#24*/
+  if g0 then false else
+  (var v_ends := s0.a_Held_2; (v_ends > v_now))
+}
+/*@held_by*/ /*#25*/  ghost function f_held_by(v_s: T_Slot, v_holder: int, v_token: int): (v_result: bool)
+  /*#26*/ requires V_Slot(v_s)
+{
+  var s0 := v_s.d_hold; /*#27*/
+  var g0 := s0.C_Free?; /*#28*/
+  var g1 := s0.C_Held?; /*#29*/
+  assert g0 || g1; /*#30*/
+  assert !(g0 && g1); /*#31*/
+  if g0 then false else
+  (var v_h := s0.a_Held_0; var v_t := s0.a_Held_1; ((v_h == v_holder) && (v_t == v_token)))
+}
+/*@other_holds*/ /*#32*/  ghost function f_other_holds(v_s: T_Slot, v_holder: int, v_now: int): (v_result: bool)
+  /*#33*/ requires V_Slot(v_s)
+{
+  var s0 := v_s.d_hold; /*#34*/
+  var g0 := s0.C_Free?; /*#35*/
+  var g1 := s0.C_Held?; /*#36*/
+  assert g0 || g1; /*#37*/
+  assert !(g0 && g1); /*#38*/
+  if g0 then false else
+  (var v_h := s0.a_Held_0; var v_ends := s0.a_Held_2; ((v_ends > v_now) && (v_h != v_holder)))
+}
+/*@own_live*/ /*#39*/  ghost function f_own_live(v_s: T_Slot, v_holder: int, v_now: int): (v_result: bool)
+  /*#40*/ requires V_Slot(v_s)
+{
+  var s0 := v_s.d_hold; /*#41*/
+  var g0 := s0.C_Free?; /*#42*/
+  var g1 := s0.C_Held?; /*#43*/
+  assert g0 || g1; /*#44*/
+  assert !(g0 && g1); /*#45*/
+  if g0 then false else
+  (var v_h := s0.a_Held_0; var v_ends := s0.a_Held_2; ((v_ends > v_now) && (v_h == v_holder)))
+}
+/*@end_of*/ /*#46*/  ghost function f_end_of(v_now: int, v_ttl: int): (v_result: int)
+  /*#47*/ requires V_Natural(v_ttl)
+  /*#48*/ ensures (v_result <= f_largest())
+  /*#49*/ ensures (((v_now + v_ttl) <= f_largest()) ==> (v_result == (v_now + v_ttl)))
+  /*#50*/ ensures (((v_now + v_ttl) > f_largest()) ==> (v_result == f_largest()))
+{
+  var g0 := true; /*#51*/
+  assert g0; /*#52*/
+  (if ((v_now + v_ttl) <= f_largest()) then (v_now + v_ttl) else f_largest())
+}
+/*@right*/ /*#53*/  ghost function f_right(v_s: T_Slot, v_c: T_Command, v_now: int, v_r: T_Step): (v_result: bool)
+  /*#54*/ requires V_Slot(v_s)
+  /*#55*/ requires V_Command(v_c)
+  /*#56*/ requires V_Step(v_r)
+{
+  var s0 := v_c; /*#57*/
+  var g0 := s0.C_Acquire?; /*#58*/
+  var g1 := s0.C_Renew?; /*#78*/
+  var g2 := s0.C_Release?; /*#98*/
+  assert g0 || g1 || g2; /*#118*/
+  assert !(g0 && g1); /*#119*/
+  assert !(g0 && g2); /*#120*/
+  assert !(g1 && g2); /*#121*/
+  if g0 then (var v_h := s0.a_Acquire_0; var v_ttl := s0.a_Acquire_1;
+    var s0_0 := v_r.d_answer; /*#59*/
+    var g0_0 := s0_0.C_Granted?; /*#60*/
+    var g0_1 := s0_0.C_Contended?; /*#63*/
+    var g0_2 := s0_0.C_Full?; /*#64*/
+    var g0_3 := s0_0.C_Released?; /*#65*/
+    var g0_4 := s0_0.C_Lost?; /*#66*/
+    assert g0_0 || g0_1 || g0_2 || g0_3 || g0_4; /*#67*/
+    assert !(g0_0 && g0_1); /*#68*/
+    assert !(g0_0 && g0_2); /*#69*/
+    assert !(g0_1 && g0_2); /*#70*/
+    assert !(g0_0 && g0_3); /*#71*/
+    assert !(g0_1 && g0_3); /*#72*/
+    assert !(g0_2 && g0_3); /*#73*/
+    assert !(g0_0 && g0_4); /*#74*/
+    assert !(g0_1 && g0_4); /*#75*/
+    assert !(g0_2 && g0_4); /*#76*/
+    assert !(g0_3 && g0_4); /*#77*/
+    if g0_0 then (var v_t := s0_0.a_Granted_0; var v_ends := s0_0.a_Granted_1; (((((!f_other_holds(v_s, v_h, v_now)) && (v_ends == f_end_of(v_now, v_ttl))) && (v_r.d_slot == (var c2 := C_Slot(v_t, (var c1 := C_Held(v_h, v_t, v_ends); assert V_Hold(c1); /*#61*/ c1)); assert V_Slot(c2); /*#62*/ c2))) && (f_own_live(v_s, v_h, v_now) ==> (v_t == v_s.d_last_token))) && ((!f_own_live(v_s, v_h, v_now)) ==> (v_t == (v_s.d_last_token + 1))))) else
+    if g0_1 then (var v_o := s0_0.a_Contended_0; var v_t := s0_0.a_Contended_1; (((v_r.d_slot == v_s) && f_other_holds(v_s, v_h, v_now)) && f_held_by(v_s, v_o, v_t))) else
+    if g0_2 then (((v_r.d_slot == v_s) && (!f_live(v_s, v_now))) && (v_s.d_last_token == f_largest())) else
+    if g0_3 then false else
+    false
+  ) else
+  if g1 then (var v_h := s0.a_Renew_0; var v_t := s0.a_Renew_1; var v_ttl := s0.a_Renew_2;
+    var s1_0 := v_r.d_answer; /*#79*/
+    var g1_0 := s1_0.C_Granted?; /*#80*/
+    var g1_1 := s1_0.C_Lost?; /*#83*/
+    var g1_2 := s1_0.C_Released?; /*#84*/
+    var g1_3 := s1_0.C_Contended?; /*#85*/
+    var g1_4 := s1_0.C_Full?; /*#86*/
+    assert g1_0 || g1_1 || g1_2 || g1_3 || g1_4; /*#87*/
+    assert !(g1_0 && g1_1); /*#88*/
+    assert !(g1_0 && g1_2); /*#89*/
+    assert !(g1_1 && g1_2); /*#90*/
+    assert !(g1_0 && g1_3); /*#91*/
+    assert !(g1_1 && g1_3); /*#92*/
+    assert !(g1_2 && g1_3); /*#93*/
+    assert !(g1_0 && g1_4); /*#94*/
+    assert !(g1_1 && g1_4); /*#95*/
+    assert !(g1_2 && g1_4); /*#96*/
+    assert !(g1_3 && g1_4); /*#97*/
+    if g1_0 then (var v_g := s1_0.a_Granted_0; var v_ends := s1_0.a_Granted_1; ((((f_live(v_s, v_now) && f_held_by(v_s, v_h, v_t)) && (v_g == v_t)) && (v_ends == f_end_of(v_now, v_ttl))) && (v_r.d_slot == (var c4 := C_Slot(v_g, (var c3 := C_Held(v_h, v_g, v_ends); assert V_Hold(c3); /*#81*/ c3)); assert V_Slot(c4); /*#82*/ c4)))) else
+    if g1_1 then (var v_current := s1_0.a_Lost_0; (((v_r.d_slot == v_s) && (v_current == v_s.d_last_token)) && (!(f_live(v_s, v_now) && f_held_by(v_s, v_h, v_t))))) else
+    if g1_2 then false else
+    if g1_3 then false else
+    false
+  ) else
+  (var v_h := s0.a_Release_0; var v_t := s0.a_Release_1;
+    var s2_0 := v_r.d_answer; /*#99*/
+    var g2_0 := s2_0.C_Released?; /*#100*/
+    var g2_1 := s2_0.C_Lost?; /*#103*/
+    var g2_2 := s2_0.C_Granted?; /*#104*/
+    var g2_3 := s2_0.C_Contended?; /*#105*/
+    var g2_4 := s2_0.C_Full?; /*#106*/
+    assert g2_0 || g2_1 || g2_2 || g2_3 || g2_4; /*#107*/
+    assert !(g2_0 && g2_1); /*#108*/
+    assert !(g2_0 && g2_2); /*#109*/
+    assert !(g2_1 && g2_2); /*#110*/
+    assert !(g2_0 && g2_3); /*#111*/
+    assert !(g2_1 && g2_3); /*#112*/
+    assert !(g2_2 && g2_3); /*#113*/
+    assert !(g2_0 && g2_4); /*#114*/
+    assert !(g2_1 && g2_4); /*#115*/
+    assert !(g2_2 && g2_4); /*#116*/
+    assert !(g2_3 && g2_4); /*#117*/
+    if g2_0 then (f_held_by(v_s, v_h, v_t) && (v_r.d_slot == (var c6 := C_Slot(v_s.d_last_token, (var c5 := C_Free; assert V_Hold(c5); /*#101*/ c5)); assert V_Slot(c6); /*#102*/ c6))) else
+    if g2_1 then (var v_current := s2_0.a_Lost_0; (((v_r.d_slot == v_s) && (v_current == v_s.d_last_token)) && (!f_held_by(v_s, v_h, v_t)))) else
+    if g2_2 then false else
+    if g2_3 then false else
+    false
+  )
+}
+/*@main*/ /*#122*/  ghost function f_main(v_s: T_Slot, v_c: T_Command, v_now: int): (v_result: T_Step)
+  /*#123*/ requires V_Slot(v_s)
+  /*#124*/ requires V_Command(v_c)
+  /*#125*/ requires V_Natural(v_now)
+  /*#126*/ requires f_sound(v_s)
+  /*#127*/ ensures V_Step(v_result)
+  /*#128*/ ensures f_sound(v_result.d_slot)
+  /*#129*/ ensures f_right(v_s, v_c, v_now, v_result)
+  /*#130*/ ensures (v_result.d_slot.d_last_token >= v_s.d_last_token)
+{
+  var s0 := v_c; /*#131*/
+  var g0 := s0.C_Acquire?; /*#132*/
+  var g1 := s0.C_Renew?; /*#133*/
+  var g2 := s0.C_Release?; /*#134*/
+  assert g0 || g1 || g2; /*#135*/
+  assert !(g0 && g1); /*#136*/
+  assert !(g0 && g2); /*#137*/
+  assert !(g1 && g2); /*#138*/
+  if g0 then (var v_h := s0.a_Acquire_0; var v_ttl := s0.a_Acquire_1; f_acquire(v_s, v_h, v_ttl, v_now)) else
+  if g1 then (var v_h := s0.a_Renew_0; var v_t := s0.a_Renew_1; var v_ttl := s0.a_Renew_2; f_renew(v_s, v_h, v_t, v_ttl, v_now)) else
+  (var v_h := s0.a_Release_0; var v_t := s0.a_Release_1; f_release(v_s, v_h, v_t))
+}
+/*@acquire*/ /*#139*/  ghost function f_acquire(v_s: T_Slot, v_h: int, v_ttl: int, v_now: int): (v_result: T_Step)
+  /*#140*/ requires V_Slot(v_s)
+  /*#141*/ requires V_Natural(v_ttl)
+  /*#142*/ requires V_Natural(v_now)
+  /*#143*/ ensures V_Step(v_result)
+{
+  var s0 := v_s.d_hold; /*#144*/
+  var g0 := s0.C_Free?; /*#145*/
+  var g1 := s0.C_Held?; /*#146*/
+  assert g0 || g1; /*#156*/
+  assert !(g0 && g1); /*#157*/
+  if g0 then f_take(v_s, v_h, v_ttl, v_now) else
+  (var v_o := s0.a_Held_0; var v_t := s0.a_Held_1; var v_ends := s0.a_Held_2;
+    var g1_0 := ((v_ends > v_now) && (v_o == v_h)); /*#147*/
+    var g1_1 := ((v_ends > v_now) && (v_o != v_h)); /*#148*/
+    var g1_2 := (v_ends <= v_now); /*#151*/
+    assert g1_0 || g1_1 || g1_2; /*#152*/
+    assert !(g1_0 && g1_1); /*#153*/
+    assert !(g1_0 && g1_2); /*#154*/
+    assert !(g1_1 && g1_2); /*#155*/
+    if g1_0 then f_granted(v_h, v_t, f_end_of(v_now, v_ttl)) else
+    if g1_1 then (var c8 := C_Step(v_s, (var c7 := C_Contended(v_o, v_t); assert V_Answer(c7); /*#149*/ c7)); assert V_Step(c8); /*#150*/ c8) else
+    f_take(v_s, v_h, v_ttl, v_now)
+  )
+}
+/*@take*/ /*#158*/  ghost function f_take(v_s: T_Slot, v_h: int, v_ttl: int, v_now: int): (v_result: T_Step)
+  /*#159*/ requires V_Slot(v_s)
+  /*#160*/ requires V_Natural(v_ttl)
+  /*#161*/ requires V_Natural(v_now)
+  /*#162*/ ensures V_Step(v_result)
+{
+  var g0 := (v_s.d_last_token < f_largest()); /*#163*/
+  var g1 := (v_s.d_last_token >= f_largest()); /*#164*/
+  assert g0 || g1; /*#167*/
+  assert !(g0 && g1); /*#168*/
+  if g0 then f_granted(v_h, (v_s.d_last_token + 1), f_end_of(v_now, v_ttl)) else
+  (var c10 := C_Step(v_s, (var c9 := C_Full; assert V_Answer(c9); /*#165*/ c9)); assert V_Step(c10); /*#166*/ c10)
+}
+/*@granted*/ /*#169*/  ghost function f_granted(v_h: int, v_t: int, v_ends: int): (v_result: T_Step)
+  /*#170*/ requires V_Natural(v_t)
+  /*#171*/ ensures V_Step(v_result)
+{
+  var g0 := true; /*#172*/
+  assert g0; /*#177*/
+  (var c14 := C_Step((var c12 := C_Slot(v_t, (var c11 := C_Held(v_h, v_t, v_ends); assert V_Hold(c11); /*#173*/ c11)); assert V_Slot(c12); /*#174*/ c12), (var c13 := C_Granted(v_t, v_ends); assert V_Answer(c13); /*#175*/ c13)); assert V_Step(c14); /*#176*/ c14)
+}
+/*@renew*/ /*#178*/  ghost function f_renew(v_s: T_Slot, v_h: int, v_t: int, v_ttl: int, v_now: int): (v_result: T_Step)
+  /*#179*/ requires V_Slot(v_s)
+  /*#180*/ requires V_Natural(v_ttl)
+  /*#181*/ requires V_Natural(v_now)
+  /*#182*/ ensures V_Step(v_result)
+{
+  var s0 := v_s.d_hold; /*#183*/
+  var g0 := s0.C_Free?; /*#184*/
+  var g1 := s0.C_Held?; /*#187*/
+  assert g0 || g1; /*#199*/
+  assert !(g0 && g1); /*#200*/
+  if g0 then (var c16 := C_Step(v_s, (var c15 := C_Lost(v_s.d_last_token); assert V_Answer(c15); /*#185*/ c15)); assert V_Step(c16); /*#186*/ c16) else
+  (var v_o := s0.a_Held_0; var v_held := s0.a_Held_1; var v_ends := s0.a_Held_2;
+    var g1_0 := (((v_ends > v_now) && (v_o == v_h)) && (v_held == v_t)); /*#188*/
+    var g1_1 := ((v_ends > v_now) && (!((v_o == v_h) && (v_held == v_t)))); /*#189*/
+    var g1_2 := (v_ends <= v_now); /*#192*/
+    assert g1_0 || g1_1 || g1_2; /*#195*/
+    assert !(g1_0 && g1_1); /*#196*/
+    assert !(g1_0 && g1_2); /*#197*/
+    assert !(g1_1 && g1_2); /*#198*/
+    if g1_0 then f_granted(v_h, v_held, f_end_of(v_now, v_ttl)) else
+    if g1_1 then (var c18 := C_Step(v_s, (var c17 := C_Lost(v_held); assert V_Answer(c17); /*#190*/ c17)); assert V_Step(c18); /*#191*/ c18) else
+    (var c20 := C_Step(v_s, (var c19 := C_Lost(v_s.d_last_token); assert V_Answer(c19); /*#193*/ c19)); assert V_Step(c20); /*#194*/ c20)
+  )
+}
+/*@release*/ /*#201*/  ghost function f_release(v_s: T_Slot, v_h: int, v_t: int): (v_result: T_Step)
+  /*#202*/ requires V_Slot(v_s)
+  /*#203*/ ensures V_Step(v_result)
+{
+  var s0 := v_s.d_hold; /*#204*/
+  var g0 := s0.C_Free?; /*#205*/
+  var g1 := s0.C_Held?; /*#208*/
+  assert g0 || g1; /*#219*/
+  assert !(g0 && g1); /*#220*/
+  if g0 then (var c22 := C_Step(v_s, (var c21 := C_Lost(v_s.d_last_token); assert V_Answer(c21); /*#206*/ c21)); assert V_Step(c22); /*#207*/ c22) else
+  (var v_o := s0.a_Held_0; var v_held := s0.a_Held_1;
+    var g1_0 := ((v_o == v_h) && (v_held == v_t)); /*#209*/
+    var g1_1 := (!((v_o == v_h) && (v_held == v_t))); /*#214*/
+    assert g1_0 || g1_1; /*#217*/
+    assert !(g1_0 && g1_1); /*#218*/
+    if g1_0 then (var c26 := C_Step((var c24 := C_Slot(v_s.d_last_token, (var c23 := C_Free; assert V_Hold(c23); /*#210*/ c23)); assert V_Slot(c24); /*#211*/ c24), (var c25 := C_Released; assert V_Answer(c25); /*#212*/ c25)); assert V_Step(c26); /*#213*/ c26) else
+    (var c28 := C_Step(v_s, (var c27 := C_Lost(v_held); assert V_Answer(c27); /*#215*/ c27)); assert V_Step(c28); /*#216*/ c28)
+  )
+}
+/*@history*/ /*#222*/  ghost function f_history(v_s: T_Slot, v_events: seq<T_Event>): (v_result: T_Slot)
+  /*#223*/ requires V_Slot(v_s)
+  /*#224*/ requires (forall i29: int :: 0 <= i29 < |v_events| ==> V_Event(v_events[i29]))
+  /*#225*/ requires f_sound(v_s)
+  /*#226*/ ensures V_Slot(v_result)
+  /*#227*/ ensures f_sound(v_result)
+  /*#228*/ ensures (v_result.d_last_token >= v_s.d_last_token)
+  /*#221*/ decreases |v_events|
+{
+  assert |v_events| > 0 ==> V_Event(v_events[0]); /*#231*/
+  var g0 := (|v_events| == 0); /*#229*/
+  var g1 := (|v_events| > 0); /*#230*/
+  assert g0 || g1; /*#232*/
+  assert !(g0 && g1); /*#233*/
+  assert |v_events| > 0 ==> v_events == [v_events[0]] + v_events[1..]; /*#234*/
+  if g0 then v_s else
+  f_history(f_main(v_s, v_events[0].d_command, v_events[0].d_now).d_slot, v_events[1..])
+}
+/*@old_token_stays_lost*/ /*#235*/  ghost function f_old_token_stays_lost(v_s: T_Slot, v_h: int, v_ttl: int, v_now: int, v_events: seq<T_Event>, v_old: int, v_token: int, v_late: int): (v_result: bool)
+  /*#236*/ requires V_Slot(v_s)
+  /*#237*/ requires V_Natural(v_ttl)
+  /*#238*/ requires V_Natural(v_now)
+  /*#239*/ requires (forall i30: int :: 0 <= i30 < |v_events| ==> V_Event(v_events[i30]))
+  /*#240*/ requires V_Natural(v_late)
+  /*#241*/ requires (f_sound(v_s) && (v_token < v_s.d_last_token))
+  /*#242*/ ensures v_result
+{
+  assert |v_events| > 0 ==> V_Event(v_events[0]); /*#246*/
+  var g0 := true; /*#243*/
+  assert g0; /*#247*/
+  fact_old_token_stays_lost(v_s, v_h, v_ttl, v_now, v_events, v_old, v_token, v_late);
+  (f_main(f_history(v_s, v_events), (var c31 := C_Renew(v_old, v_token, v_ttl); assert V_Command(c31); /*#244*/ c31), v_late).d_answer.C_Lost? && f_main(f_history(v_s, v_events), (var c32 := C_Release(v_old, v_token); assert V_Command(c32); /*#245*/ c32), v_late).d_answer.C_Lost?)
+}
+/*@old_token_stays_lost*/ lemma fact_old_token_stays_lost(v_s: T_Slot, v_h: int, v_ttl: int, v_now: int, v_events: seq<T_Event>, v_old: int, v_token: int, v_late: int)
+  requires V_Slot(v_s)
+  requires V_Natural(v_ttl)
+  requires V_Natural(v_now)
+  requires (forall i30: int :: 0 <= i30 < |v_events| ==> V_Event(v_events[i30]))
+  requires V_Natural(v_late)
+  requires (f_sound(v_s) && (v_token < v_s.d_last_token))
+  /*#242*/ ensures (true ==> (f_main(f_history(v_s, v_events), (var c31 := C_Renew(v_old, v_token, v_ttl); assert V_Command(c31); /*#244*/ c31), v_late).d_answer.C_Lost? && f_main(f_history(v_s, v_events), (var c32 := C_Release(v_old, v_token); assert V_Command(c32); /*#245*/ c32), v_late).d_answer.C_Lost?))
+{
+}
+/*@admits*/ /*#248*/  ghost function f_admits(v_highest: int, v_token: int): (v_result: bool)
+  /*#249*/ requires V_Natural(v_highest)
+  /*#250*/ requires V_Natural(v_token)
+{
+  var g0 := true; /*#251*/
+  assert g0; /*#252*/
+  (v_token >= v_highest)
+}
+/*@raised*/ /*#254*/  ghost function f_raised(v_highest: int, v_tokens: seq<int>): (v_result: int)
+  /*#255*/ requires V_Natural(v_highest)
+  /*#256*/ requires (forall i33: int :: 0 <= i33 < |v_tokens| ==> V_Natural(v_tokens[i33]))
+  /*#257*/ ensures V_Natural(v_result)
+  /*#258*/ ensures (v_result >= v_highest)
+  /*#253*/ decreases |v_tokens|
+{
+  assert |v_tokens| > 0 ==> V_Natural(v_tokens[0]); /*#262*/
+  var g0 := (|v_tokens| == 0); /*#259*/
+  var g1 := ((|v_tokens| > 0) && f_admits(v_highest, v_tokens[0])); /*#260*/
+  var g2 := ((|v_tokens| > 0) && (!f_admits(v_highest, v_tokens[0]))); /*#261*/
+  assert g0 || g1 || g2; /*#263*/
+  assert !(g0 && g1); /*#264*/
+  assert !(g0 && g2); /*#265*/
+  assert !(g1 && g2); /*#266*/
+  assert |v_tokens| > 0 ==> v_tokens == [v_tokens[0]] + v_tokens[1..]; /*#267*/
+  if g0 then v_highest else
+  if g1 then f_raised(v_tokens[0], v_tokens[1..]) else
+  f_raised(v_highest, v_tokens[1..])
+}
+/*@newest_still_passes*/ /*#268*/  ghost function f_newest_still_passes(v_highest: int, v_tokens: seq<int>): (v_result: bool)
+  /*#269*/ requires V_Natural(v_highest)
+  /*#270*/ requires (forall i34: int :: 0 <= i34 < |v_tokens| ==> V_Natural(v_tokens[i34]))
+  /*#271*/ ensures v_result
+{
+  assert |v_tokens| > 0 ==> V_Natural(v_tokens[0]); /*#273*/
+  var g0 := true; /*#272*/
+  assert g0; /*#274*/
+  fact_newest_still_passes(v_highest, v_tokens);
+  f_admits(f_raised(v_highest, v_tokens), f_raised(v_highest, v_tokens))
+}
+/*@newest_still_passes*/ lemma fact_newest_still_passes(v_highest: int, v_tokens: seq<int>)
+  requires V_Natural(v_highest)
+  requires (forall i34: int :: 0 <= i34 < |v_tokens| ==> V_Natural(v_tokens[i34]))
+  /*#271*/ ensures (true ==> f_admits(f_raised(v_highest, v_tokens), f_raised(v_highest, v_tokens)))
+{
+}
+/*@older_is_refused*/ /*#275*/  ghost function f_older_is_refused(v_newer: int, v_later: seq<int>, v_old: int): (v_result: bool)
+  /*#276*/ requires V_Natural(v_newer)
+  /*#277*/ requires (forall i35: int :: 0 <= i35 < |v_later| ==> V_Natural(v_later[i35]))
+  /*#278*/ requires V_Natural(v_old)
+  /*#279*/ requires (v_old < v_newer)
+  /*#280*/ ensures v_result
+{
+  assert |v_later| > 0 ==> V_Natural(v_later[0]); /*#282*/
+  var g0 := true; /*#281*/
+  assert g0; /*#283*/
+  fact_older_is_refused(v_newer, v_later, v_old);
+  (!f_admits(f_raised(v_newer, v_later), v_old))
+}
+/*@older_is_refused*/ lemma fact_older_is_refused(v_newer: int, v_later: seq<int>, v_old: int)
+  requires V_Natural(v_newer)
+  requires (forall i35: int :: 0 <= i35 < |v_later| ==> V_Natural(v_later[i35]))
+  requires V_Natural(v_old)
+  requires (v_old < v_newer)
+  /*#280*/ ensures (true ==> (!f_admits(f_raised(v_newer, v_later), v_old)))
+{
+}

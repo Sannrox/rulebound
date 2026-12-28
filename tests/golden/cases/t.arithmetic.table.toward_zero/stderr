@@ -1,0 +1,1 @@
+<stdin>:3:3: run post: main(): ensures clause 1 failed for result -4: `result == -3`

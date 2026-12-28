@@ -1,0 +1,1 @@
+<stdin>:2:3: run post: main([5, 0, 2], 2): ensures clause 1 failed for result true: `all(i in 0..n, xs[i] > 0) or not any(x in xs, x == n)` at `all(i in 0..n, xs[i] > 0)` with n = 2, xs = [5, 0, 2], all(...) false at i = 1 and at `not any(x in xs, x == n)` with xs = [5, 0, 2], n = 2, any(...) true at x = 2

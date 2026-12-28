@@ -1,0 +1,6 @@
+checked: examples: 7 passed
+checked: cases main: 252 tried, 252 admitted. 252 admitted inputs passed out of 252 generated
+checked: cases push: 800 tried, 526 admitted. 526 admitted inputs passed out of 800 generated
+checked: cases expand: 411 tried, 411 admitted. 411 admitted inputs passed out of 411 generated
+checked: cases repeat: 90 tried, 90 admitted. 90 admitted inputs passed out of 90 generated
+checked: cases canonical: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

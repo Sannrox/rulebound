@@ -1,0 +1,3 @@
+type Found = Some(Int) | None
+fn main(found: Found, xs: List<Int>) -> Bool
+  when true => all(x in xs, found is Some(x))

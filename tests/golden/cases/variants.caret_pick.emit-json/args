@@ -1,0 +1,3 @@
+emit
+examples/variants/caret_pick.rule
+--json

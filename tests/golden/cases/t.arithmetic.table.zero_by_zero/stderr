@@ -1,0 +1,1 @@
+<stdin>:3:16: run bounds: main(): divisor 0 is not positive at `0 / 0`

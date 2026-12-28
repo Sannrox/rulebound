@@ -1,0 +1,4 @@
+fn use(a: Int) -> Int
+  when true => a
+fn main(a: Int) -> Int
+  when true => use(a)

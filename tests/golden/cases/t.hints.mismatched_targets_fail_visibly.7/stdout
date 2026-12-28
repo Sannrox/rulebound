@@ -1,0 +1,12 @@
+checked: examples: 0 passed
+unresolved: walk proof hints (line 56): `fn walk(graph: List<List<Int>>, queue: List<Int>, seen: List<Int>, start: Int) -> List<Int>`: proof hint rejected: reachability.dfy gives f_walk a second measure
+checked: witness indices: 180 tried, 180 admitted. 180 admitted inputs passed out of 180 generated
+checked: witness valid: 180 tried, 180 admitted. 180 admitted inputs passed out of 180 generated
+checked: witness unique: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness list_in: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness all_reachable: 500 tried, 176 admitted. 176 admitted inputs passed out of 500 generated
+checked: witness neighbors_covered: 500 tried, 255 admitted. 255 admitted inputs passed out of 500 generated
+checked: witness reaches: 500 tried, 344 admitted. 344 admitted inputs passed out of 500 generated
+checked: witness exact: 500 tried, 173 admitted. 173 admitted inputs passed out of 500 generated
+counterexample: witness main: 21 tried, 9 admitted. failure replayed at line 65 [requires]: walk([[], [0]], [], [1], 1): requires clause 9 failed: `neighbors_covered(graph, seen, seen + queue)` with graph = [[], [0]], seen = [1], seen + queue = [1], queue = [], called from walk([[], [0]], [1], [], 1) at line 71, main([[], [0]], 1) at line 54
+checked: witness walk: 500 tried, 44 admitted. 44 admitted inputs passed out of 500 generated

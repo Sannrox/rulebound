@@ -1,0 +1,15 @@
+// Wrong: the recursive call shortens ys and passes the result for xs, so xs does not get
+// shorter. No measure may be proposed, and walk does not end.
+fn rest(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) == len(xs) - 1
+  when len(xs) == 1 => []
+  when len(xs) > 1 => [xs[0]] + rest(xs[1:])
+
+fn walk(xs: List<Int>, ys: List<Int>) -> Int
+  requires len(ys) > 1
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + walk(rest(ys), ys)
+
+fn main(xs: List<Int>) -> Int
+  when true => walk(xs, [1, 2])

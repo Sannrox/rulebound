@@ -1,0 +1,4 @@
+fn main(xs: List<Int>) -> List<Int>
+  ensures ordered(result)
+  ensures multiset(result) == multiset(xs)
+  when true => [2, 1]

@@ -1,0 +1,8 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main reads, slices and calls are defined (line 2)
+unresolved: main reads, slices and calls are defined (line 2): `fn main(a: Int) -> Int`: divisor might not be positive
+unresolved: main guard of row 1 is defined (line 3): `when a * a != 1000018000081 => a`: the program is not proved. Failed: main reads, slices and calls are defined (line 2)
+unresolved: main guard of row 2 is defined (line 4): `when a * a == 1000018000081 => a % 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 2)
+unresolved: main every valid input hits a row (line 2): `fn main(a: Int) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 2)
+unresolved: main rows 1 and 2 never both hit (line 4): `when a * a == 1000018000081 => a % 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 2)
+checked: witness main: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated

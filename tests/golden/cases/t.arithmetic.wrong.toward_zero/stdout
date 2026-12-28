@@ -1,0 +1,2 @@
+checked: examples: 2 passed
+counterexample: cases main: 3 tried, 3 admitted. failure replayed at line 3 [post]: main(-1): ensures clause 1 failed for result 0: `result * 2 <= a and a < (result + 1) * 2` at `result * 2 <= a` with result * 2 = 0, a = -1

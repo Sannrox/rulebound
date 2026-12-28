@@ -1,0 +1,1 @@
+<stdin>:2:3: run requires: main([]): requires clause 1 failed: `len(xs) > 0 and xs[0] > 0` at `len(xs) > 0` with len(xs) = 0, xs = []

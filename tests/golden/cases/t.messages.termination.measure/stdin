@@ -1,0 +1,18 @@
+// Both functions end, since lo <= hi. The measures the translation proposes do not show
+// it: hi has no lower bound. Each line names the measure that was tried.
+fn span(lo: Int, hi: Int) -> Int
+  requires lo <= hi
+  when lo == hi => 0
+  when lo < hi => 1 + span(lo, hi - 1)
+
+fn settle(held: List<Int>, lo: Int, hi: Int) -> Int
+  requires lo <= hi
+  when len(held) > 0 => settle(held[1:], lo, hi)
+  when len(held) == 0 and lo < hi => 1 + settle(held, lo, hi - 1)
+  when len(held) == 0 and lo == hi => 0
+
+fn main(xs: List<Int>, n: Int) -> Int
+  requires n >= 0
+  when true => span(0, n) + settle(xs, 0, n)
+
+example main([4, 5], 2) == 4

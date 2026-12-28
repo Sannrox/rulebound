@@ -1,0 +1,1 @@
+{"command": "check", "status": "fault", "evidence": [], "diagnostic": "<stdin>:1:1: parse syntax: expected a declaration"}

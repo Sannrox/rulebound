@@ -1,0 +1,6 @@
+type Tok = Open(Int) | Close(Int) | Text
+type Opening = Tok where self is Open(_)
+
+fn main(t: Opening) -> Int
+  match t
+    Open(k) => k

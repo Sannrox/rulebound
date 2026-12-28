@@ -1,0 +1,89 @@
+// Sketch in the syntax proposed by decisions/pattern-matching.md. Not runnable today.
+// Rejected variant for item P6, kept for comparison: `apply` is folded into `run` with a
+// match under a when row. See the README.
+// Postfix calculator for a pocket-calculator style stack machine.
+// The top of the stack is the head of the list.
+// The contract ties the evaluator to `well_formed`, a depth-only reference check
+// that never looks at values: evaluation yields a value exactly for well formed programs.
+type Token = Push(Int) | Add | Sub | Neg | Dup | Drop
+type Outcome = Value(Int) | Underflow(Int) | Leftover(Int)
+
+// Operands a token takes from the stack.
+fn takes(t: Token) -> Int
+  ensures 0 <= result and result <= 2
+  match t
+    Push(_) => 0
+    Add => 2
+    Sub => 2
+    Neg => 1
+    Dup => 1
+    Drop => 1
+
+// Values a token puts back.
+fn gives(t: Token) -> Int
+  ensures 0 <= result and result <= 2
+  match t
+    Push(_) => 1
+    Add => 1
+    Sub => 1
+    Neg => 1
+    Dup => 2
+    Drop => 0
+
+// Reference definition: starting at this depth, no token underflows and exactly one value remains.
+fn well_formed(tokens: List<Token>, depth: Int) -> Bool
+  requires depth >= 0
+  when len(tokens) == 0 => depth == 1
+  when len(tokens) > 0 =>
+    when depth < takes(tokens[0]) => false
+    when depth >= takes(tokens[0]) => well_formed(tokens[1:], depth - takes(tokens[0]) + gives(tokens[0]))
+
+// Position reported by an underflow lies inside the program, counted from `pos`.
+fn located(o: Outcome, lo: Int, hi: Int) -> Bool
+  match o
+    Value(_) => true
+    Underflow(p) => lo <= p and p < hi
+    Leftover(n) => n != 1 and n >= 0
+
+fn run(tokens: List<Token>, stack: List<Int>, pos: Int) -> Outcome
+  ensures (result is Value(_)) == well_formed(tokens, len(stack))
+  ensures located(result, pos, pos + len(tokens))
+  when len(tokens) == 0 =>
+    when len(stack) == 1 => Value(stack[0])
+    when len(stack) != 1 => Leftover(len(stack))
+  when len(tokens) > 0 =>
+    match tokens[0]
+      Push(n) => run(tokens[1:], [n] + stack, pos + 1)
+      Add =>
+        when len(stack) < 2 => Underflow(pos)
+        when len(stack) >= 2 => run(tokens[1:], [stack[1] + stack[0]] + stack[2:], pos + 1)
+      Sub =>
+        when len(stack) < 2 => Underflow(pos)
+        when len(stack) >= 2 => run(tokens[1:], [stack[1] - stack[0]] + stack[2:], pos + 1)
+      Neg =>
+        when len(stack) < 1 => Underflow(pos)
+        when len(stack) >= 1 => run(tokens[1:], [-stack[0]] + stack[1:], pos + 1)
+      Dup =>
+        when len(stack) < 1 => Underflow(pos)
+        when len(stack) >= 1 => run(tokens[1:], [stack[0]] + stack, pos + 1)
+      Drop =>
+        when len(stack) < 1 => Underflow(pos)
+        when len(stack) >= 1 => run(tokens[1:], stack[1:], pos + 1)
+
+fn main(tokens: List<Token>) -> Outcome
+  ensures (result is Value(_)) == well_formed(tokens, 0)
+  ensures located(result, 0, len(tokens))
+  when true => run(tokens, [], 0)
+
+example main([]) == Leftover(0)
+example main([Push(7)]) == Value(7)
+example main([Push(7), Push(2), Sub]) == Value(5)
+example main([Push(2), Push(7), Sub]) == Value(-5)
+example main([Push(3), Dup, Add, Neg]) == Value(-6)
+example main([Push(1), Push(2)]) == Leftover(2)
+example main([Push(1), Add]) == Underflow(1)
+example main([Add]) == Underflow(0)
+example main([Push(1), Drop]) == Leftover(0)
+example main([Push(1), Push(2), Push(3), Add, Add, Push(4), Drop]) == Value(6)
+example well_formed([Push(1), Dup, Add], 0)
+example not well_formed([Dup], 0)

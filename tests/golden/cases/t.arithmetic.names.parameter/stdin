@@ -1,0 +1,13 @@
+// A parameter and a field may be called min or max. A call still means the built-in.
+type Range = { min: Int, max: Int }
+
+fn main(min: Int, max: Int) -> Int
+  ensures result >= 0
+  when true => max(min, max) - min(min, max)
+
+fn width(r: Range) -> Int
+  ensures result >= 0
+  when true => max(r.max - r.min, 0)
+
+example main(3, 9) == 6 and main(9, 3) == 6
+example width(Range { min = 2, max = 7 }) == 5 and width(Range { min = 7, max = 2 }) == 0

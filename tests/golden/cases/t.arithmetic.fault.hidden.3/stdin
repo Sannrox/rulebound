@@ -1,0 +1,5 @@
+// The divisor is negative for one input no generated test tries, b = -1000009. Only the
+// obligation of the proof stands against this program.
+fn main(a: Int, b: Int) -> Int
+  when b * b != 1000018000081 => a
+  when b * b == 1000018000081 => a / b

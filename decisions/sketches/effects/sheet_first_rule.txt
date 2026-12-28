@@ -1,0 +1,63 @@
+Program A
+type Policy = { starts: Int, ends: Int, waiting: Days, excluded: List<Int> }
+type Claim = { id: Int, treatment: Int, treated: Int, filed: Int, accident: Bool }
+type Days = Int where self >= 0
+type Reason = NotInForce | InWaitingPeriod | Excluded | FiledLate | FiledBeforeTreatment
+type Verdict = Covered | Denied(Reason)
+fn main(p: Policy, c: Claim) -> Verdict
+  ensures (result == Covered) == entitled(p, c)
+  ensures honest(p, c, result)
+  ensures result == Denied(FiledLate) implies entitled(p, c with filed = c.treated)
+
+Program B
+type Natural = Int where self >= 0
+type Use = { request: Int, customer: Int }
+type Campaign = { version: Natural, limit: Natural, open: Bool, uses: List<Use> }
+type Reason = SoldOut | AlreadyUsed | Closed | RequestReused
+type Decision = Commit(Campaign) | Granted | Refuse(Reason)
+fn main(c: Campaign, u: Use) -> Decision
+  requires sound(c)
+  ensures right(c, u, result)
+  ensures grantable(c, u) implies result is Commit(_)
+  ensures u in c.uses implies result == Granted
+
+Program C
+type Natural = Int where self >= 0
+type Phase = Waiting | Running(Int, Int) | Done(Int, Int) | Dead
+type Job = { version: Natural, token: Natural, max_claims: Natural, phase: Phase }
+type Command = Claim(Int) | Renew(Int) | Fail(Int) | Finish(Int, Int)
+type Answer = Export(Int, Int) | Busy(Int) | Accepted | Stale | Over
+type Step = { job: Job, answer: Answer }
+type Event = { command: Command, now: Int }
+fn main(j: Job, c: Command, now: Int) -> Step
+  requires sound(j)
+  ensures sound(result.job)
+  ensures right(j, c, now, result)
+  ensures result.job.token >= j.token and result.job.max_claims == j.max_claims
+  ensures result.job.version == j.version + if_changed(j, result.job)
+  ensures j.phase is Done(_, _) or j.phase == Dead implies result.job == j
+
+Program D
+type Known = NoneYet | Has(Int)
+type Outcome = NoAnswer | Refused | Rejected | Absent
+type Attempt = { sent: Int, outcome: Outcome }
+type Order = { label: Known, attempts: List<Attempt> }
+type News = Nothing | Label(Int) | NoLabel(Int) | Refusal(Int) | Rejection(Int)
+type Action = Book | Ask | Wait(Int) | Use(Int) | GiveUp | Rework
+type Step = { order: Order, action: Action }
+fn main(o: Order, n: News, now: Int) -> Step
+  ensures right(learned(o, n), now, result)
+
+Program E
+type Rate = Int where self > 0
+type Reply = Quote(Rate, Int) | Failed | TimedOut
+type Answer = { provider: Int, reply: Reply }
+type Saved = NoRate | Good(Rate, Int)
+type Decision = Live(Rate) | Old(Rate, Int) | Unavailable
+type Keep = Save(Rate, Int) | KeepAsIs
+type Step = { decision: Decision, keep: Keep }
+fn main(answers: List<Answer>, saved: Saved, now: Int) -> Step
+  requires one_vote_each(answers)
+  ensures right(usable(answers, now), saved, now, result.decision)
+  ensures result.keep == to_keep(result.decision, now)
+

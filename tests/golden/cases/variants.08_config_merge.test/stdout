@@ -1,0 +1,10 @@
+checked: examples: 10 passed
+checked: cases merge3: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases is_conflict: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases settled: 330 tried, 330 admitted. 330 admitted inputs passed out of 330 generated
+checked: cases clashes_exact: 1000 tried, 219 admitted. 219 admitted inputs passed out of 1000 generated
+checked: cases sound: 1000 tried, 318 admitted. 318 admitted inputs passed out of 1000 generated
+checked: cases walk: 1000 tried, 139 admitted. 139 admitted inputs passed out of 1000 generated
+checked: cases step: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases report: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 1000 tried, 174 admitted. 174 admitted inputs passed out of 1000 generated

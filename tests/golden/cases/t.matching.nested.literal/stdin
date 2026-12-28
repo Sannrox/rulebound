@@ -1,0 +1,10 @@
+// The only input without a row is 37, a number that stands nowhere but in the body under
+// the first row.
+fn main(n: Int) -> Int
+  when n >= 0 =>
+    when n < 37 => 0
+    when n > 37 => 1
+  when n < 0 => 2
+
+example main(36) == 0
+example main(38) == 1

@@ -1,0 +1,12 @@
+// The call of g stands in a body under a row, and g calls f back.
+fn f(n: Int) -> Int
+  when n <= 0 => 0
+  when n > 0 =>
+    when n > 1 => g(n - 1)
+    when n <= 1 => 1
+
+fn g(n: Int) -> Int
+  when true => f(n)
+
+fn main(n: Int) -> Int
+  when true => f(n)

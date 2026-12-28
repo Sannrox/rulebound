@@ -1,0 +1,1 @@
+{"command": "run", "status": "fault", "evidence": [], "diagnostic": "<stdin>:2:3: run requires: inner(0): requires clause 1 failed: `x > 0` with x = 0, called from main(0) at line 5"}

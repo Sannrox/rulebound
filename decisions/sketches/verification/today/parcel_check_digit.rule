@@ -1,0 +1,63 @@
+// Comparison copy of examples/stress/parcel_check_digit.rule using multiplication and remainder.
+// Parcel label validation. The last digit is a check digit over the payload, with
+// weights 3 and 1 alternating from the right end of the payload.
+// The validator uses the whole label sum trick. The contract restates the rule on the payload.
+type Digit = Int where self >= 0 and self <= 9
+type Label = Valid | BadCheck(Digit) | TooShort
+
+fn main(code: List<Digit>) -> Label
+  ensures (result == TooShort) == (len(code) < 2)
+  ensures len(code) >= 2 implies ((result == Valid) == (last(code) == check(init(code))))
+  ensures expected(code, result)
+  when len(code) < 2 => TooShort
+  when len(code) >= 2 and full(code) % 10 == 0 => Valid
+  when len(code) >= 2 and full(code) % 10 != 0 => BadCheck(check(init(code)))
+
+// A rejection names the digit the label should have ended with.
+fn expected(code: List<Digit>, r: Label) -> Bool
+  match r
+    BadCheck(d) => len(code) >= 2 and d == check(init(code)) and d != last(code)
+    Valid => true
+    TooShort => true
+
+// Check digit of a payload. Weight 3 falls on positions an odd distance from the end.
+fn check(ds: List<Digit>) -> Digit
+  when weighted(ds) % 10 == 0 => 0
+  when weighted(ds) % 10 > 0 => 10 - weighted(ds) % 10
+
+fn weighted(ds: List<Digit>) -> Int
+  ensures result >= 0
+  when len(ds) == 0 => 0
+  when len(ds) > 0 and len(ds) % 2 == 1 => 3 * ds[0] + weighted(ds[1:])
+  when len(ds) > 0 and len(ds) % 2 != 1 => ds[0] + weighted(ds[1:])
+
+// Sum over a whole label, check digit included with weight 1. A valid label sums to a multiple of ten.
+fn full(ds: List<Digit>) -> Int
+  ensures result >= 0
+  ensures len(ds) > 0 implies result == weighted(init(ds)) + last(ds)
+  when len(ds) == 0 => 0
+  when len(ds) > 0 and len(ds) % 2 == 1 => ds[0] + full(ds[1:])
+  when len(ds) > 0 and len(ds) % 2 != 1 => 3 * ds[0] + full(ds[1:])
+
+// Only suffix slices exist, so dropping the last element needs a recursive helper.
+fn init(xs: List<Digit>) -> List<Digit>
+  requires len(xs) > 0
+  ensures len(result) + 1 == len(xs)
+  when len(xs) == 1 => []
+  when len(xs) > 1 => [xs[0]] + init(xs[1:])
+
+fn last(xs: List<Digit>) -> Digit
+  requires len(xs) > 0
+  when true => xs[len(xs) - 1]
+
+example main([]) == TooShort
+example main([7]) == TooShort
+example main([0, 0]) == Valid
+example main([5, 5]) == Valid
+example main([3, 1]) == Valid
+example main([1, 2, 3, 6]) == Valid
+example main([1, 2, 3, 5]) == BadCheck(6)
+example main([9, 9, 9, 7]) == Valid
+example main([9, 9, 9, 0]) == BadCheck(7)
+example check([]) == 0
+example init([4, 5, 6]) == [4, 5]

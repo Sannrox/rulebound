@@ -1,0 +1,8 @@
+checked: examples: 12 passed
+checked: cases takes: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases gives: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases well_formed: 1066 tried, 1066 admitted. 1066 admitted inputs passed out of 1066 generated
+checked: cases apply: 950 tried, 937 admitted. 937 admitted inputs passed out of 950 generated
+checked: cases located: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases run: 1763 tried, 1763 admitted. 1763 admitted inputs passed out of 1763 generated
+checked: cases main: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated

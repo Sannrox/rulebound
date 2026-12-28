@@ -1,0 +1,5 @@
+fn main(xs: List<Int>) -> Bool
+  when true => all(x in xs, x > 0)
+
+example main([1, 2])
+example all(x in [3, 0, 4, -1], main([x]))

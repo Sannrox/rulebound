@@ -1,0 +1,1 @@
+<stdin>:3:3: run post: main([5]): ensures clause 2 failed for result []: `multiset(result) == multiset(xs)` with multiset(result) = {}, multiset(xs) = {5: 1}, xs = [5], only in multiset(xs) {5: 1}

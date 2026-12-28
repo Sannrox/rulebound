@@ -1,0 +1,13 @@
+// min and max by their laws.
+fn main(a: Int, b: Int) -> Int
+  ensures result <= a and result <= b
+  ensures result == a or result == b
+  when true => min(a, b)
+
+fn most(a: Int, b: Int) -> Int
+  ensures result >= a and result >= b
+  ensures result == a or result == b
+  ensures result + min(a, b) == a + b
+  when true => max(a, b)
+
+example main(-1, 0) == -1 and most(-1, 0) == 0 and main(4, 4) == 4

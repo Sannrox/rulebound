@@ -1,0 +1,71 @@
+// Next stop for a lift car. Keep travelling while any call lies ahead, including the
+// current floor, and serve the nearest one. Otherwise reverse and serve the nearest behind.
+type Floor = Int where self >= 0 and self <= 40
+type Dir = Up | Down
+type Car = { at: Floor, dir: Dir }
+type Next = Stop(Floor, Dir) | Idle
+
+fn main(car: Car, calls: List<Floor>) -> Next
+  ensures (result == Idle) == (len(calls) == 0)
+  ensures keeps(car, calls, result)
+  when len(calls) == 0 => Idle
+  when len(calls) > 0 and any_ahead(calls, car.dir, car.at) => Stop(nearest(calls, car.dir, car.at), car.dir)
+  when len(calls) > 0 and not any_ahead(calls, car.dir, car.at) => Stop(nearest(calls, flip(car.dir), car.at), flip(car.dir))
+
+// The stop is a real call, lies ahead in the chosen direction, has no call strictly
+// between it and the car, and the car reverses only when nothing lies ahead.
+fn keeps(car: Car, calls: List<Floor>, n: Next) -> Bool
+  match n
+    Idle => len(calls) == 0
+    Stop(f, d) => f in calls and ahead(d, car.at, f) and no_closer(calls, d, car.at, f)
+      and (d == car.dir) == any_ahead(calls, car.dir, car.at)
+
+fn flip(d: Dir) -> Dir
+  match d
+    Up => Down
+    Down => Up
+
+fn ahead(d: Dir, at: Int, f: Int) -> Bool
+  match d
+    Up => f >= at
+    Down => f <= at
+
+// x comes strictly before f when travelling in direction d.
+fn strictly(d: Dir, x: Int, f: Int) -> Bool
+  match d
+    Up => x < f
+    Down => x > f
+
+fn any_ahead(calls: List<Floor>, d: Dir, at: Int) -> Bool
+  when len(calls) == 0 => false
+  when len(calls) > 0 => ahead(d, at, calls[0]) or any_ahead(calls[1:], d, at)
+
+// Wrong on purpose: a call behind the car counts as closer. The lemma of the companion
+// that says nothing is closer when nothing lies ahead then fails in the companion, on no
+// row of this program, so its line keeps the wording of the backend.
+fn no_closer(calls: List<Floor>, d: Dir, at: Int, f: Int) -> Bool
+  when len(calls) == 0 => true
+  when len(calls) > 0 => not strictly(d, calls[0], f) and no_closer(calls[1:], d, at, f)
+
+fn nearest(calls: List<Floor>, d: Dir, at: Int) -> Floor
+  requires any_ahead(calls, d, at)
+  ensures result in calls
+  ensures ahead(d, at, result)
+  ensures no_closer(calls, d, at, result)
+  when len(calls) == 1 => calls[0]
+  when len(calls) > 1 and not any_ahead(calls[1:], d, at) => calls[0]
+  when len(calls) > 1 and any_ahead(calls[1:], d, at) and not ahead(d, at, calls[0]) => nearest(calls[1:], d, at)
+  when len(calls) > 1 and any_ahead(calls[1:], d, at) and ahead(d, at, calls[0]) => closer(d, calls[0], nearest(calls[1:], d, at))
+
+fn closer(d: Dir, a: Floor, b: Floor) -> Floor
+  match d
+    Up => least(a, b)
+    Down => most(a, b)
+
+fn least(a: Floor, b: Floor) -> Floor
+  when a <= b => a
+  when a > b => b
+
+fn most(a: Floor, b: Floor) -> Floor
+  when a >= b => a
+  when a < b => b

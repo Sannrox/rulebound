@@ -1,0 +1,4 @@
+// The literal divisor 0 in a row no generated test reaches.
+fn main(a: Int) -> Int
+  when a * a != 1000018000081 => a
+  when a * a == 1000018000081 => a % 0

@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Held(7, 1, 400)
+Hold(7, 1)
+399

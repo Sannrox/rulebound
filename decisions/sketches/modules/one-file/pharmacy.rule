@@ -1,0 +1,263 @@
+// Pharmacy: may this prescribed dose be given to this patient, on top of what the patient already takes?
+// Doses are in micrograms, weight in grams, days are day numbers. times is doses per day.
+type Positive = Int where self > 0
+type Natural = Int where self >= 0
+type Order = { drug: Int, dose: Positive, times: Positive, start: Int, days: Positive }
+type Patient = { weight: Positive, kidney: Natural }
+// single and daily are micrograms per kilogram, daily_cap is micrograms, tablet is the smallest dose that can be made.
+type Limits = { drug: Int, single: Positive, daily: Positive, daily_cap: Positive, min_kidney: Natural, tablet: Positive }
+type Reason = KidneyFunction | NoSafeDose
+type DoseDecision = Approve | Reduce(Positive) | Refuse(Reason)
+
+fn overlaps(a: Order, b: Order) -> Bool
+  when true => a.start < b.start + b.days and b.start < a.start + a.days
+
+// Daily amount of the same drug from orders that overlap the new one.
+fn load(orders: List<Order>, new: Order) -> Natural
+  when len(orders) == 0 => 0
+  when len(orders) > 0 =>
+    when orders[0].drug == new.drug and overlaps(orders[0], new) => orders[0].dose * orders[0].times + load(orders[1:], new)
+    when not (orders[0].drug == new.drug and overlaps(orders[0], new)) => load(orders[1:], new)
+
+fn safe(pt: Patient, lim: Limits, taken: Int, times: Int, dose: Int) -> Bool
+  when true => dose * 1000 <= lim.single * pt.weight
+    and (taken + dose * times) * 1000 <= lim.daily * pt.weight
+    and taken + dose * times <= lim.daily_cap
+
+// Whole doses that fit into the room left for a day.
+fn per_dose(room: Int, times: Positive) -> Int
+  ensures result * times <= room and room < result * times + times
+  when true => room / times
+
+fn times_grows(a: Int, b: Int, times: Positive) -> Bool
+  requires a <= b
+  ensures result
+  when true => a * times <= b * times
+
+fn daily_room(pt: Patient, lim: Limits, taken: Int) -> Int
+  when true => min(lim.daily * pt.weight / 1000, lim.daily_cap) - taken
+
+// The largest dose within every limit, before rounding to tablets. Not positive when there is no room.
+fn ceiling(pt: Patient, lim: Limits, taken: Int, times: Positive) -> Int
+  ensures safe(pt, lim, taken, times, result)
+  ensures not safe(pt, lim, taken, times, result + 1)
+  match min(lim.single * pt.weight / 1000, per_dose(daily_room(pt, lim, taken), times))
+    best =>
+      when times_grows(best, per_dose(daily_room(pt, lim, taken), times), times) => best
+
+// Every smaller dose of a safe dose is safe, so the suggested dose is the largest one.
+fn smaller_is_safe(pt: Patient, lim: Limits, taken: Int, times: Positive, small: Int, large: Int) -> Bool
+  requires small <= large
+  ensures result
+  when times_grows(small, large, times) => safe(pt, lim, taken, times, large) implies safe(pt, lim, taken, times, small)
+
+fn one_quotient(a: Int, b: Positive, q: Int) -> Bool
+  requires q * b <= a and a < q * b + b
+  ensures result
+  when a / b < q => (a / b + 1) * b == a / b * b + b and a < a / b * b + b and times_grows(a / b + 1, q, b) and a / b == q
+  when a / b > q => (q + 1) * b == q * b + b and a / b * b <= a and times_grows(q + 1, a / b, b) and a / b == q
+  when a / b == q => true
+
+fn round_down(dose: Int, tablet: Positive) -> Int
+  ensures result % tablet == 0
+  ensures result <= dose and dose < result + tablet
+  match per_dose(dose, tablet)
+    n =>
+      when one_quotient(n * tablet, tablet, n) => n * tablet
+
+fn best_dose(pt: Patient, lim: Limits, taken: Int, o: Order) -> Int
+  ensures result <= o.dose and result % lim.tablet == 0
+  ensures safe(pt, lim, taken, o.times, result)
+  ensures not (result + lim.tablet <= o.dose and safe(pt, lim, taken, o.times, result + lim.tablet))
+  match ceiling(pt, lim, taken, o.times)
+    top =>
+      match round_down(min(o.dose, top), lim.tablet)
+        best =>
+          when smaller_is_safe(pt, lim, taken, o.times, best, top)
+            and (top + 1 <= best + lim.tablet implies smaller_is_safe(pt, lim, taken, o.times, top + 1, best + lim.tablet)) => best
+
+// A dose that may leave the pharmacy.
+fn dispensable(pt: Patient, lim: Limits, taken: Int, o: Order, dose: Int) -> Bool
+  when true => dose > 0 and dose <= o.dose and dose % lim.tablet == 0 and pt.kidney >= lim.min_kidney
+    and safe(pt, lim, taken, o.times, dose)
+
+fn dose_right(pt: Patient, lim: Limits, taken: Int, o: Order, d: DoseDecision) -> Bool
+  match d
+    Approve => dispensable(pt, lim, taken, o, o.dose)
+    Reduce(n) => n < o.dose and dispensable(pt, lim, taken, o, n)
+      and not dispensable(pt, lim, taken, o, n + lim.tablet)
+    Refuse(KidneyFunction) => pt.kidney < lim.min_kidney
+    Refuse(NoSafeDose) => pt.kidney >= lim.min_kidney and not dispensable(pt, lim, taken, o, lim.tablet)
+
+fn dose(pt: Patient, lim: Limits, orders: List<Order>, o: Order) -> DoseDecision
+  requires lim.drug == o.drug
+  ensures dose_right(pt, lim, load(orders, o), o, result)
+  when pt.kidney < lim.min_kidney => Refuse(KidneyFunction)
+  when pt.kidney >= lim.min_kidney =>
+    match best_dose(pt, lim, load(orders, o), o)
+      best =>
+        when best <= 0 => Refuse(NoSafeDose)
+        when best > 0 and best < o.dose => Reduce(best)
+        when best >= o.dose => Approve
+
+// UNSTATED: The list of orders holds everything the patient takes, also what another prescriber ordered.
+
+example dose(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Approve
+example dose(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 500000, times = 4, start = 10, days = 5 }) == Reduce(300000)
+example dose(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 100000, times = 4, start = 12, days = 1 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Reduce(200000)
+example dose(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 300000, times = 4, start = 5, days = 5 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Approve
+example dose(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 300000, times = 4, start = 9, days = 5 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Refuse(NoSafeDose)
+example dose(Patient { weight = 20000, kidney = 29 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Refuse(KidneyFunction)
+example dose(Patient { weight = 90000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 500000 }, [], Order { drug = 1, dose = 1250000, times = 4, start = 10, days = 5 }) == Reduce(1000000)
+
+type Severity = Caution | Forbidden
+// A rule names two drugs. The order of the two has no meaning.
+type Rule = { a: Int, b: Int, severity: Severity }
+// Both lists name the drugs already ordered that clash, one entry per order.
+type Interaction = Clear | Warn(List<Int>) | Block(List<Int>)
+
+fn pair_rule(rules: List<Rule>, x: Int, y: Int, s: Severity) -> Bool
+  when true => any(r in rules, r.severity == s and (r.a == x and r.b == y or r.a == y and r.b == x))
+
+fn clash(rules: List<Rule>, o: Order, new: Order, s: Severity) -> Bool
+  when true => overlaps(o, new) and pair_rule(rules, o.drug, new.drug, s)
+
+// ds names exactly the clashing drugs of this severity: none missing, none invented.
+fn exactly(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity, ds: List<Int>) -> Bool
+  when true => all(o in orders, clash(rules, o, new, s) implies o.drug in ds)
+    and all(d in ds, any(o in orders, o.drug == d and clash(rules, o, new, s)))
+
+fn no_clash(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity) -> Bool
+  when true => all(o in orders, not clash(rules, o, new, s))
+
+fn interaction_right(rules: List<Rule>, orders: List<Order>, new: Order, d: Interaction) -> Bool
+  match d
+    Clear => no_clash(rules, orders, new, Forbidden) and no_clash(rules, orders, new, Caution)
+    Warn(ds) => len(ds) > 0 and no_clash(rules, orders, new, Forbidden) and exactly(rules, orders, new, Caution, ds)
+    Block(ds) => len(ds) > 0 and exactly(rules, orders, new, Forbidden, ds)
+
+fn interaction(rules: List<Rule>, orders: List<Order>, new: Order) -> Interaction
+  ensures interaction_right(rules, orders, new, result)
+  match clashes(rules, orders, new, Forbidden), clashes(rules, orders, new, Caution)
+    forbidden, caution =>
+      when len(forbidden) > 0 => Block(forbidden)
+      when len(forbidden) == 0 and len(caution) > 0 => Warn(caution)
+      when len(forbidden) == 0 and len(caution) == 0 => Clear
+
+fn clashes(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity) -> List<Int>
+  ensures exactly(rules, orders, new, s, result)
+  ensures len(result) == 0 implies no_clash(rules, orders, new, s)
+  when len(orders) == 0 => []
+  when len(orders) > 0 =>
+    when clash(rules, orders[0], new, s) => [orders[0].drug] + clashes(rules, orders[1:], new, s)
+    when not clash(rules, orders[0], new, s) => clashes(rules, orders[1:], new, s)
+
+// It does not matter which of two drugs is prescribed first.
+fn symmetric(rules: List<Rule>, x: Order, y: Order) -> Bool
+  ensures result
+  when one_order(rules, x, y, Forbidden) and one_order(rules, y, x, Forbidden)
+    and one_order(rules, x, y, Caution) and one_order(rules, y, x, Caution)
+    and clash_symmetric(rules, x, y, Forbidden) and clash_symmetric(rules, x, y, Caution) =>
+    (interaction(rules, [x], y) is Block(_)) == (interaction(rules, [y], x) is Block(_))
+      and (interaction(rules, [x], y) == Clear) == (interaction(rules, [y], x) == Clear)
+
+fn clash_symmetric(rules: List<Rule>, x: Order, y: Order, s: Severity) -> Bool
+  ensures result
+  when true => clash(rules, x, y, s) == clash(rules, y, x, s)
+
+fn one_order(rules: List<Rule>, x: Order, y: Order, s: Severity) -> Bool
+  ensures result
+  when true => clashes(rules, [x][1:], y, s) == []
+    and (len(clashes(rules, [x], y, s)) > 0) == clash(rules, x, y, s)
+
+// UNSTATED: The rule table is complete and current. A missing rule reads as Clear.
+
+example interaction([Rule { a = 1, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 9, days = 3 }) == Block([1])
+example interaction([Rule { a = 2, b = 1, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 9, days = 3 }) == Block([1])
+example interaction([Rule { a = 1, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 10, days = 3 }) == Clear
+example interaction([Rule { a = 1, b = 2, severity = Caution }, Rule { a = 3, b = 2, severity = Caution }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }, Order { drug = 3, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Warn([1, 3])
+example interaction([Rule { a = 1, b = 2, severity = Caution }, Rule { a = 3, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }, Order { drug = 3, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Block([3])
+example interaction([], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Clear
+example interaction([Rule { a = 1, b = 2, severity = Forbidden }], [], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Clear
+
+// The first fill does not count as a refill. valid_until is the first day the prescription may no longer be used.
+type Prescription = { order: Order, refills: Natural, valid_until: Int }
+type RefillDecision = Dispense | TooEarly(Int) | UsedUp | NeedsRenewal
+
+// The day the supply is used up, when every fill adds to what is left of the one before.
+// fills holds the days of earlier fills, latest first.
+fn supplied_until(o: Order, fills: List<Int>) -> Int
+  when len(fills) == 0 => o.start
+  when len(fills) > 0 => after_fill(o, supplied_until(o, fills[1:]), fills[0])
+
+fn after_fill(o: Order, until: Int, day: Int) -> Int
+  when true => max(until, day) + o.days
+
+fn latest_first(fills: List<Int>) -> Bool
+  when true => all(i in 1..len(fills), fills[i] <= fills[i - 1])
+
+fn earliest(o: Order, fills: List<Int>) -> Int
+  when len(fills) == 0 => o.start
+  when len(fills) > 0 => supplied_until(o, fills) - o.days / 4
+
+// Days of supply the patient would hold refill_right after a fill today.
+fn in_hand(o: Order, fills: List<Int>, today: Int) -> Int
+  when true => after_fill(o, supplied_until(o, fills), today) - today
+
+fn refill_right(p: Prescription, fills: List<Int>, today: Int, d: RefillDecision) -> Bool
+  match d
+    Dispense => today >= earliest(p.order, fills) and today < p.valid_until and len(fills) <= p.refills
+      and in_hand(p.order, fills, today) <= p.order.days + p.order.days / 4
+    TooEarly(day) => today < day and day == earliest(p.order, fills) and day < p.valid_until and len(fills) <= p.refills
+    UsedUp => len(fills) > p.refills
+    // No day is left on which this prescription could be filled.
+    NeedsRenewal => len(fills) <= p.refills and max(today, earliest(p.order, fills)) >= p.valid_until
+
+fn refill(p: Prescription, fills: List<Int>, today: Int) -> RefillDecision
+  requires latest_first(fills)
+  requires all(f in fills, f <= today)
+  ensures refill_right(p, fills, today, result)
+  when len(fills) > p.refills => UsedUp
+  when len(fills) <= p.refills =>
+    when max(today, earliest(p.order, fills)) >= p.valid_until => NeedsRenewal
+    when max(today, earliest(p.order, fills)) < p.valid_until and today < earliest(p.order, fills) => TooEarly(earliest(p.order, fills))
+    when max(today, earliest(p.order, fills)) < p.valid_until and today >= earliest(p.order, fills) => Dispense
+
+// A patient told to come back on a day gets the supply on that day, if nothing was filled in between.
+fn promise_kept(p: Prescription, fills: List<Int>, today: Int) -> Bool
+  requires latest_first(fills)
+  requires all(f in fills, f <= today)
+  ensures result
+  match refill(p, fills, today)
+    TooEarly(day) => refill(p, fills, day) == Dispense
+    Dispense => true
+    UsedUp => true
+    NeedsRenewal => true
+
+// UNSTATED: The fill is stored before the medicine is handed over, so two counters cannot both dispense from the same fills.
+// UNSTATED: Fills at other pharmacies are in the list.
+
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [], 100) == Dispense
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [], 99) == TooEarly(100)
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [100], 120) == TooEarly(121)
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [100], 121) == Dispense
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [121, 100], 142) == TooEarly(149)
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [149, 121, 100], 200) == UsedUp
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 465 }, [100], 465) == NeedsRenewal
+example refill(Prescription { order = Order { drug = 1, dose = 5, times = 1, start = 100, days = 28 }, refills = 2, valid_until = 121 }, [100], 110) == NeedsRenewal
+
+type Ask = Dose(Patient, Limits, List<Order>, Order) | Clash(List<Rule>, List<Order>, Order) | Refill(Prescription, List<Int>, Int)
+type Reply = Dosed(DoseDecision) | Checked(Interaction) | Refilled(RefillDecision)
+
+fn main(ask: Ask) -> Reply
+  requires valid(ask)
+  match ask
+    Dose(pt, lim, orders, o) => Dosed(dose(pt, lim, orders, o))
+    Clash(rules, orders, new) => Checked(interaction(rules, orders, new))
+    Refill(p, fills, today) => Refilled(refill(p, fills, today))
+
+fn valid(ask: Ask) -> Bool
+  match ask
+    Dose(_, lim, _, o) => lim.drug == o.drug
+    Clash(_, _, _) => true
+    Refill(_, fills, today) => latest_first(fills) and all(f in fills, f <= today)

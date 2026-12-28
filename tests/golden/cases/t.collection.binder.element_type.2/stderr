@@ -1,0 +1,1 @@
+<stdin>:2:10: run refinement: width(0): argument x = 0 violates Word where `self > 0` with self = 0, called from main([1], [0]) at line 5

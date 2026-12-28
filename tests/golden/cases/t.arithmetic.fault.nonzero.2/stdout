@@ -1,0 +1,2 @@
+checked: examples: 0 passed
+counterexample: cases main: 4 tried, 2 admitted. failure replayed at line 4 [bounds]: main(0, -1): divisor -1 is not positive at `a / b` with a = 0, b = -1

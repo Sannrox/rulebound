@@ -1,0 +1,3 @@
+type Tok = Open(Int) | Close(Int) | Text
+fn main(t: Tok, is: Int) -> Bool
+  when true => t is Open(_)

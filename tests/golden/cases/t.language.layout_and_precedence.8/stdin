@@ -1,0 +1,2 @@
+fn main(x: Int) -> Bool
+  when true => (1 < x) == (x < 3)

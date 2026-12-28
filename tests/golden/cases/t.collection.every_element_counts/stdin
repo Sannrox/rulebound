@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, ys: List<Int>) -> Bool
+  when true => any(i in 0..len(xs), ys[i] == xs[i])

@@ -1,0 +1,8 @@
+fn main(a: Int, n: Int) -> Int
+  requires n > 0
+  ensures 0 <= result and result < n
+  when true => a % n
+
+example main(7, 5) == 2
+example main(-10, 5) == 0
+example main(-7, 5) == 3

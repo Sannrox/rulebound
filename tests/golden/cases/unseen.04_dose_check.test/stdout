@@ -1,0 +1,15 @@
+checked: examples: 7 passed
+checked: cases overlaps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases load: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases safe: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases per_dose: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases times_grows: 500 tried, 275 admitted. 275 admitted inputs passed out of 500 generated
+checked: cases daily_room: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases ceiling: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases smaller_is_safe: 1000 tried, 782 admitted. 782 admitted inputs passed out of 1000 generated
+checked: cases one_quotient: 1000 tried, 125 admitted. 125 admitted inputs passed out of 1000 generated. 2 of 3 rows not taken: lines 57, 58
+checked: cases round_down: 544 tried, 544 admitted. 544 admitted inputs passed out of 544 generated
+checked: cases best_dose: 2000 tried, 2000 admitted. 2000 admitted inputs passed out of 2000 generated
+checked: cases dispensable: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 2000 tried, 1788 admitted. 1788 admitted inputs passed out of 2000 generated

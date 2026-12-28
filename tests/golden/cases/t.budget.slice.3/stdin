@@ -1,0 +1,16 @@
+// One round builds one slice, in each of the three forms. A slice costs steps by the list
+// it builds, not by the list it is cut from: of a list of 16 elements `zs[1:]` is free, and
+// of a list of 17 it costs one step.
+fn main(n: Int, xs: List<Int>, ys: List<Int>, long: Bool, form: Int) -> Bool
+  match pick(long, xs, ys)
+    zs =>
+      when form == 1 => all(i in 0..n, len(zs[1:]) >= 0)
+      when form == 2 => all(i in 0..n, len(zs[1:len(zs)]) >= 0)
+      when form == 3 => all(i in 0..n, len(zs[:len(zs) - 1]) >= 0)
+      when form < 1 or form > 3 => false
+
+// Both lists are arguments in every run, so the runs of one pair differ only in the list
+// the rounds use.
+fn pick(long: Bool, xs: List<Int>, ys: List<Int>) -> List<Int>
+  when long => ys
+  when not long => xs

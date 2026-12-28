@@ -1,0 +1,11 @@
+// Every other divisor gets one: a variable, a sum, zero, a negative literal, a doubly
+// negated literal and a quotient.
+fn main(a: Int, b: Int) -> Int
+  requires b > 0
+  when true => a / b + a % (b + 1) + a / - -2 + a % (4 / 2) + a / (b * b)
+
+fn zero(a: Int) -> Int
+  when true => a / 0
+
+fn below(a: Int) -> Int
+  when true => a % -2

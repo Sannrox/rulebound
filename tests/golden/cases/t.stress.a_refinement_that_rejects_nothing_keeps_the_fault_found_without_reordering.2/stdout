@@ -1,0 +1,1 @@
+{"command": "test", "status": "fault", "evidence": [{"obligation": "examples", "kind": "checked", "detail": "1 passed"}, {"obligation": "cases main", "kind": "counterexample", "detail": "19 tried, 19 admitted. failure replayed at line 3 [post]: main([0, 2, 0]): ensures clause 1 failed for result false: `result`"}]}

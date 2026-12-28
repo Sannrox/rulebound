@@ -1,0 +1,1 @@
+<stdin>:2:11: run bounds: main([1]): index 1 is out of range for a list of length 1 at `xs[1]` with xs = [1], while checking main ensures clause 1 `xs[1] > 0` with result 0

@@ -1,0 +1,16 @@
+usage: python3 -m rulebound [-h] [--version]
+                               {check,run,test,prove,emit} ...
+
+Contract language runner
+
+positional arguments:
+  {check,run,test,prove,emit}
+    check               types and examples
+    run                 evaluate main on closed arguments
+    test                examples plus bounded generated cases
+    prove               proof report and witnesses
+    emit                write verifier source to stdout
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

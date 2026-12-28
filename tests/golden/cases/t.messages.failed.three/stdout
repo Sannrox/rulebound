@@ -1,0 +1,14 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: step reads, slices and calls are defined (line 4): `fn step(n: Int) -> Int`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: step ensures clause 1 (line 5): `ensures result > n`: a postcondition could not be proved for row 2 (line 7)
+unresolved: step guard of row 1 is defined (line 6): `when n > 0 => n + 1`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: step guard of row 2 is defined (line 7): `when n < 0 => n`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: step every valid input hits a row (line 4): `fn step(n: Int) -> Int`: assertion might not hold
+unresolved: step rows 1 and 2 never both hit (line 7): `when n < 0 => n`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: main reads, slices and calls are defined (line 9): `fn main(n: Int) -> Int`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: main ensures clause 1 (line 10): `ensures result > 0`: a postcondition could not be proved for row 1 (line 11)
+unresolved: main guard of row 1 is defined (line 11): `when true => n`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+unresolved: main every valid input hits a row (line 9): `fn main(n: Int) -> Int`: the program is not proved. Failed: step every valid input hits a row (line 4), step ensures clause 1 (line 5), main ensures clause 1 (line 10)
+counterexample: witness step: 1 tried, 1 admitted. failure replayed at line 4 [definition]: step(0): no row matches, row 1: `n > 0` with n = 0, row 2: `n < 0` with n = 0
+counterexample: witness main: 1 tried, 1 admitted. failure replayed at line 10 [post]: main(0): ensures clause 1 failed for result 0: `result > 0`

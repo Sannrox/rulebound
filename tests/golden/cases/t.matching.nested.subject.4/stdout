@@ -1,0 +1,24 @@
+checked: examples: 2 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: opens termination (line 5): verified for admitted inputs
+proved: opens reads, slices and calls are defined (line 5): verified for admitted inputs
+proved: opens ensures clause 1 (line 6): verified for admitted inputs
+proved: opens ensures clause 2 (line 7): verified for admitted inputs
+proved: opens guard of row 1 is defined (line 8): verified for admitted inputs
+proved: opens guard of row 2 is defined (line 9): verified for admitted inputs
+proved: opens match subject 1 in the body at line 10 is defined (line 10): verified for admitted inputs
+proved: opens patterns of row 1 in the body at line 10 are defined (line 11): verified for admitted inputs
+proved: opens patterns of row 2 in the body at line 10 are defined (line 12): verified for admitted inputs
+proved: opens patterns of row 3 in the body at line 10 are defined (line 13): verified for admitted inputs
+proved: opens every valid input hits a row in the body at line 10 (line 10): verified for admitted inputs
+proved: opens rows 1 and 2 in the body at line 10 never both hit (line 12): verified for admitted inputs
+proved: opens rows 1 and 3 in the body at line 10 never both hit (line 13): verified for admitted inputs
+proved: opens rows 2 and 3 in the body at line 10 never both hit (line 13): verified for admitted inputs
+proved: opens every valid input hits a row (line 5): verified for admitted inputs
+proved: opens rows 1 and 2 never both hit (line 9): verified for admitted inputs
+proved: opens head and tail decomposition of ts (checked hint) (line 5): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 15): verified for admitted inputs
+proved: main guard of row 1 is defined (line 16): verified for admitted inputs
+proved: main every valid input hits a row (line 15): verified for admitted inputs
+checked: witness opens: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

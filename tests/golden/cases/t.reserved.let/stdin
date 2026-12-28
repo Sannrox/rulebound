@@ -1,0 +1,2 @@
+fn main(let: Int) -> Int
+  when true => let

@@ -1,0 +1,12 @@
+checked: examples: 8 passed
+checked: cases main: 530 tried, 96 admitted. 96 admitted inputs passed out of 530 generated
+checked: cases find: 1000 tried, 75 admitted. 75 admitted inputs passed out of 1000 generated
+checked: cases gap: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases clash: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases sound: 1000 tried, 675 admitted. 675 admitted inputs passed out of 1000 generated
+checked: cases earliest: 1000 tried, 695 admitted. 695 admitted inputs passed out of 1000 generated
+checked: cases free_of: 1000 tried, 495 admitted. 495 admitted inputs passed out of 1000 generated
+checked: cases rested: 800 tried, 135 admitted. 135 admitted inputs passed out of 800 generated
+checked: cases pairs_ok: 1000 tried, 95 admitted. 95 admitted inputs passed out of 1000 generated
+checked: cases calm_rows: 1000 tried, 113 admitted. 113 admitted inputs passed out of 1000 generated
+checked: cases quiet: 1000 tried, 106 admitted. 106 admitted inputs passed out of 1000 generated

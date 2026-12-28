@@ -1,0 +1,5 @@
+checked: examples: 2 passed
+unresolved: main guard of row 1 in the body at line 4 is defined (line 4): `when all(i in 0..n, i < m) => true`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: main guard of row 2 in the body at line 4 is defined (line 5): `when not all(i in 0..n, i < m) =>`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: main reads, slices and calls are defined (line 7): `k => any(j in 0..k, j >= m)`: the backend cannot use this range test. It needs j as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness main: 49 tried, 49 admitted. 49 admitted inputs passed out of 49 generated

@@ -1,0 +1,70 @@
+// Comparison copy of examples/unfamiliar/09_parking_tariff.rule using multiplication, division and min.
+// Car park tariff. Money is in cents and time is in minutes.
+// A short stay inside the grace period is free. After that every started hour is charged,
+// up to a cap for each period of 24 hours.
+type Tariff = { grace: Int, hourly: Int, cap: Int }
+// The cap is at least one hour and at most the price of 24 separate hours.
+type Fair = Tariff where 0 <= self.grace and self.grace < 60 and self.hourly > 0 and self.cap >= self.hourly and self.cap <= 24 * self.hourly
+
+// Reference definition: the price with no grace period and no cap.
+// Started hours are the minutes divided by 60 and rounded up.
+// The second clause says a whole day adds the price of 24 hours.
+fn uncapped(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures minutes > 1440 implies result == (minutes - 1440 + 59) / 60 * t.hourly + 24 * t.hourly
+  when true => (minutes + 59) / 60 * t.hourly
+
+// Charge for a stay of at most one day.
+fn day_charge(t: Fair, minutes: Int) -> Int
+  requires 0 <= minutes and minutes <= 1440
+  ensures 0 <= result and result <= t.cap
+  ensures (result == 0) == (minutes == 0)
+  when true => min(uncapped(t, minutes), t.cap)
+
+// The last clause says the cap never raises the price.
+fn charge(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures (result == 0) == (minutes == 0)
+  ensures minutes <= 1440 implies result <= t.cap
+  ensures result <= uncapped(t, minutes)
+  when minutes <= 1440 => day_charge(t, minutes)
+  when minutes > 1440 => t.cap + charge(t, minutes - 1440)
+
+fn main(t: Fair, minutes: Int) -> Int
+  requires minutes >= 0
+  ensures result >= 0
+  ensures (result == 0) == (minutes <= t.grace)
+  ensures minutes <= 1440 implies result <= t.cap
+  ensures result <= uncapped(t, minutes)
+  when minutes <= t.grace => 0
+  when minutes > t.grace => charge(t, minutes)
+
+// A longer stay never has a lower charge. This relates two calls of charge,
+// so it is written as a function that must return true.
+fn charge_grows(t: Fair, shorter: Int, longer: Int) -> Bool
+  requires 0 <= shorter and shorter <= longer
+  ensures result
+  when true => charge(t, shorter) <= charge(t, longer)
+
+// A longer stay never costs less. This relates two calls of main,
+// so it is written as a function that must return true.
+// The guard names the fact about charge that it rests on.
+fn never_cheaper(t: Fair, shorter: Int, longer: Int) -> Bool
+  requires 0 <= shorter and shorter <= longer
+  ensures result
+  when charge_grows(t, shorter, longer) => main(t, shorter) <= main(t, longer)
+
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 0) == 0
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 15) == 0
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 16) == 300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 60) == 300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 61) == 600
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 360) == 1800
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 361) == 2000
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1440) == 2000
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1441) == 2300
+example main(Tariff { grace = 15, hourly = 300, cap = 2000 }, 2880) == 4000
+example main(Tariff { grace = 0, hourly = 100, cap = 100 }, 1) == 100
+example never_cheaper(Tariff { grace = 15, hourly = 300, cap = 2000 }, 1440, 1441)

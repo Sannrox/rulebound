@@ -1,0 +1,4 @@
+checked: examples: 1 passed
+checked: cases flat: 12 tried, 12 admitted. 12 admitted inputs passed out of 12 generated
+checked: cases one: 24 tried, 24 admitted. 24 admitted inputs passed out of 24 generated
+checked: cases main: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated

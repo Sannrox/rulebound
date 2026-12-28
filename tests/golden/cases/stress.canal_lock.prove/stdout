@@ -1,0 +1,123 @@
+checked: examples: 11 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Safe refinement predicate is defined (line 6): verified for admitted inputs
+proved: Step refinement predicate is defined (line 9): verified for admitted inputs
+proved: safe reads, slices and calls are defined (line 12): verified for admitted inputs
+proved: safe guard of row 1 is defined (line 13): verified for admitted inputs
+proved: safe every valid input hits a row (line 12): verified for admitted inputs
+proved: shut reads, slices and calls are defined (line 17): verified for admitted inputs
+proved: shut guard of row 1 is defined (line 18): verified for admitted inputs
+proved: shut every valid input hits a row (line 17): verified for admitted inputs
+proved: calm reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: calm callers pass a valid s (line 21): verified for admitted inputs
+proved: calm match subject 1 is defined (line 22): verified for admitted inputs
+proved: calm patterns of row 1 are defined (line 23): verified for admitted inputs
+proved: calm patterns of row 2 are defined (line 24): verified for admitted inputs
+proved: calm every valid input hits a row (line 21): verified for admitted inputs
+proved: calm rows 1 and 2 never both hit (line 24): verified for admitted inputs
+proved: gates_kept reads, slices and calls are defined (line 26): verified for admitted inputs
+proved: gates_kept callers pass a valid s (line 26): verified for admitted inputs
+proved: gates_kept match subject 1 is defined (line 27): verified for admitted inputs
+proved: gates_kept patterns of row 1 are defined (line 28): verified for admitted inputs
+proved: gates_kept patterns of row 2 are defined (line 29): verified for admitted inputs
+proved: gates_kept every valid input hits a row (line 26): verified for admitted inputs
+proved: gates_kept rows 1 and 2 never both hit (line 29): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 31): verified for admitted inputs
+proved: main callers pass a valid l (line 31): verified for admitted inputs
+proved: main result satisfies the return type (line 31): verified for admitted inputs
+proved: main ensures clause 1 (line 32): verified for admitted inputs
+proved: main ensures clause 2 (line 33): verified for admitted inputs
+proved: main ensures clause 3 (line 34): verified for admitted inputs
+proved: main value built here satisfies its type (line 34): verified for admitted inputs
+proved: main ensures clause 4 (line 35): verified for admitted inputs
+proved: main value built here satisfies its type (line 35): verified for admitted inputs
+proved: main ensures clause 5 (line 36): verified for admitted inputs
+proved: main value built here satisfies its type (line 36): verified for admitted inputs
+proved: main match subject 1 is defined (line 37): verified for admitted inputs
+proved: main patterns of row 1 are defined (line 38): verified for admitted inputs
+proved: main patterns of row 2 are defined (line 39): verified for admitted inputs
+proved: main patterns of row 3 are defined (line 40): verified for admitted inputs
+proved: main patterns of row 4 are defined (line 41): verified for admitted inputs
+proved: main patterns of row 5 are defined (line 42): verified for admitted inputs
+proved: main every valid input hits a row (line 31): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 39): verified for admitted inputs
+proved: main rows 1 and 3 never both hit (line 40): verified for admitted inputs
+proved: main rows 2 and 3 never both hit (line 40): verified for admitted inputs
+proved: main rows 1 and 4 never both hit (line 41): verified for admitted inputs
+proved: main rows 2 and 4 never both hit (line 41): verified for admitted inputs
+proved: main rows 3 and 4 never both hit (line 41): verified for admitted inputs
+proved: main rows 1 and 5 never both hit (line 42): verified for admitted inputs
+proved: main rows 2 and 5 never both hit (line 42): verified for admitted inputs
+proved: main rows 3 and 5 never both hit (line 42): verified for admitted inputs
+proved: main rows 4 and 5 never both hit (line 42): verified for admitted inputs
+proved: open_upper reads, slices and calls are defined (line 45): verified for admitted inputs
+proved: open_upper callers pass a valid l (line 45): verified for admitted inputs
+proved: open_upper result satisfies the return type (line 45): verified for admitted inputs
+proved: open_upper guard of row 1 is defined (line 46): verified for admitted inputs
+proved: open_upper value built here satisfies its type (line 46): verified for admitted inputs
+proved: open_upper guard of row 2 is defined (line 47): verified for admitted inputs
+proved: open_upper value built here satisfies its type (line 47): verified for admitted inputs
+proved: open_upper guard of row 3 is defined (line 48): verified for admitted inputs
+proved: open_upper value built here satisfies its type (line 48): verified for admitted inputs
+proved: open_upper every valid input hits a row (line 45): verified for admitted inputs
+proved: open_upper rows 1 and 2 never both hit (line 47): verified for admitted inputs
+proved: open_upper rows 1 and 3 never both hit (line 48): verified for admitted inputs
+proved: open_upper rows 2 and 3 never both hit (line 48): verified for admitted inputs
+proved: open_lower reads, slices and calls are defined (line 50): verified for admitted inputs
+proved: open_lower callers pass a valid l (line 50): verified for admitted inputs
+proved: open_lower result satisfies the return type (line 50): verified for admitted inputs
+proved: open_lower guard of row 1 is defined (line 51): verified for admitted inputs
+proved: open_lower value built here satisfies its type (line 51): verified for admitted inputs
+proved: open_lower guard of row 2 is defined (line 52): verified for admitted inputs
+proved: open_lower value built here satisfies its type (line 52): verified for admitted inputs
+proved: open_lower guard of row 3 is defined (line 53): verified for admitted inputs
+proved: open_lower value built here satisfies its type (line 53): verified for admitted inputs
+proved: open_lower every valid input hits a row (line 50): verified for admitted inputs
+proved: open_lower rows 1 and 2 never both hit (line 52): verified for admitted inputs
+proved: open_lower rows 1 and 3 never both hit (line 53): verified for admitted inputs
+proved: open_lower rows 2 and 3 never both hit (line 53): verified for admitted inputs
+proved: close reads, slices and calls are defined (line 55): verified for admitted inputs
+proved: close callers pass a valid l (line 55): verified for admitted inputs
+proved: close result satisfies the return type (line 55): verified for admitted inputs
+proved: close guard of row 1 is defined (line 56): verified for admitted inputs
+proved: close value built here satisfies its type (line 56): verified for admitted inputs
+proved: close guard of row 2 is defined (line 57): verified for admitted inputs
+proved: close value built here satisfies its type (line 57): verified for admitted inputs
+proved: close every valid input hits a row (line 55): verified for admitted inputs
+proved: close rows 1 and 2 never both hit (line 57): verified for admitted inputs
+proved: fill reads, slices and calls are defined (line 59): verified for admitted inputs
+proved: fill callers pass a valid l (line 59): verified for admitted inputs
+proved: fill result satisfies the return type (line 59): verified for admitted inputs
+proved: fill guard of row 1 is defined (line 60): verified for admitted inputs
+proved: fill value built here satisfies its type (line 60): verified for admitted inputs
+proved: fill guard of row 2 is defined (line 61): verified for admitted inputs
+proved: fill value built here satisfies its type (line 61): verified for admitted inputs
+proved: fill guard of row 3 is defined (line 62): verified for admitted inputs
+proved: fill value built here satisfies its type (line 62): verified for admitted inputs
+proved: fill every valid input hits a row (line 59): verified for admitted inputs
+proved: fill rows 1 and 2 never both hit (line 61): verified for admitted inputs
+proved: fill rows 1 and 3 never both hit (line 62): verified for admitted inputs
+proved: fill rows 2 and 3 never both hit (line 62): verified for admitted inputs
+proved: drain reads, slices and calls are defined (line 64): verified for admitted inputs
+proved: drain callers pass a valid l (line 64): verified for admitted inputs
+proved: drain result satisfies the return type (line 64): verified for admitted inputs
+proved: drain guard of row 1 is defined (line 65): verified for admitted inputs
+proved: drain value built here satisfies its type (line 65): verified for admitted inputs
+proved: drain guard of row 2 is defined (line 66): verified for admitted inputs
+proved: drain value built here satisfies its type (line 66): verified for admitted inputs
+proved: drain guard of row 3 is defined (line 67): verified for admitted inputs
+proved: drain value built here satisfies its type (line 67): verified for admitted inputs
+proved: drain every valid input hits a row (line 64): verified for admitted inputs
+proved: drain rows 1 and 2 never both hit (line 66): verified for admitted inputs
+proved: drain rows 1 and 3 never both hit (line 67): verified for admitted inputs
+proved: drain rows 2 and 3 never both hit (line 67): verified for admitted inputs
+checked: witness safe: 8 tried, 8 admitted. 8 admitted inputs passed out of 8 generated
+checked: witness shut: 8 tried, 8 admitted. 8 admitted inputs passed out of 8 generated
+checked: witness calm: 88 tried, 56 admitted. 56 admitted inputs passed out of 88 generated
+checked: witness gates_kept: 88 tried, 56 admitted. 56 admitted inputs passed out of 88 generated
+checked: witness main: 40 tried, 20 admitted. 20 admitted inputs passed out of 40 generated
+checked: witness open_upper: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: witness open_lower: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: witness close: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: witness fill: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated
+checked: witness drain: 8 tried, 4 admitted. 4 admitted inputs passed out of 8 generated

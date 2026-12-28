@@ -1,0 +1,82 @@
+// Staff roster check. Two shifts of the same worker need at least 11 hours between
+// the end of one and the start of the other, in either order. Shifts arrive unsorted.
+// The verdict names the first clashing pair in row major order.
+type Shift = { worker: Int, start: Int, finish: Int }
+type Proper = Shift where self.start >= 0 and self.finish > self.start
+type Verdict = Rested | Clash(Int, Int)
+
+fn main(xs: List<Proper>) -> Verdict
+  ensures sound(xs, result)
+  ensures (result == Rested) == rested(xs, 0)
+  ensures earliest(xs, result)
+  when len(xs) < 2 => Rested
+  when len(xs) >= 2 => find(xs, 0, 1)
+
+// Walks pairs (i, j) with i < j. The two last requires clauses say every earlier pair was clean.
+fn find(xs: List<Proper>, i: Int, j: Int) -> Verdict
+  requires 0 <= i and i < j and j <= len(xs)
+  requires calm_rows(xs, 0, i)
+  requires quiet(xs, i, i + 1, j)
+  ensures sound(xs, result)
+  ensures (result == Rested) == pairs_ok(xs, i, j)
+  ensures earliest(xs, result)
+  when j < len(xs) and clash(xs[i], xs[j]) => Clash(i, j)
+  when j < len(xs) and not clash(xs[i], xs[j]) => find(xs, i, j + 1)
+  when j == len(xs) and i + 2 <= len(xs) => find(xs, i + 1, i + 2)
+  when j == len(xs) and i + 2 > len(xs) => Rested
+
+fn gap(a: Shift, b: Shift) -> Int
+  when true => b.start - a.finish
+
+fn clash(a: Shift, b: Shift) -> Bool
+  when true => a.worker == b.worker and gap(a, b) < 11 and gap(b, a) < 11
+
+fn sound(xs: List<Proper>, v: Verdict) -> Bool
+  match v
+    Rested => true
+    Clash(i, j) => 0 <= i and i < j and j < len(xs) and clash(xs[i], xs[j])
+
+// No pair before the reported one clashes.
+fn earliest(xs: List<Proper>, v: Verdict) -> Bool
+  match v
+    Rested => true
+    Clash(i, j) => 0 <= i and i < j and j <= len(xs) and calm_rows(xs, 0, i) and quiet(xs, i, i + 1, j)
+
+// s clashes with no shift in xs[j:].
+fn free_of(s: Shift, xs: List<Proper>, j: Int) -> Bool
+  requires 0 <= j and j <= len(xs)
+  when j == len(xs) => true
+  when j < len(xs) => not clash(s, xs[j]) and free_of(s, xs, j + 1)
+
+// No pair with first index at or after i clashes.
+fn rested(xs: List<Proper>, i: Int) -> Bool
+  requires 0 <= i and i <= len(xs)
+  when i == len(xs) => true
+  when i < len(xs) => free_of(xs[i], xs, i + 1) and rested(xs, i + 1)
+
+// No pair at or after (i, j) in row major order clashes.
+fn pairs_ok(xs: List<Proper>, i: Int, j: Int) -> Bool
+  requires 0 <= i and i < j and j <= len(xs)
+  when true => free_of(xs[i], xs, j) and rested(xs, i + 1)
+
+// Rows k up to i, exclusive, clash with no later shift.
+fn calm_rows(xs: List<Proper>, k: Int, i: Int) -> Bool
+  requires 0 <= k and k <= i and i <= len(xs)
+  when k == i => true
+  when k < i => free_of(xs[k], xs, k + 1) and calm_rows(xs, k + 1, i)
+
+// Shift i clashes with none of xs[a] up to xs[b], exclusive.
+fn quiet(xs: List<Proper>, i: Int, a: Int, b: Int) -> Bool
+  requires 0 <= i and i < len(xs)
+  requires 0 <= a and a <= b and b <= len(xs)
+  when a == b => true
+  when a < b => not clash(xs[i], xs[a]) and quiet(xs, i, a + 1, b)
+
+example main([]) == Rested
+example main([Shift { worker = 1, start = 0, finish = 8 }]) == Rested
+example main([Shift { worker = 1, start = 0, finish = 8 }, Shift { worker = 1, start = 19, finish = 27 }]) == Rested
+example main([Shift { worker = 1, start = 0, finish = 8 }, Shift { worker = 1, start = 18, finish = 26 }]) == Clash(0, 1)
+example main([Shift { worker = 1, start = 0, finish = 8 }, Shift { worker = 2, start = 4, finish = 12 }]) == Rested
+example main([Shift { worker = 1, start = 20, finish = 28 }, Shift { worker = 1, start = 0, finish = 8 }]) == Rested
+example main([Shift { worker = 1, start = 0, finish = 8 }, Shift { worker = 2, start = 0, finish = 8 }, Shift { worker = 2, start = 30, finish = 38 }, Shift { worker = 1, start = 12, finish = 20 }]) == Clash(0, 3)
+example main([Shift { worker = 1, start = 0, finish = 8 }, Shift { worker = 2, start = 0, finish = 8 }, Shift { worker = 2, start = 10, finish = 12 }, Shift { worker = 1, start = 40, finish = 48 }]) == Clash(1, 2)

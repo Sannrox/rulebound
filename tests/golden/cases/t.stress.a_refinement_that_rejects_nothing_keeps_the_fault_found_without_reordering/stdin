@@ -1,0 +1,6 @@
+type Nat = Int where self >= 0
+fn main(xs: List<Nat>) -> Bool
+  ensures result
+  when len(xs) < 3 => true
+  when len(xs) >= 3 => not (xs[0] == xs[2] and xs[1] == 2)
+example main([]) == true

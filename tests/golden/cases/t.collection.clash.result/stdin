@@ -1,0 +1,3 @@
+fn main(xs: List<Int>) -> List<Int>
+  ensures all(result in xs, result > 0)
+  when true => xs

@@ -1,0 +1,58 @@
+checked: examples: 12 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Fair refinement predicate is defined (line 7): verified for admitted inputs
+proved: uncapped reads, slices and calls are defined (line 12): verified for admitted inputs
+proved: uncapped callers pass a valid t (line 12): verified for admitted inputs
+proved: uncapped callers establish requires clause 1 (line 13): verified for admitted inputs
+proved: uncapped ensures clause 1 (line 14): verified for admitted inputs
+proved: uncapped ensures clause 2 (line 15): verified for admitted inputs
+proved: uncapped guard of row 1 is defined (line 16): verified for admitted inputs
+proved: uncapped every valid input hits a row (line 12): verified for admitted inputs
+proved: day_charge reads, slices and calls are defined (line 19): verified for admitted inputs
+proved: day_charge callers pass a valid t (line 19): verified for admitted inputs
+proved: day_charge callers establish requires clause 1 (line 20): verified for admitted inputs
+proved: day_charge ensures clause 1 (line 21): verified for admitted inputs
+proved: day_charge ensures clause 2 (line 22): verified for admitted inputs
+proved: day_charge guard of row 1 is defined (line 23): verified for admitted inputs
+proved: day_charge every valid input hits a row (line 19): verified for admitted inputs
+proved: charge termination (line 26): verified for admitted inputs
+proved: charge reads, slices and calls are defined (line 26): verified for admitted inputs
+proved: charge callers pass a valid t (line 26): verified for admitted inputs
+proved: charge callers establish requires clause 1 (line 27): verified for admitted inputs
+proved: charge ensures clause 1 (line 28): verified for admitted inputs
+proved: charge ensures clause 2 (line 29): verified for admitted inputs
+proved: charge ensures clause 3 (line 30): verified for admitted inputs
+proved: charge ensures clause 4 (line 31): verified for admitted inputs
+proved: charge guard of row 1 is defined (line 32): verified for admitted inputs
+proved: charge guard of row 2 is defined (line 33): verified for admitted inputs
+proved: charge every valid input hits a row (line 26): verified for admitted inputs
+proved: charge rows 1 and 2 never both hit (line 33): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 35): verified for admitted inputs
+proved: main callers pass a valid t (line 35): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 36): verified for admitted inputs
+proved: main ensures clause 1 (line 37): verified for admitted inputs
+proved: main ensures clause 2 (line 38): verified for admitted inputs
+proved: main ensures clause 3 (line 39): verified for admitted inputs
+proved: main ensures clause 4 (line 40): verified for admitted inputs
+proved: main guard of row 1 is defined (line 41): verified for admitted inputs
+proved: main guard of row 2 is defined (line 42): verified for admitted inputs
+proved: main every valid input hits a row (line 35): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 42): verified for admitted inputs
+proved: charge_grows reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: charge_grows callers pass a valid t (line 46): verified for admitted inputs
+proved: charge_grows callers establish requires clause 1 (line 47): verified for admitted inputs
+proved: charge_grows ensures clause 1 (line 48): verified for admitted inputs
+proved: charge_grows guard of row 1 is defined (line 49): verified for admitted inputs
+proved: charge_grows every valid input hits a row (line 46): verified for admitted inputs
+proved: never_cheaper reads, slices and calls are defined (line 54): verified for admitted inputs
+proved: never_cheaper callers pass a valid t (line 54): verified for admitted inputs
+proved: never_cheaper callers establish requires clause 1 (line 55): verified for admitted inputs
+proved: never_cheaper ensures clause 1 (line 56): verified for admitted inputs
+proved: never_cheaper guard of row 1 is defined (line 57): verified for admitted inputs
+proved: never_cheaper every valid input hits a row (line 54): verified for admitted inputs
+checked: witness uncapped: 300 tried, 30 admitted. 30 admitted inputs passed out of 300 generated
+checked: witness day_charge: 300 tried, 30 admitted. 30 admitted inputs passed out of 300 generated
+checked: witness charge: 300 tried, 30 admitted. 30 admitted inputs passed out of 300 generated
+checked: witness main: 300 tried, 30 admitted. 30 admitted inputs passed out of 300 generated
+checked: witness charge_grows: 500 tried, 20 admitted. 20 admitted inputs passed out of 500 generated
+checked: witness never_cheaper: 500 tried, 20 admitted. 20 admitted inputs passed out of 500 generated

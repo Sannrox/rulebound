@@ -1,0 +1,13 @@
+checked: examples: 8 passed
+checked: cases request_known: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases customer_known: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases sound: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases grantable: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases justified: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 2000 tried, 1506 admitted. 1506 admitted inputs passed out of 2000 generated
+checked: cases store: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases attempt: 1000 tried, 655 admitted. 655 admitted inputs passed out of 1000 generated
+checked: cases others: 1000 tried, 701 admitted. 701 admitted inputs passed out of 1000 generated
+checked: cases retry_is_granted: 1000 tried, 808 admitted. 808 admitted inputs passed out of 1000 generated
+checked: cases race_is_safe: 1000 tried, 715 admitted. 715 admitted inputs passed out of 1000 generated

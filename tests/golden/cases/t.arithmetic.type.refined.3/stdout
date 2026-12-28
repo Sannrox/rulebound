@@ -1,0 +1,3 @@
+checked: examples: 0 passed
+checked: cases main: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated
+counterexample: cases half: 1 tried, 1 admitted. failure replayed at line 7 [post]: half(1): result 0 violates Pos where `self > 0` with self = 0

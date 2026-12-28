@@ -1,0 +1,19 @@
+type Tok = Open(Int) | Close(Int) | Text
+
+// Counts the opening tokens from position i on.
+fn count(ts: List<Tok>, i: Int) -> Int
+  requires 0 <= i and i <= len(ts)
+  ensures result >= 0
+  when i == len(ts) => 0
+  when i < len(ts) =>
+    match ts[i]
+      Text => count(ts, i + 1)
+      Close(_) => count(ts, i + 1)
+      Open(k) =>
+        when k >= 0 => 1 + count(ts, i + 1)
+        when k < 0 => count(ts, i + 1)
+
+fn main(ts: List<Tok>) -> Int
+  when true => count(ts, 0)
+
+example main([Open(1), Text, Open(-2), Close(2)]) == 1

@@ -1,0 +1,4 @@
+type T = A | B(Int)
+fn main(t: T) -> Int
+  match t
+    A => 0

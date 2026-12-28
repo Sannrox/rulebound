@@ -1,0 +1,47 @@
+type Word = Int where self > 0
+type Line = List<Word> where len(self) > 0
+type Pair = { a: Int, items: List<Int> }
+
+fn pick(c: Int, ok: Bool) -> Int
+  when true => c
+
+fn pair(c: Int, d: Int) -> Int
+  when true => c
+
+// Each test reads i in one term of another kind, and something in that term spoils it.
+fn call(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, pick(i, m > 0) >= 0)
+
+fn read(xs: List<Int>, n: Int, m: Int) -> Bool
+  requires m >= 0 and m + 1 + n <= len(xs)
+  when true => all(i in 0..n, xs[m + 1:][i] > 0)
+
+fn slice(xs: List<Int>, ys: List<Int>, m: Int) -> Bool
+  requires m in 0..len(xs)
+  when true => all(i in 0..m, xs[i:m + 1] != ys)
+
+fn member(xs: List<Int>, n: Int, m: Int) -> Bool
+  requires m in 0..len(xs)
+  when true => all(i in 0..n, i in xs[m + 1:])
+
+fn built(xs: List<Int>, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, [i, m + 1] != xs)
+
+fn record(p: Pair, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, Pair { a = i, items = [m - 1] } != p)
+
+fn checked(lines: List<Line>, n: Int) -> Bool
+  requires n in 0..len(lines)
+  when true => all(i in 0..len(lines[n]), lines[n][i] > 0)
+
+fn inner(n: Int) -> Bool
+  when true => all(i in 0..n, all(j in 0..n, pair(i, j) >= i))
+
+fn clause(n: Int, m: Int) -> Int
+  requires n >= 0
+  requires all(i in 0..n, pair(i, m - 1) >= 0)
+  ensures any(i in 0..n + 1, pick(i, not (m > 0)) == result)
+  when true => n
+
+fn main() -> Int
+  when true => 0

@@ -1,0 +1,67 @@
+// Warehouse picking. Stock sits in lots in arrival order and a request takes from the oldest lots first.
+// Either the request is short and names the missing quantity, or the picks conserve stock and follow lot order.
+type Qty = Int where self > 0
+type Lot = { id: Int, qty: Qty }
+type Pick = { id: Int, qty: Qty }
+type Taken = { picks: List<Pick>, rest: List<Lot> }
+type Result = Picked(Taken) | Short(Qty)
+
+fn main(lots: List<Lot>, want: Qty) -> Result
+  ensures settles(lots, want, result)
+  when total(lots) < want => Short(want - total(lots))
+  when total(lots) >= want => Picked(take(lots, want))
+
+fn settles(lots: List<Lot>, want: Int, r: Result) -> Bool
+  match r
+    Short(n) => total(lots) < want and n + total(lots) == want
+    Picked(t) => total(lots) >= want and picked(t.picks) == want
+      and total(t.rest) + want == total(lots) and fifo(lots, t.picks, t.rest)
+
+// The guards read lots[0]. The two requires clauses together imply a first lot exists.
+fn take(lots: List<Lot>, want: Int) -> Taken
+  requires want > 0
+  requires want <= total(lots)
+  ensures picked(result.picks) == want
+  ensures total(result.rest) + want == total(lots)
+  ensures fifo(lots, result.picks, result.rest)
+  when lots[0].qty > want => Taken { picks = [Pick { id = lots[0].id, qty = want }],
+      rest = [lots[0] with qty = lots[0].qty - want] + lots[1:] }
+  when lots[0].qty == want => Taken { picks = [Pick { id = lots[0].id, qty = want }], rest = lots[1:] }
+  when lots[0].qty < want => front(Pick { id = lots[0].id, qty = lots[0].qty }, take(lots[1:], want - lots[0].qty))
+
+fn front(p: Pick, t: Taken) -> Taken
+  when true => t with picks = [p] + t.picks
+
+// Picks follow lot order and every pick but the last empties its lot.
+// The rest is what the last pick left behind, followed by the untouched lots.
+fn fifo(lots: List<Lot>, picks: List<Pick>, rest: List<Lot>) -> Bool
+  when len(picks) == 0 => rest == lots
+  when len(picks) > 0 and len(lots) == 0 => false
+  when len(picks) == 1 and len(lots) > 0 => picks[0].id == lots[0].id and picks[0].qty <= lots[0].qty
+    and leftover(lots[0], picks[0].qty, lots[1:]) == rest
+  when len(picks) > 1 and len(lots) > 0 => picks[0].id == lots[0].id and picks[0].qty == lots[0].qty
+    and fifo(lots[1:], picks[1:], rest)
+
+fn leftover(l: Lot, q: Int, tail: List<Lot>) -> List<Lot>
+  requires q <= l.qty
+  when q == l.qty => tail
+  when q < l.qty => [l with qty = l.qty - q] + tail
+
+// Lot and Pick have the same shape, but without generic helpers each needs its own sum.
+fn total(lots: List<Lot>) -> Int
+  ensures result >= 0
+  when len(lots) == 0 => 0
+  when len(lots) > 0 => lots[0].qty + total(lots[1:])
+
+fn picked(ps: List<Pick>) -> Int
+  ensures result >= 0
+  when len(ps) == 0 => 0
+  when len(ps) > 0 => ps[0].qty + picked(ps[1:])
+
+example main([Lot { id = 1, qty = 5 }, Lot { id = 2, qty = 4 }], 7) == Picked(Taken { picks = [Pick { id = 1, qty = 5 }, Pick { id = 2, qty = 2 }], rest = [Lot { id = 2, qty = 2 }] })
+example main([Lot { id = 1, qty = 5 }], 5) == Picked(Taken { picks = [Pick { id = 1, qty = 5 }], rest = [] })
+example main([Lot { id = 1, qty = 5 }, Lot { id = 2, qty = 4 }], 9) == Picked(Taken { picks = [Pick { id = 1, qty = 5 }, Pick { id = 2, qty = 4 }], rest = [] })
+example main([Lot { id = 1, qty = 5 }], 6) == Short(1)
+example main([], 1) == Short(1)
+example main([Lot { id = 3, qty = 2 }, Lot { id = 3, qty = 1 }], 1) == Picked(Taken { picks = [Pick { id = 3, qty = 1 }], rest = [Lot { id = 3, qty = 1 }, Lot { id = 3, qty = 1 }] })
+example not fifo([Lot { id = 1, qty = 5 }, Lot { id = 2, qty = 4 }], [Pick { id = 2, qty = 4 }], [Lot { id = 1, qty = 5 }])

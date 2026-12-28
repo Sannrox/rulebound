@@ -1,0 +1,165 @@
+// WRONG: quorum counts failed answers too
+// A shop converts prices with a rate from outside providers. Each may fail, time out or answer nonsense.
+// One wrong provider must not be able to move the price. Without enough answers the last good rate serves for a while.
+// Rates are millionths, times are seconds.
+type Rate = Int where self > 0
+type Reply = Quote(Rate, Int) | Failed | TimedOut
+type Answer = { provider: Int, reply: Reply }
+type Saved = NoRate | Good(Rate, Int)
+type Decision = Live(Rate) | Old(Rate, Int) | Unavailable
+
+fn quorum() -> Int
+  when true => 3
+
+fn quote_age() -> Int
+  when true => 60
+
+fn saved_age() -> Int
+  when true => 900
+
+fn fresh(at: Int, now: Int, age: Int) -> Bool
+  when true => at <= now and now - at <= age
+
+// Nobody votes twice.
+fn one_vote_each(answers: List<Answer>) -> Bool
+  when true => all(i in 0..len(answers), all(j in 0..i, answers[i].provider != answers[j].provider))
+
+fn usable(answers: List<Answer>, now: Int) -> List<Rate>
+  when len(answers) == 0 => []
+  when len(answers) > 0 => quote_of(answers[0].reply, now) + usable(answers[1:], now)
+
+fn quote_of(a: Reply, now: Int) -> List<Rate>
+  match a
+    Failed => []
+    TimedOut => []
+    Quote(r, at) =>
+      when fresh(at, now, quote_age()) => [r]
+      when not fresh(at, now, quote_age()) => []
+
+fn at_most(xs: List<Rate>, r: Int) -> Int
+  ensures result >= 0
+  when len(xs) == 0 => 0
+  when len(xs) > 0 and xs[0] <= r => 1 + at_most(xs[1:], r)
+  when len(xs) > 0 and xs[0] > r => at_most(xs[1:], r)
+
+fn at_least(xs: List<Rate>, r: Int) -> Int
+  ensures result >= 0
+  when len(xs) == 0 => 0
+  when len(xs) > 0 and xs[0] >= r => 1 + at_least(xs[1:], r)
+  when len(xs) > 0 and xs[0] < r => at_least(xs[1:], r)
+
+// r is quoted, at least half of the quotes are not above it and at least half are not below it.
+fn middle(xs: List<Rate>, r: Int) -> Bool
+  when true => r in xs and 2 * at_most(xs, r) >= len(xs) and 2 * at_least(xs, r) >= len(xs)
+
+fn saved_usable(s: Saved, now: Int) -> Bool
+  match s
+    NoRate => false
+    Good(_, at) => fresh(at, now, saved_age())
+
+fn right(xs: List<Rate>, s: Saved, now: Int, d: Decision) -> Bool
+  match d
+    Live(r) => len(xs) >= quorum() and middle(xs, r)
+    Old(r, at) => len(xs) < quorum() and s == Good(r, at) and saved_usable(s, now)
+    Unavailable => len(xs) < quorum() and not saved_usable(s, now)
+
+fn main(answers: List<Answer>, saved: Saved, now: Int) -> Decision
+  requires one_vote_each(answers)
+  ensures right(usable(answers, now), saved, now, result)
+  when len(answers) >= quorum() => Live(median(usable(answers, now)))
+  when len(answers) < quorum() =>
+    match saved
+      NoRate => Unavailable
+      Good(r, at) =>
+        when fresh(at, now, saved_age()) => Old(r, at)
+        when not fresh(at, now, saved_age()) => Unavailable
+
+fn median(xs: List<Rate>) -> Rate
+  requires len(xs) > 0
+  ensures middle(xs, result)
+  match sort(xs)
+    s =>
+      when sorted_counts(s, len(s) / 2) and same_counts(xs, s[len(s) / 2]) => s[len(s) / 2]
+
+fn sort(xs: List<Rate>) -> List<Rate>
+  ensures ordered(result)
+  ensures multiset(result) == multiset(xs)
+  ensures len(result) == len(xs)
+  ensures all(y in result, y in xs)
+  when len(xs) == 0 => []
+  when len(xs) > 0 => insert(xs[0], sort(xs[1:]))
+
+fn insert(x: Rate, xs: List<Rate>) -> List<Rate>
+  requires ordered(xs)
+  ensures ordered(result)
+  ensures multiset(result) == multiset([x] + xs)
+  ensures len(result) == len(xs) + 1
+  ensures all(y in result, y == x or y in xs)
+  ensures result[0] == x or len(xs) > 0 and result[0] == xs[0]
+  when len(xs) == 0 => [x]
+  when len(xs) > 0 and x <= xs[0] => [x] + xs
+  when len(xs) > 0 and x > xs[0] => [xs[0]] + insert(x, xs[1:])
+
+// In an ordered list, i + 1 elements are not above element i and the rest from i on are not below it.
+fn sorted_counts(s: List<Rate>, i: Int) -> Bool
+  requires ordered(s) and 0 <= i and i < len(s)
+  ensures result
+  when i == 0 => all_at_least(s, s[0]) and at_most(s, s[0]) >= 1 and at_least(s, s[0]) >= len(s)
+  when i > 0 => sorted_counts(s[1:], i - 1) and s[1:][i - 1] == s[i] and s[0] <= s[i]
+    and at_most(s, s[i]) >= i + 1 and at_least(s, s[i]) >= len(s) - i
+
+fn all_at_least(s: List<Rate>, r: Int) -> Bool
+  requires ordered(s) and (len(s) > 0 implies r <= s[0])
+  ensures result
+  when len(s) == 0 => at_least(s, r) == len(s)
+  when len(s) == 1 => all_at_least(s[1:], r) and at_least(s, r) == len(s)
+  when len(s) > 1 => s[0] <= s[1] and s[1:][0] == s[1] and all_at_least(s[1:], r) and at_least(s, r) == len(s)
+
+fn same_counts(xs: List<Rate>, r: Int) -> Bool
+  ensures result
+  when len(xs) == 0 => sort(xs) == xs
+  when len(xs) > 0 => sort(xs) == insert(xs[0], sort(xs[1:])) and same_counts(xs[1:], r) and insert_counts(xs[0], sort(xs[1:]), r)
+    and at_most(sort(xs), r) == at_most(xs, r) and at_least(sort(xs), r) == at_least(xs, r)
+
+fn one_if(b: Bool) -> Int
+  when b => 1
+  when not b => 0
+
+fn front_counts(x: Rate, xs: List<Rate>, r: Int) -> Bool
+  ensures result
+  when true => ([x] + xs)[0] == x and ([x] + xs)[1:] == xs
+    and at_most([x] + xs, r) == one_if(x <= r) + at_most(xs, r)
+    and at_least([x] + xs, r) == one_if(x >= r) + at_least(xs, r)
+
+fn insert_counts(x: Rate, xs: List<Rate>, r: Int) -> Bool
+  requires ordered(xs)
+  ensures result
+  when len(xs) == 0 or len(xs) > 0 and x <= xs[0] => [x] + [] == [x] and insert(x, xs) == [x] + xs and front_counts(x, xs, r)
+    and at_most(insert(x, xs), r) == one_if(x <= r) + at_most(xs, r)
+    and at_least(insert(x, xs), r) == one_if(x >= r) + at_least(xs, r)
+  when len(xs) > 0 and x > xs[0] => insert(x, xs) == [xs[0]] + insert(x, xs[1:])
+    and insert_counts(x, xs[1:], r) and front_counts(xs[0], insert(x, xs[1:]), r)
+    and at_most(insert(x, xs), r) == one_if(x <= r) + at_most(xs, r)
+    and at_least(insert(x, xs), r) == one_if(x >= r) + at_least(xs, r)
+
+// If all quotes but one lie between low and high, the live rate does too, whatever the odd one says.
+fn one_liar_is_harmless(answers: List<Answer>, saved: Saved, now: Int, low: Rate, high: Rate) -> Bool
+  requires one_vote_each(answers)
+  requires low <= high
+  requires at_least(usable(answers, now), low) >= len(usable(answers, now)) - 1
+  requires at_most(usable(answers, now), high) >= len(usable(answers, now)) - 1
+  ensures result
+  match main(answers, saved, now)
+    Live(r) => split_counts(usable(answers, now), r, low) and split_counts(usable(answers, now), high, r) and low <= r and r <= high
+    Old(_, _) => true
+    Unavailable => true
+
+// A quote below cut is not also at least cut.
+fn split_counts(xs: List<Rate>, below: Int, cut: Int) -> Bool
+  ensures result
+  when len(xs) == 0 => at_most(xs, below) + at_least(xs, cut) == 0
+  when len(xs) > 0 => split_counts(xs[1:], below, cut) and (below < cut implies at_most(xs, below) + at_least(xs, cut) <= len(xs))
+
+// UNSTATED: The providers do not copy from each other, so one mistake appears in one answer only.
+// UNSTATED: A provider that does not answer is reported as TimedOut within a bounded time, so the shop is not kept waiting.
+// UNSTATED: Only a Live rate is saved as the next good rate, with the time of this decision.

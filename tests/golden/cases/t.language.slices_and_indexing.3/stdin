@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, i: Int) -> List<Int>
+  when true => xs[i:]

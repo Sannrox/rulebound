@@ -1,0 +1,15 @@
+checked: examples: 12 passed
+checked: cases valid: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases count: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases beats_rest: 763 tried, 763 admitted. 763 admitted inputs passed out of 763 generated
+checked: cases some_winner: 772 tried, 487 admitted. 487 admitted inputs passed out of 772 generated
+checked: cases decided: 885 tried, 885 admitted. 885 admitted inputs passed out of 885 generated
+checked: cases agrees: 1000 tried, 721 admitted. 721 admitted inputs passed out of 1000 generated
+checked: cases zeros: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated
+checked: cases same_prefix: 500 tried, 181 admitted. 181 admitted inputs passed out of 500 generated
+checked: cases bump: 501 tried, 297 admitted. 297 admitted inputs passed out of 501 generated
+checked: cases tally: 453 tried, 154 admitted. 154 admitted inputs passed out of 453 generated
+checked: cases lead: 500 tried, 223 admitted. 223 admitted inputs passed out of 500 generated
+checked: cases verdict: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases from_counts: 341 tried, 340 admitted. 340 admitted inputs passed out of 341 generated
+checked: cases main: 546 tried, 166 admitted. 166 admitted inputs passed out of 546 generated

@@ -1,0 +1,2 @@
+checked: examples: 2 passed
+counterexample: cases main: 9 tried, 9 admitted. failure replayed at line 4 [definition]: main(Text, 1): no row matches in the body at line 6, subjects t = Text

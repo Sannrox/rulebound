@@ -1,0 +1,68 @@
+// Comparison copy of examples/unfamiliar/05_calendar_date.rule using the remainder operator.
+// Calendar dates in the proleptic Gregorian calendar: validity, leap years and the day after.
+// The successor is specified through `day_of_year`, a simple reference count of days.
+type Date = { year: Int, month: Int, day: Int }
+type Day = Date where valid(self)
+
+fn leap(y: Int) -> Bool
+  requires y >= 1
+  when true => y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+
+fn days_in(m: Int, y: Int) -> Int
+  requires 1 <= m and m <= 12
+  requires y >= 1
+  ensures 28 <= result and result <= 31
+  ensures m != 2 implies result >= 30
+  when m == 2 and leap(y) => 29
+  when m == 2 and not leap(y) => 28
+  when m == 4 or m == 6 or m == 9 or m == 11 => 30
+  when m == 1 or m == 3 or m == 5 or m == 7 or m == 8 or m == 10 or m == 12 => 31
+
+fn valid(d: Date) -> Bool
+  when true => d.year >= 1 and 1 <= d.month and d.month <= 12 and 1 <= d.day and d.day <= days_in(d.month, d.year)
+
+fn year_length(y: Int) -> Int
+  requires y >= 1
+  when leap(y) => 366
+  when not leap(y) => 365
+
+// Days of year y that fall in the months before month m.
+// The two last clauses give the value from a table, with one day more after February of a leap year.
+fn days_before(m: Int, y: Int) -> Int
+  requires 1 <= m and m <= 12
+  requires y >= 1
+  ensures result >= 0
+  ensures (m <= 2 or not leap(y)) implies result == [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334][m - 1]
+  ensures (m > 2 and leap(y)) implies result == [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334][m - 1] + 1
+  when m == 1 => 0
+  when m > 1 => days_in(m - 1, y) + days_before(m - 1, y)
+
+// Reference definition: 1 for the first of January, up to the length of the year.
+fn day_of_year(d: Day) -> Int
+  ensures 1 <= result and result <= year_length(d.year)
+  when true => days_before(d.month, d.year) + d.day
+
+// The day after d. Either the next ordinal in the same year, or the first day of the next year
+// when d was the last day of its year.
+fn main(d: Day) -> Day
+  ensures result.year == d.year or result.year == d.year + 1
+  ensures result.year == d.year implies day_of_year(result) == day_of_year(d) + 1
+  ensures result.year != d.year implies (day_of_year(result) == 1 and day_of_year(d) == year_length(d.year))
+  when d.day < days_in(d.month, d.year) => d with day = d.day + 1
+  when d.day == days_in(d.month, d.year) and d.month < 12 => Date { year = d.year, month = d.month + 1, day = 1 }
+  when d.day == days_in(d.month, d.year) and d.month == 12 => Date { year = d.year + 1, month = 1, day = 1 }
+
+example main(Date { year = 2023, month = 1, day = 1 }) == Date { year = 2023, month = 1, day = 2 }
+example main(Date { year = 2023, month = 2, day = 28 }) == Date { year = 2023, month = 3, day = 1 }
+example main(Date { year = 2024, month = 2, day = 28 }) == Date { year = 2024, month = 2, day = 29 }
+example main(Date { year = 2024, month = 2, day = 29 }) == Date { year = 2024, month = 3, day = 1 }
+example main(Date { year = 1900, month = 2, day = 28 }) == Date { year = 1900, month = 3, day = 1 }
+example main(Date { year = 2000, month = 2, day = 28 }) == Date { year = 2000, month = 2, day = 29 }
+example main(Date { year = 2023, month = 12, day = 31 }) == Date { year = 2024, month = 1, day = 1 }
+example main(Date { year = 2023, month = 4, day = 30 }) == Date { year = 2023, month = 5, day = 1 }
+example not valid(Date { year = 2023, month = 2, day = 29 })
+example not valid(Date { year = 2023, month = 13, day = 1 })
+example not valid(Date { year = 0, month = 1, day = 1 })
+example day_of_year(Date { year = 2024, month = 12, day = 31 }) == 366
+example day_of_year(Date { year = 2023, month = 3, day = 1 }) == 60
+example leap(2000) and not leap(1900) and leap(2024) and not leap(2023)

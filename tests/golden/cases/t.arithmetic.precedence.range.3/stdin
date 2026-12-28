@@ -1,0 +1,3 @@
+// The ends of a range hold products and quotients without parentheses.
+fn main(x: Int, n: Int) -> Bool
+  when true => x in n / 2..n * 2 and x not in n * 2..n * 3

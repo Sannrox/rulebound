@@ -1,0 +1,10 @@
+// The position of a value on a ring of n slots. Wrong: below zero the remainder gets the
+// sign of the value.
+fn main(a: Int, n: Int) -> Int
+  requires n > 0
+  ensures 0 <= result and result < n
+  when a >= 0 => a % n
+  when a < 0 => -(-a % n)
+
+example main(7, 5) == 2
+example main(-10, 5) == 0

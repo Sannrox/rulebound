@@ -1,0 +1,3 @@
+checked: examples: 0 passed
+checked: cases tri: 4 tried, 4 admitted. 4 admitted inputs passed out of 4 generated
+counterexample: cases main: 3 tried, 3 admitted. failure replayed at line 10 [post]: main(1, 0): ensures clause 1 failed for result false: `result`

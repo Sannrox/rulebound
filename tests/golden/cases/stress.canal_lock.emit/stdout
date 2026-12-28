@@ -1,0 +1,157 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Level = C_Low | C_High
+datatype T_Gate = C_Shut | C_Open
+datatype T_Lock = C_Lock(d_level: T_Level, d_upper: T_Gate, d_lower: T_Gate)
+datatype T_Command = C_OpenUpper | C_OpenLower | C_ShutAll | C_Fill | C_Drain
+datatype T_Reason = C_WrongLevel | C_GatesOpen | C_NoChange
+datatype T_Step = C_Moved(a_Moved_0: T_Lock) | C_Refused(a_Refused_0: T_Reason)
+/*@Safe*/ /*#1*/ ghost predicate V_Safe(v_self: T_Lock)
+{
+  f_safe(v_self)
+}
+/*@Step*/ /*#2*/ ghost predicate V_Step(v: T_Step)
+{
+  (v.C_Moved? ==> V_Safe(v.a_Moved_0))
+}
+/*@safe*/ /*#3*/  ghost function f_safe(v_l: T_Lock): (v_result: bool)
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  (((!((v_l.d_upper == C_Open) && (v_l.d_lower == C_Open))) && ((v_l.d_upper == C_Open) ==> (v_l.d_level == C_High))) && ((v_l.d_lower == C_Open) ==> (v_l.d_level == C_Low)))
+}
+/*@shut*/ /*#6*/  ghost function f_shut(v_l: T_Lock): (v_result: bool)
+{
+  var g0 := true; /*#7*/
+  assert g0; /*#8*/
+  ((v_l.d_upper == C_Shut) && (v_l.d_lower == C_Shut))
+}
+/*@calm*/ /*#9*/  ghost function f_calm(v_before: T_Lock, v_s: T_Step): (v_result: bool)
+  /*#10*/ requires V_Step(v_s)
+{
+  var s0 := v_s; /*#11*/
+  var g0 := s0.C_Moved?; /*#12*/
+  var g1 := s0.C_Refused?; /*#13*/
+  assert g0 || g1; /*#14*/
+  assert !(g0 && g1); /*#15*/
+  if g0 then (var v_n := s0.a_Moved_0; ((v_n.d_level != v_before.d_level) ==> (f_shut(v_before) && f_shut(v_n)))) else
+  true
+}
+/*@gates_kept*/ /*#16*/  ghost function f_gates_kept(v_before: T_Lock, v_s: T_Step): (v_result: bool)
+  /*#17*/ requires V_Step(v_s)
+{
+  var s0 := v_s; /*#18*/
+  var g0 := s0.C_Moved?; /*#19*/
+  var g1 := s0.C_Refused?; /*#20*/
+  assert g0 || g1; /*#21*/
+  assert !(g0 && g1); /*#22*/
+  if g0 then (var v_n := s0.a_Moved_0; ((v_n.d_upper == v_before.d_upper) && (v_n.d_lower == v_before.d_lower))) else
+  true
+}
+/*@main*/ /*#23*/  ghost function f_main(v_l: T_Lock, v_c: T_Command): (v_result: T_Step)
+  /*#24*/ requires V_Safe(v_l)
+  /*#25*/ ensures V_Step(v_result)
+  /*#26*/ ensures f_calm(v_l, v_result)
+  /*#27*/ ensures (((v_c == C_Fill) || (v_c == C_Drain)) ==> f_gates_kept(v_l, v_result))
+  /*#28*/ ensures ((v_c == C_ShutAll) ==> ((v_result == (var c13 := C_Refused(C_NoChange); assert V_Step(c13); /*#29*/ c13)) == f_shut(v_l)))
+  /*#30*/ ensures ((((v_c == C_Fill) && (v_l.d_level == C_Low)) && f_shut(v_l)) ==> (v_result == (var c18 := C_Moved(v_l.(d_level := C_High)); assert V_Step(c18); /*#31*/ c18)))
+  /*#32*/ ensures ((((v_c == C_Drain) && (v_l.d_level == C_High)) && f_shut(v_l)) ==> (v_result == (var c23 := C_Moved(v_l.(d_level := C_Low)); assert V_Step(c23); /*#33*/ c23)))
+{
+  var s0 := v_c; /*#34*/
+  var g0 := s0.C_OpenUpper?; /*#35*/
+  var g1 := s0.C_OpenLower?; /*#36*/
+  var g2 := s0.C_ShutAll?; /*#37*/
+  var g3 := s0.C_Fill?; /*#38*/
+  var g4 := s0.C_Drain?; /*#39*/
+  assert g0 || g1 || g2 || g3 || g4; /*#40*/
+  assert !(g0 && g1); /*#41*/
+  assert !(g0 && g2); /*#42*/
+  assert !(g1 && g2); /*#43*/
+  assert !(g0 && g3); /*#44*/
+  assert !(g1 && g3); /*#45*/
+  assert !(g2 && g3); /*#46*/
+  assert !(g0 && g4); /*#47*/
+  assert !(g1 && g4); /*#48*/
+  assert !(g2 && g4); /*#49*/
+  assert !(g3 && g4); /*#50*/
+  if g0 then f_open_upper(v_l) else
+  if g1 then f_open_lower(v_l) else
+  if g2 then f_close(v_l) else
+  if g3 then f_fill(v_l) else
+  f_drain(v_l)
+}
+/*@open_upper*/ /*#51*/  ghost function f_open_upper(v_l: T_Lock): (v_result: T_Step)
+  /*#52*/ requires V_Safe(v_l)
+  /*#53*/ ensures V_Step(v_result)
+{
+  var g0 := (v_l.d_level == C_Low); /*#54*/
+  var g1 := ((v_l.d_level == C_High) && (v_l.d_upper == C_Open)); /*#56*/
+  var g2 := ((v_l.d_level == C_High) && (v_l.d_upper == C_Shut)); /*#58*/
+  assert g0 || g1 || g2; /*#60*/
+  assert !(g0 && g1); /*#61*/
+  assert !(g0 && g2); /*#62*/
+  assert !(g1 && g2); /*#63*/
+  if g0 then (var c26 := C_Refused(C_WrongLevel); assert V_Step(c26); /*#55*/ c26) else
+  if g1 then (var c30 := C_Refused(C_NoChange); assert V_Step(c30); /*#57*/ c30) else
+  (var c35 := C_Moved(v_l.(d_upper := C_Open)); assert V_Step(c35); /*#59*/ c35)
+}
+/*@open_lower*/ /*#64*/  ghost function f_open_lower(v_l: T_Lock): (v_result: T_Step)
+  /*#65*/ requires V_Safe(v_l)
+  /*#66*/ ensures V_Step(v_result)
+{
+  var g0 := (v_l.d_level == C_High); /*#67*/
+  var g1 := ((v_l.d_level == C_Low) && (v_l.d_lower == C_Open)); /*#69*/
+  var g2 := ((v_l.d_level == C_Low) && (v_l.d_lower == C_Shut)); /*#71*/
+  assert g0 || g1 || g2; /*#73*/
+  assert !(g0 && g1); /*#74*/
+  assert !(g0 && g2); /*#75*/
+  assert !(g1 && g2); /*#76*/
+  if g0 then (var c38 := C_Refused(C_WrongLevel); assert V_Step(c38); /*#68*/ c38) else
+  if g1 then (var c42 := C_Refused(C_NoChange); assert V_Step(c42); /*#70*/ c42) else
+  (var c47 := C_Moved(v_l.(d_lower := C_Open)); assert V_Step(c47); /*#72*/ c47)
+}
+/*@close*/ /*#77*/  ghost function f_close(v_l: T_Lock): (v_result: T_Step)
+  /*#78*/ requires V_Safe(v_l)
+  /*#79*/ ensures V_Step(v_result)
+{
+  var g0 := f_shut(v_l); /*#80*/
+  var g1 := (!f_shut(v_l)); /*#82*/
+  assert g0 || g1; /*#84*/
+  assert !(g0 && g1); /*#85*/
+  if g0 then (var c49 := C_Refused(C_NoChange); assert V_Step(c49); /*#81*/ c49) else
+  (var c53 := C_Moved(C_Lock(v_l.d_level, C_Shut, C_Shut)); assert V_Step(c53); /*#83*/ c53)
+}
+/*@fill*/ /*#86*/  ghost function f_fill(v_l: T_Lock): (v_result: T_Step)
+  /*#87*/ requires V_Safe(v_l)
+  /*#88*/ ensures V_Step(v_result)
+{
+  var g0 := (v_l.d_level == C_High); /*#89*/
+  var g1 := ((v_l.d_level == C_Low) && (!f_shut(v_l))); /*#91*/
+  var g2 := ((v_l.d_level == C_Low) && f_shut(v_l)); /*#93*/
+  assert g0 || g1 || g2; /*#95*/
+  assert !(g0 && g1); /*#96*/
+  assert !(g0 && g2); /*#97*/
+  assert !(g1 && g2); /*#98*/
+  if g0 then (var c56 := C_Refused(C_NoChange); assert V_Step(c56); /*#90*/ c56) else
+  if g1 then (var c59 := C_Refused(C_GatesOpen); assert V_Step(c59); /*#92*/ c59) else
+  (var c63 := C_Moved(v_l.(d_level := C_High)); assert V_Step(c63); /*#94*/ c63)
+}
+/*@drain*/ /*#99*/  ghost function f_drain(v_l: T_Lock): (v_result: T_Step)
+  /*#100*/ requires V_Safe(v_l)
+  /*#101*/ ensures V_Step(v_result)
+{
+  var g0 := (v_l.d_level == C_Low); /*#102*/
+  var g1 := ((v_l.d_level == C_High) && (!f_shut(v_l))); /*#104*/
+  var g2 := ((v_l.d_level == C_High) && f_shut(v_l)); /*#106*/
+  assert g0 || g1 || g2; /*#108*/
+  assert !(g0 && g1); /*#109*/
+  assert !(g0 && g2); /*#110*/
+  assert !(g1 && g2); /*#111*/
+  if g0 then (var c66 := C_Refused(C_NoChange); assert V_Step(c66); /*#103*/ c66) else
+  if g1 then (var c69 := C_Refused(C_GatesOpen); assert V_Step(c69); /*#105*/ c69) else
+  (var c73 := C_Moved(v_l.(d_level := C_Low)); assert V_Step(c73); /*#107*/ c73)
+}

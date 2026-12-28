@@ -1,0 +1,11 @@
+// Wrong: the requires of the fact leaves out a <= b.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn main(a: Int, b: Int) -> Bool
+  requires 0 <= a and 0 <= b
+  ensures result
+  when true => tri(a) <= tri(b)

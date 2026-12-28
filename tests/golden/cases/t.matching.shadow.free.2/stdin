@@ -1,0 +1,25 @@
+type Found = Some(Int) | None
+
+fn size(xs: List<Int>) -> Int
+  when true => len(xs)
+
+// No name is bound twice on one path: rows beside each other may use the same name, and so
+// may bodies under different rows. The name of a function does not count.
+fn main(a: Found, b: Found, xs: List<Int>) -> Int
+  match a
+    None =>
+      match b
+        None => size(xs)
+        Some(x) => x
+    Some(x) =>
+      match b
+        None => x
+        Some(size) =>
+          when all(y in xs, y > x) => size
+          when any(y in xs, y <= x) => x
+
+example main(None, None, [1, 2]) == 2
+example main(None, Some(5), []) == 5
+example main(Some(4), None, []) == 4
+example main(Some(4), Some(9), [5, 6]) == 9
+example main(Some(4), Some(9), [3, 6]) == 4

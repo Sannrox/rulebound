@@ -1,0 +1,3 @@
+emit
+examples/stress/fifo_lots.rule
+--json

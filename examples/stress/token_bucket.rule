@@ -1,0 +1,62 @@
+// Request rate limiter. A bucket refills one token per tick up to its capacity.
+// A request either pays its cost now, waits an exact number of ticks, or can never fit.
+// The bucket invariant tokens <= cap is a precondition here, repeated on every helper that needs it.
+type Tokens = Int where self >= 0
+type Cost = Int where self > 0
+type Bucket = { tokens: Tokens, cap: Tokens, last: Int }
+type Verdict = Admit(Bucket) | Wait(Bucket, Cost) | TooLarge
+
+fn main(b: Bucket, now: Int, cost: Cost) -> Verdict
+  requires b.tokens <= b.cap
+  requires now >= b.last
+  ensures (result == TooLarge) == (cost > b.cap)
+  ensures admits(result) == (cost <= level(b, now))
+  ensures fresh(result, b.cap, now)
+  ensures spends(result, level(b, now), cost)
+  when cost > b.cap => TooLarge
+  when cost <= b.cap and cost <= level(b, now) => Admit(stamp(b, now, level(b, now) - cost))
+  when cost <= b.cap and cost > level(b, now) => Wait(stamp(b, now, level(b, now)), cost - level(b, now))
+
+// Tokens available at time now. One token per elapsed tick, never above capacity.
+fn level(b: Bucket, now: Int) -> Tokens
+  requires b.tokens <= b.cap
+  requires now >= b.last
+  ensures result <= b.cap
+  ensures result >= b.tokens
+  when b.tokens + (now - b.last) >= b.cap => b.cap
+  when b.tokens + (now - b.last) < b.cap => b.tokens + (now - b.last)
+
+// Two field updates need a parenthesized inner copy.
+fn stamp(b: Bucket, now: Int, t: Tokens) -> Bucket
+  requires t <= b.cap
+  ensures result.tokens == t and result.cap == b.cap and result.last == now
+  when true => (b with tokens = t) with last = now
+
+fn admits(v: Verdict) -> Bool
+  match v
+    Admit(_) => true
+    Wait(_, _) => false
+    TooLarge => false
+
+// Every returned bucket keeps its capacity, is stamped now and stays within capacity.
+fn fresh(v: Verdict, cap: Int, now: Int) -> Bool
+  match v
+    Admit(n) => n.cap == cap and n.last == now and n.tokens <= cap
+    Wait(n, _) => n.cap == cap and n.last == now and n.tokens <= cap
+    TooLarge => true
+
+// An admitted request pays exactly its cost. A waiting one keeps its tokens and waits exactly for the shortfall.
+fn spends(v: Verdict, available: Int, cost: Int) -> Bool
+  match v
+    Admit(n) => n.tokens + cost == available
+    Wait(n, w) => n.tokens == available and n.tokens + w == cost
+    TooLarge => true
+
+example main(Bucket { tokens = 0, cap = 5, last = 10 }, 13, 2) == Admit(Bucket { tokens = 1, cap = 5, last = 13 })
+example main(Bucket { tokens = 0, cap = 5, last = 10 }, 10, 1) == Wait(Bucket { tokens = 0, cap = 5, last = 10 }, 1)
+example main(Bucket { tokens = 2, cap = 5, last = 0 }, 1, 3) == Admit(Bucket { tokens = 0, cap = 5, last = 1 })
+example main(Bucket { tokens = 4, cap = 5, last = 0 }, 100, 5) == Admit(Bucket { tokens = 0, cap = 5, last = 100 })
+example main(Bucket { tokens = 1, cap = 5, last = 7 }, 8, 4) == Wait(Bucket { tokens = 2, cap = 5, last = 8 }, 2)
+example main(Bucket { tokens = 5, cap = 5, last = 0 }, 0, 6) == TooLarge
+example main(Bucket { tokens = 0, cap = 0, last = 0 }, 9, 1) == TooLarge
+example level(Bucket { tokens = 4, cap = 5, last = 0 }, 100) == 5

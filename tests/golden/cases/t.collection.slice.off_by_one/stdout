@@ -1,0 +1,2 @@
+checked: examples: 1 passed
+counterexample: cases main: 8 tried, 3 admitted. failure replayed at line 4 [post]: main([0], 0, 1): ensures clause 1 failed for result []: `len(result) == j - i` with len(result) = 0, j - i = 1, j = 1, i = 0

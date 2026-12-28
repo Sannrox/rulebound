@@ -1,0 +1,64 @@
+// Comparison copy of examples/unfamiliar/01_thermostat.rule using a body as the result of a row.
+// Room thermostat with hysteresis and a minimum idle dwell.
+// Temperatures are tenths of a degree. Times are seconds.
+type Positive = Int where self > 0
+type Config = { setpoint: Int, deadband: Positive, dwell: Positive }
+type Mode = Idle | Heating | Cooling
+type State = { mode: Mode, since: Int }
+
+fn too_cold(cfg: Config, temp: Int) -> Bool
+  when true => temp < cfg.setpoint - cfg.deadband
+
+fn too_hot(cfg: Config, temp: Int) -> Bool
+  when true => temp > cfg.setpoint + cfg.deadband
+
+// The plant has been idle long enough to start again.
+fn rested(cfg: Config, st: State, now: Int) -> Bool
+  when true => now - st.since >= cfg.dwell
+
+// One control step. The plant never jumps between heating and cooling,
+// never runs on the wrong side of the setpoint, and never restarts early.
+// A running plant keeps running while it is still needed, otherwise it goes idle now.
+// The last four clauses are the two that the helper `keep_or_stop` of the original promised,
+// once for each of the two rows that called it.
+fn main(cfg: Config, st: State, temp: Int, now: Int) -> State
+  requires now >= st.since
+  ensures not (st.mode == Heating and result.mode == Cooling)
+  ensures not (st.mode == Cooling and result.mode == Heating)
+  ensures result.mode == Heating implies temp < cfg.setpoint
+  ensures result.mode == Cooling implies temp > cfg.setpoint
+  ensures (st.mode == Idle and result.mode != Idle) implies now - st.since >= cfg.dwell
+  ensures result.mode == st.mode implies result == st
+  ensures result.mode != st.mode implies result.since == now
+  ensures (st.mode == Idle and rested(cfg, st, now) and too_cold(cfg, temp)) implies result.mode == Heating
+  ensures (st.mode == Idle and rested(cfg, st, now) and too_hot(cfg, temp)) implies result.mode == Cooling
+  ensures (st.mode == Heating and temp >= cfg.setpoint) implies result.mode == Idle
+  ensures (st.mode == Cooling and temp <= cfg.setpoint) implies result.mode == Idle
+  ensures (st.mode == Heating and temp < cfg.setpoint) implies result == st
+  ensures (st.mode == Heating and not (temp < cfg.setpoint)) implies result == State { mode = Idle, since = now }
+  ensures (st.mode == Cooling and temp > cfg.setpoint) implies result == st
+  ensures (st.mode == Cooling and not (temp > cfg.setpoint)) implies result == State { mode = Idle, since = now }
+  match st.mode
+    Idle =>
+      when not rested(cfg, st, now) => st
+      when rested(cfg, st, now) =>
+        when too_cold(cfg, temp) => State { mode = Heating, since = now }
+        when too_hot(cfg, temp) => State { mode = Cooling, since = now }
+        when not too_cold(cfg, temp) and not too_hot(cfg, temp) => st
+    Heating =>
+      when temp < cfg.setpoint => st
+      when temp >= cfg.setpoint => State { mode = Idle, since = now }
+    Cooling =>
+      when temp > cfg.setpoint => st
+      when temp <= cfg.setpoint => State { mode = Idle, since = now }
+
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Idle, since = 0 }, 204, 120) == State { mode = Heating, since = 120 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Idle, since = 0 }, 205, 120) == State { mode = Idle, since = 0 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Idle, since = 0 }, 204, 119) == State { mode = Idle, since = 0 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Idle, since = 0 }, 216, 500) == State { mode = Cooling, since = 500 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Idle, since = 0 }, 215, 500) == State { mode = Idle, since = 0 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Heating, since = 120 }, 209, 130) == State { mode = Heating, since = 120 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Heating, since = 120 }, 210, 130) == State { mode = Idle, since = 130 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Cooling, since = 500 }, 211, 600) == State { mode = Cooling, since = 500 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Cooling, since = 500 }, 210, 600) == State { mode = Idle, since = 600 }
+example main(Config { setpoint = 210, deadband = 5, dwell = 120 }, State { mode = Heating, since = 120 }, 300, 130) == State { mode = Idle, since = 130 }

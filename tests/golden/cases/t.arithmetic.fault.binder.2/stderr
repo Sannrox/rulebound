@@ -1,0 +1,1 @@
+<stdin>:3:29: run bounds: main([5, 0, -2]): divisor 0 is not positive at `100 / x` with x = 0

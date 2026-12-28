@@ -1,0 +1,12 @@
+// Replaces every negative element by zero.
+fn floor(x: Int) -> Int
+  when x < 0 => 0
+  when x >= 0 => x
+
+fn main(xs: List<Int>) -> List<Int>
+  ensures len(result) == len(xs)
+  ensures all(x in result, x >= 0)
+  when len(xs) < 2 => xs
+  when len(xs) >= 2 => [floor(xs[0])] + main(xs[1:])
+
+example main([3, -1, 0, 7]) == [3, 0, 0, 7]

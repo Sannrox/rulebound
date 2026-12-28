@@ -1,0 +1,38 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Account = C_Account(d_id: int, d_balance: int)
+datatype T_Outcome = C_Ok(a_Ok_0: T_Account) | C_Insufficient
+/*@Cents*/ /*#1*/ ghost predicate V_Cents(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Amount*/ /*#2*/ ghost predicate V_Amount(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Account*/ /*#3*/ ghost predicate V_Account(v: T_Account)
+{
+  V_Cents(v.d_balance)
+}
+/*@Outcome*/ /*#4*/ ghost predicate V_Outcome(v: T_Outcome)
+{
+  (v.C_Ok? ==> V_Account(v.a_Ok_0))
+}
+/*@main*/ /*#5*/  ghost function f_main(v_a: T_Account, v_n: int): (v_result: T_Outcome)
+  /*#6*/ requires V_Account(v_a)
+  /*#7*/ requires V_Amount(v_n)
+  /*#8*/ ensures V_Outcome(v_result)
+  /*#9*/ ensures ((v_result == (var c1 := C_Insufficient; assert V_Outcome(c1); /*#10*/ c1)) == (v_n > v_a.d_balance))
+  /*#11*/ ensures ((v_n <= v_a.d_balance) ==> (v_result == (var c3 := C_Ok((var c2 := v_a.(d_balance := (v_a.d_balance - v_n)); assert V_Account(c2); /*#12*/ c2)); assert V_Outcome(c3); /*#13*/ c3)))
+{
+  var g0 := (v_n > v_a.d_balance); /*#14*/
+  var g1 := (v_n <= v_a.d_balance); /*#16*/
+  assert g0 || g1; /*#19*/
+  assert !(g0 && g1); /*#20*/
+  if g0 then (var c4 := C_Insufficient; assert V_Outcome(c4); /*#15*/ c4) else
+  (var c6 := C_Ok((var c5 := v_a.(d_balance := (v_a.d_balance - v_n)); assert V_Account(c5); /*#17*/ c5)); assert V_Outcome(c6); /*#18*/ c6)
+}

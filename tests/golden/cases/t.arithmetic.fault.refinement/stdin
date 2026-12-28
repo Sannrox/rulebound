@@ -1,0 +1,6 @@
+// A refinement that divides by a field with no known sign.
+type Ratio = { num: Int, den: Int }
+type Whole = Ratio where self.num % self.den == 0
+
+fn main(r: Whole) -> Int
+  when true => r.num

@@ -1,0 +1,31 @@
+// The fact about tri is stated once and used by its name: in a guard by price_grows and as
+// a conjunct by main. Neither proves without it.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn tri_grows(a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => tri(a) <= tri(b)
+
+// Nothing is charged up to the free amount.
+fn price(free: Int, n: Int) -> Int
+  requires n >= 0
+  when n <= free => 0
+  when n > free => tri(n)
+
+fn price_grows(free: Int, a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when tri_grows(a, b) => price(free, a) <= price(free, b)
+
+fn main(free: Int, a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => tri_grows(a, b) and price(free, a) <= price(free, b)
+
+example main(3, 2, 5)
+example price_grows(3, 2, 5)

@@ -1,0 +1,8 @@
+// Halves an amount, rounding down. Wrong: below zero it rounds toward zero.
+fn main(a: Int) -> Int
+  ensures result * 2 <= a and a < (result + 1) * 2
+  when a >= 0 => a / 2
+  when a < 0 => -(-a / 2)
+
+example main(7) == 3
+example main(-8) == -4

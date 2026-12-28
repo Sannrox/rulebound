@@ -1,0 +1,16 @@
+checked: examples: 9 passed
+checked: cases main: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases scan: 1000 tried, 793 admitted. 793 admitted inputs passed out of 1000 generated
+checked: cases opens: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases closes: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases kind: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases located: 950 tried, 950 admitted. 950 admitted inputs passed out of 950 generated
+checked: cases fits: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases delta: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: cases net: 470 tried, 470 admitted. 470 admitted inputs passed out of 470 generated
+checked: cases never_negative: 638 tried, 638 admitted. 638 admitted inputs passed out of 638 generated
+checked: cases nested: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases strip: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases pair: 225 tried, 225 admitted. 225 admitted inputs passed out of 225 generated
+checked: cases cancel: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases reduces: 650 tried, 650 admitted. 650 admitted inputs passed out of 650 generated

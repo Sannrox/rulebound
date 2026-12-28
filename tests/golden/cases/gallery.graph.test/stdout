@@ -1,0 +1,11 @@
+checked: examples: 2 passed
+checked: cases indices: 210 tried, 210 admitted. 210 admitted inputs passed out of 210 generated
+checked: cases valid: 710 tried, 710 admitted. 710 admitted inputs passed out of 710 generated
+checked: cases unique: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases list_in: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases all_reachable: 1000 tried, 408 admitted. 408 admitted inputs passed out of 1000 generated
+checked: cases neighbors_covered: 1000 tried, 412 admitted. 412 admitted inputs passed out of 1000 generated
+checked: cases reaches: 1000 tried, 532 admitted. 532 admitted inputs passed out of 1000 generated
+checked: cases exact: 1000 tried, 489 admitted. 489 admitted inputs passed out of 1000 generated
+checked: cases main: 650 tried, 418 admitted. 418 admitted inputs passed out of 650 generated
+checked: cases walk: 1000 tried, 131 admitted. 131 admitted inputs passed out of 1000 generated

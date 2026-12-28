@@ -1,0 +1,6 @@
+fn main(n: Int) -> Int
+  ensures ok(result)
+  when true => n
+fn ok(n: Int) -> Bool
+  ensures main(n) == n
+  when true => true

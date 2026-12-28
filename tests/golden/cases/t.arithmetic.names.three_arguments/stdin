@@ -1,0 +1,2 @@
+fn main(a: Int) -> Int
+  when true => max(a, 1, 2)

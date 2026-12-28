@@ -1,0 +1,4 @@
+run
+examples/unfamiliar/06_access_policy.rule
+[]
+Request { role = Admin, action = Read }

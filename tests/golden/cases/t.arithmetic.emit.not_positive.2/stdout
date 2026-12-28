@@ -1,0 +1,15 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: main reads, slices and calls are defined (line 3): `fn main(a: Int, b: Int) -> Int`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: main callers establish requires clause 1 (line 4): `requires b > 0`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: main guard of row 1 is defined (line 5): `when true => a / b + a % (b + 1) + a / - -2 + a % (4 / 2) + a / (b * b)`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: main every valid input hits a row (line 3): `fn main(a: Int, b: Int) -> Int`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: zero reads, slices and calls are defined (line 7): `fn zero(a: Int) -> Int`: divisor might not be positive
+unresolved: zero guard of row 1 is defined (line 8): `when true => a / 0`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: zero every valid input hits a row (line 7): `fn zero(a: Int) -> Int`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: below reads, slices and calls are defined (line 10): `fn below(a: Int) -> Int`: divisor might not be positive
+unresolved: below guard of row 1 is defined (line 11): `when true => a % -2`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+unresolved: below every valid input hits a row (line 10): `fn below(a: Int) -> Int`: the program is not proved. Failed: zero reads, slices and calls are defined (line 7), below reads, slices and calls are defined (line 10)
+checked: witness main: 45 tried, 45 admitted. 45 admitted inputs passed out of 45 generated
+counterexample: witness zero: 1 tried, 1 admitted. failure replayed at line 8 [bounds]: zero(0): divisor 0 is not positive at `a / 0` with a = 0
+counterexample: witness below: 1 tried, 1 admitted. failure replayed at line 11 [bounds]: below(0): divisor -2 is not positive at `a % -2` with a = 0

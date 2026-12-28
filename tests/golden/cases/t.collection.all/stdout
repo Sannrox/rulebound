@@ -1,0 +1,3 @@
+checked: examples: 1 passed
+checked: cases floor: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: cases main: 250 tried, 250 admitted. 250 admitted inputs passed out of 250 generated

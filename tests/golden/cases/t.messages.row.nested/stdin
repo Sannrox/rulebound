@@ -1,0 +1,22 @@
+type Shape = Circle(Int) | Square(Int) | Dot
+
+// The guarantee fails in the body under the second row, on its second row, and in the body
+// under that row of the match. Each line names the innermost row.
+fn fee(n: Int, m: Int) -> Int
+  ensures result >= 0
+  when n < 0 => 0
+  when n >= 0 =>
+    when m > 0 => 1
+    when m <= 0 => 0 - 1
+
+fn size(s: Shape, wide: Bool) -> Int
+  ensures result > 0
+  match s
+    Circle(r) =>
+      when wide => 2
+      when not wide => r
+    Square(a) => 1
+    Dot => 1
+
+fn main(n: Int) -> Int
+  when true => fee(n, n) + size(Circle(n), false)

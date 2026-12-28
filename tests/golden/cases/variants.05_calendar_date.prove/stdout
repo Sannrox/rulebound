@@ -1,0 +1,68 @@
+checked: examples: 14 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Day refinement predicate is defined (line 5): verified for admitted inputs
+proved: leap reads, slices and calls are defined (line 7): verified for admitted inputs
+proved: leap callers establish requires clause 1 (line 8): verified for admitted inputs
+proved: leap guard of row 1 is defined (line 9): verified for admitted inputs
+proved: leap every valid input hits a row (line 7): verified for admitted inputs
+proved: days_in reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: days_in callers establish requires clause 1 (line 12): verified for admitted inputs
+proved: days_in callers establish requires clause 2 (line 13): verified for admitted inputs
+proved: days_in ensures clause 1 (line 14): verified for admitted inputs
+proved: days_in ensures clause 2 (line 15): verified for admitted inputs
+proved: days_in guard of row 1 is defined (line 16): verified for admitted inputs
+proved: days_in guard of row 2 is defined (line 17): verified for admitted inputs
+proved: days_in guard of row 3 is defined (line 18): verified for admitted inputs
+proved: days_in guard of row 4 is defined (line 19): verified for admitted inputs
+proved: days_in every valid input hits a row (line 11): verified for admitted inputs
+proved: days_in rows 1 and 2 never both hit (line 17): verified for admitted inputs
+proved: days_in rows 1 and 3 never both hit (line 18): verified for admitted inputs
+proved: days_in rows 2 and 3 never both hit (line 18): verified for admitted inputs
+proved: days_in rows 1 and 4 never both hit (line 19): verified for admitted inputs
+proved: days_in rows 2 and 4 never both hit (line 19): verified for admitted inputs
+proved: days_in rows 3 and 4 never both hit (line 19): verified for admitted inputs
+proved: valid reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: valid guard of row 1 is defined (line 22): verified for admitted inputs
+proved: valid every valid input hits a row (line 21): verified for admitted inputs
+proved: year_length reads, slices and calls are defined (line 24): verified for admitted inputs
+proved: year_length callers establish requires clause 1 (line 25): verified for admitted inputs
+proved: year_length guard of row 1 is defined (line 26): verified for admitted inputs
+proved: year_length guard of row 2 is defined (line 27): verified for admitted inputs
+proved: year_length every valid input hits a row (line 24): verified for admitted inputs
+proved: year_length rows 1 and 2 never both hit (line 27): verified for admitted inputs
+proved: days_before termination (line 31): verified for admitted inputs
+proved: days_before reads, slices and calls are defined (line 31): verified for admitted inputs
+proved: days_before callers establish requires clause 1 (line 32): verified for admitted inputs
+proved: days_before callers establish requires clause 2 (line 33): verified for admitted inputs
+proved: days_before ensures clause 1 (line 34): verified for admitted inputs
+proved: days_before ensures clause 2 (line 35): verified for admitted inputs
+proved: days_before ensures clause 3 (line 36): verified for admitted inputs
+proved: days_before guard of row 1 is defined (line 37): verified for admitted inputs
+proved: days_before guard of row 2 is defined (line 38): verified for admitted inputs
+proved: days_before every valid input hits a row (line 31): verified for admitted inputs
+proved: days_before rows 1 and 2 never both hit (line 38): verified for admitted inputs
+proved: day_of_year reads, slices and calls are defined (line 41): verified for admitted inputs
+proved: day_of_year callers pass a valid d (line 41): verified for admitted inputs
+proved: day_of_year ensures clause 1 (line 42): verified for admitted inputs
+proved: day_of_year guard of row 1 is defined (line 43): verified for admitted inputs
+proved: day_of_year every valid input hits a row (line 41): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 47): verified for admitted inputs
+proved: main callers pass a valid d (line 47): verified for admitted inputs
+proved: main result satisfies the return type (line 47): verified for admitted inputs
+proved: main ensures clause 1 (line 48): verified for admitted inputs
+proved: main ensures clause 2 (line 49): verified for admitted inputs
+proved: main ensures clause 3 (line 50): verified for admitted inputs
+proved: main guard of row 1 is defined (line 51): verified for admitted inputs
+proved: main guard of row 2 is defined (line 52): verified for admitted inputs
+proved: main guard of row 3 is defined (line 53): verified for admitted inputs
+proved: main every valid input hits a row (line 47): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 52): verified for admitted inputs
+proved: main rows 1 and 3 never both hit (line 53): verified for admitted inputs
+proved: main rows 2 and 3 never both hit (line 53): verified for admitted inputs
+checked: witness leap: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: witness days_in: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: witness valid: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness year_length: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: witness days_before: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: witness day_of_year: 30 tried, 1 admitted. 1 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 1 admitted. 1 admitted inputs passed out of 30 generated

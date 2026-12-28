@@ -1,0 +1,5 @@
+run
+examples/rules/quorum.rule
+Rule { needed = 2, groups = [], exclude_requester = false }
+[Approval { key = 1, person = 1, groups = [], automatic = false }, Approval { key = 2, person = 1, groups = [], automatic = false }]
+Unknown

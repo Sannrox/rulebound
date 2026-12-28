@@ -1,0 +1,4 @@
+// The same program with the divisor shown positive.
+fn main(a: Int, b: Int) -> Int
+  when b * b != 1000018000081 or b < 0 => a
+  when b * b == 1000018000081 and b > 0 => a / b

@@ -1,0 +1,4 @@
+run
+examples/stress/fifo_lots.rule
+[]
+1

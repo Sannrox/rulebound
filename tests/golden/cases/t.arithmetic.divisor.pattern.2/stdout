@@ -1,0 +1,16 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: Below refinement predicate is defined (line 2): `type Below = Int where self < 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: O refinement predicate is defined (line 3): `type O = Some(Below) | None`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main reads, slices and calls are defined (line 5): `fn main(a: Int, b: Int, o: O) -> Int`: divisor might not be positive
+unresolved: main callers pass a valid o (line 5): `fn main(a: Int, b: Int, o: O) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main guard of row 1 is defined (line 6): `when b * b == 1522756 =>`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main match subject 1 in the body at line 7 is defined (line 7): `match o`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main patterns of row 1 in the body at line 7 are defined (line 8): `Some(d) => a / d`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main patterns of row 2 in the body at line 7 are defined (line 9): `None => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main every valid input hits a row in the body at line 7 (line 7): `match o`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main rows 1 and 2 in the body at line 7 never both hit (line 9): `None => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main guard of row 2 is defined (line 10): `when b * b != 1522756 => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main every valid input hits a row (line 5): `fn main(a: Int, b: Int, o: O) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+unresolved: main rows 1 and 2 never both hit (line 10): `when b * b != 1522756 => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 5)
+checked: witness main: 243 tried, 243 admitted. 243 admitted inputs passed out of 243 generated

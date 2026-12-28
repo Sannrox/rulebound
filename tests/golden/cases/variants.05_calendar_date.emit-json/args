@@ -1,0 +1,3 @@
+emit
+examples/variants/05_calendar_date.rule
+--json

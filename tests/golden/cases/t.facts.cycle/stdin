@@ -1,0 +1,16 @@
+// A fact may not be named by the function it is about: tri would call a function that
+// calls tri, and the lemma of the fact would rest on itself.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 and grows(n - 1, n) => n + tri(n - 1)
+
+fn grows(a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => tri(a) <= tri(b)
+
+fn main(n: Int) -> Int
+  requires n >= 0
+  when true => tri(n)

@@ -1,0 +1,4 @@
+type Tok = Open(Int) | Close(Int) | Text
+fn main(ts: List<Tok>) -> Bool
+  when len(ts) > 0 => ts[0] is not Text
+  when len(ts) == 0 => false

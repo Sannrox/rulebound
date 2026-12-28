@@ -1,0 +1,5 @@
+fn main(xs: List<Int>) -> Bool
+  when true => all(x in xs, xs[5] > x) and not any(x in xs, xs[5] > x)
+
+example main([])
+example all(i in 0..0, false) and not any(i in 0..0, true)

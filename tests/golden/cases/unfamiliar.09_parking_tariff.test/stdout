@@ -1,0 +1,9 @@
+checked: examples: 13 passed
+checked: cases times: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases started_hours: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: cases least: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases uncapped: 800 tried, 130 admitted. 130 admitted inputs passed out of 800 generated
+checked: cases day_charge: 800 tried, 113 admitted. 113 admitted inputs passed out of 800 generated
+checked: cases charge: 903 tried, 199 admitted. 199 admitted inputs passed out of 903 generated
+checked: cases main: 800 tried, 151 admitted. 151 admitted inputs passed out of 800 generated
+checked: cases never_cheaper: 1000 tried, 159 admitted. 159 admitted inputs passed out of 1000 generated

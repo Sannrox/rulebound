@@ -1,0 +1,20 @@
+// Five guarantees fail. A line without a cause names the first three and counts the rest.
+fn one(n: Int) -> Int
+  ensures result > n
+  when true => n
+
+fn two(n: Int) -> Int
+  ensures result > n
+  when true => n
+
+fn three(n: Int) -> Int
+  ensures result > n
+  when true => n
+
+fn four(n: Int) -> Int
+  ensures result > n
+  when true => n
+
+fn main(n: Int) -> Int
+  ensures result > n
+  when true => n

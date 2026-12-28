@@ -1,0 +1,4 @@
+checked: examples: 4 passed
+checked: cases round: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 79 tried, 79 admitted. 79 admitted inputs passed out of 79 generated
+checked: cases hollow: 79 tried, 79 admitted. 79 admitted inputs passed out of 79 generated

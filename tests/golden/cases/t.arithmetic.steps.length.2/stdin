@@ -1,0 +1,7 @@
+// One round costs the same steps for every x whose square stays below 10^9. For x = 10^9, of
+// length 2, the square costs 2 * 2 steps and its remainder 3 * 1, which is 5 steps more a
+// round. For lengths 3 and 4 it is 12 and 21 more.
+fn main(n: Int, x: Int) -> Int
+  requires n >= 0
+  when n == 0 => 0
+  when n > 0 => main(n - 1, x) + x * x % 7

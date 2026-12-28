@@ -1,0 +1,1 @@
+{"command": "test", "status": "unresolved", "evidence": [{"obligation": "examples", "kind": "checked", "detail": "2 passed"}, {"obligation": "cases main", "kind": "unresolved", "detail": "300 tried, 300 admitted. execution limit reached on 54 of 300 generated inputs"}]}

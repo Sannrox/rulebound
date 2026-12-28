@@ -1,0 +1,4 @@
+checked: examples: 3 passed
+checked: cases round: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+counterexample: cases main: 4 tried, 4 admitted. failure replayed at line 13 [post]: main(Wrap(Square(0), 0)): ensures clause 1 failed for result true: `result == round(b)` with round(b) = false, b = Wrap(Square(0), 0)
+checked: cases hollow: 79 tried, 79 admitted. 79 admitted inputs passed out of 79 generated

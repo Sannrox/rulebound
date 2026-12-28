@@ -1,0 +1,13 @@
+checked: examples: 3 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Sorted refinement predicate is defined (line 1): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 4): verified for admitted inputs
+proved: main callers pass a valid xs (line 4): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 5): verified for admitted inputs
+proved: main result satisfies the return type (line 4): verified for admitted inputs
+proved: main ensures clause 1 (line 6): verified for admitted inputs
+proved: main ensures clause 2 (line 7): verified for admitted inputs
+proved: main ensures clause 3 (line 8): verified for admitted inputs
+proved: main guard of row 1 is defined (line 9): verified for admitted inputs
+proved: main every valid input hits a row (line 4): verified for admitted inputs
+checked: witness main: 210 tried, 80 admitted. 80 admitted inputs passed out of 210 generated

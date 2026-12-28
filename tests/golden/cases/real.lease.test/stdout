@@ -1,0 +1,21 @@
+checked: examples: 9 passed
+checked: cases largest: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases sound: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases live: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases held_by: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases other_holds: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases own_live: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases end_of: 225 tried, 225 admitted. 225 admitted inputs passed out of 225 generated
+checked: cases right: 2500 tried, 2500 admitted. 2500 admitted inputs passed out of 2500 generated
+checked: cases main: 1000 tried, 606 admitted. 606 admitted inputs passed out of 1000 generated
+checked: cases acquire: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases take: 1283 tried, 1283 admitted. 1283 admitted inputs passed out of 1283 generated
+checked: cases granted: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases renew: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases release: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases history: 1000 tried, 508 admitted. 508 admitted inputs passed out of 1000 generated
+checked: cases old_token_stays_lost: 1000 tried, 467 admitted. 467 admitted inputs passed out of 1000 generated
+checked: cases admits: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases raised: 591 tried, 591 admitted. 591 admitted inputs passed out of 591 generated
+checked: cases newest_still_passes: 591 tried, 591 admitted. 591 admitted inputs passed out of 591 generated
+checked: cases older_is_refused: 1000 tried, 536 admitted. 536 admitted inputs passed out of 1000 generated

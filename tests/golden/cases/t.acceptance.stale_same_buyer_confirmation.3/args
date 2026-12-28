@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+main(main(Free, Hold(7, 1), 100), Hold(7, 2), 400)
+Confirm(7, 1)
+450

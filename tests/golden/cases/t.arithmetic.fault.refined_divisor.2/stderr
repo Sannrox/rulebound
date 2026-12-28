@@ -1,0 +1,1 @@
+<stdin>:4:17: run refinement: main(7, 0): argument b = 0 violates Pos where `self > 0` with self = 0

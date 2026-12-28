@@ -1,0 +1,8 @@
+// Whether the target occurs in the list.
+fn main(xs: List<Int>, target: Int) -> Bool
+  ensures result == any(x in xs, x == target)
+  when len(xs) == 0 => false
+  when len(xs) > 0 => xs[0] == target or main(xs[1:], target)
+
+example main([4, 7], 7)
+example not main([4, 7], 5)

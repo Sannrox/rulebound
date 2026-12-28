@@ -1,0 +1,18 @@
+type Cents = Int where self >= 0
+type Amount = Int where self > 0
+type Pair = { debit: Cents, credit: Cents }
+type Outcome = Moved(Pair) | Insufficient
+
+fn conserved(before: Pair, outcome: Outcome) -> Bool
+  match outcome
+    Insufficient => true
+    Moved(after) => before.debit + before.credit == after.debit + after.credit
+
+fn main(p: Pair, n: Amount) -> Outcome
+  ensures conserved(p, result)
+  ensures (result == Insufficient) == (p.debit < n)
+  when p.debit < n => Insufficient
+  when p.debit >= n => Moved(Pair { debit = p.debit - n, credit = p.credit + n })
+
+example main(Pair { debit = 100, credit = 0 }, 80) == Moved(Pair { debit = 20, credit = 80 })
+example main(Pair { debit = 20, credit = 0 }, 80) == Insufficient

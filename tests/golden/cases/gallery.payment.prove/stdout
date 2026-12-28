@@ -1,0 +1,30 @@
+checked: examples: 4 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Amount refinement predicate is defined (line 1): verified for admitted inputs
+proved: Request refinement predicate is defined (line 2): verified for admitted inputs
+proved: Decision refinement predicate is defined (line 5): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 7): verified for admitted inputs
+proved: main callers pass a valid q (line 7): verified for admitted inputs
+proved: main result satisfies the return type (line 7): verified for admitted inputs
+proved: main ensures clause 1 (line 8): verified for admitted inputs
+proved: main value built here satisfies its type (line 8): verified for admitted inputs
+proved: main ensures clause 2 (line 9): verified for admitted inputs
+proved: main value built here satisfies its type (line 9): verified for admitted inputs
+proved: main match subject 1 is defined (line 10): verified for admitted inputs
+proved: main match subject 2 is defined (line 10): verified for admitted inputs
+proved: main patterns of row 1 are defined (line 11): verified for admitted inputs
+proved: main value built here satisfies its type (line 11): verified for admitted inputs
+proved: main patterns of row 2 are defined (line 12): verified for admitted inputs
+proved: main value built here satisfies its type (line 12): verified for admitted inputs
+proved: main patterns of row 3 are defined (line 13): verified for admitted inputs
+proved: main value built here satisfies its type (line 13): verified for admitted inputs
+proved: main patterns of row 4 are defined (line 14): verified for admitted inputs
+proved: main value built here satisfies its type (line 14): verified for admitted inputs
+proved: main every valid input hits a row (line 7): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 12): verified for admitted inputs
+proved: main rows 1 and 3 never both hit (line 13): verified for admitted inputs
+proved: main rows 2 and 3 never both hit (line 13): verified for admitted inputs
+proved: main rows 1 and 4 never both hit (line 14): verified for admitted inputs
+proved: main rows 2 and 4 never both hit (line 14): verified for admitted inputs
+proved: main rows 3 and 4 never both hit (line 14): verified for admitted inputs
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

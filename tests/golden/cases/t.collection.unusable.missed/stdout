@@ -1,0 +1,4 @@
+checked: examples: 1 passed
+unresolved: main reads, slices and calls are defined (line 6): `when true => all(i in 0..n, all(j in 0..n, pair(i, j) >= i))`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness pair: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness main: 6 tried, 6 admitted. 6 admitted inputs passed out of 6 generated

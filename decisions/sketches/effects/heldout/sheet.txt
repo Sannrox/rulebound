@@ -1,0 +1,51 @@
+Program P
+
+type Count = Int where self >= 0
+type Cooling = Normal | Backup(Int)
+type Visit = NotCalled | CalledAt(Int)
+type Room = { version: Count, seen: Count, cooling: Cooling, visit: Visit }
+type Event = Measured(Int) | SensorSilent | Serviced
+type Report = { number: Count, minute: Int, event: Event }
+type Chiller = StartBackup | LeaveChiller
+type Pager = PageTechnician(Int) | NoPage
+type Step = { room: Room, chiller: Chiller, pager: Pager }
+
+fn main(room: Room, report: Report) -> Step
+  ensures report.number <= room.seen implies result.room == room
+  ensures report.number > room.seen implies result.room.version == room.version + 1
+  ensures result.chiller == StartBackup implies result.room.cooling == Backup(report.minute)
+  ensures result.pager is PageTechnician(_) implies room.visit == NotCalled and result.room.visit == CalledAt(report.minute)
+
+Program Q
+
+type Count = Int where self >= 0
+type Place = InLocker | HeldFor(Int, Int) | LentTo(Int, Int)
+type Copy = { version: Count, handled: List<Int>, place: Place, waiting: List<Int> }
+type Wish = Borrow | GiveBack
+type Request = { number: Int, reader: Int, day: Int, wish: Wish }
+type Reply = BringBackBy(Int) | Queued(Count) | AlreadyYours | Thanks | NotYours | AlreadyHandled
+type Task = UnlockLocker(Int) | MailNotice(Int)
+type Turn = { copy: Copy, reply: Reply, tasks: List<Task> }
+
+fn main(copy: Copy, q: Request) -> Turn
+  ensures q.number in copy.handled implies result == Turn { copy = copy, reply = AlreadyHandled, tasks = [] }
+  ensures q.number not in copy.handled implies result.copy.version == copy.version + 1 and q.number in result.copy.handled
+  ensures (result.reply is BringBackBy(_)) == (result.tasks == [UnlockLocker(q.reader)])
+
+Program R
+
+type Count = Int where self >= 0
+type Packs = Int where self > 0
+type Renewal = NotAsked | AskedOn(Int)
+type File = { version: Count, seen: Count, packs: Count, nextPack: Int, renewal: Renewal }
+type News = PatientCame | DoctorApproved(Packs) | DoctorSilent
+type Entry = { number: Count, day: Int, news: News }
+type Answer = HereYouAre | TooEarly(Int) | WaitingForDoctor | Renewed | Noted | KnownVisit
+type Job = DispensePack | AskDoctor(Int) | NoJob
+type Outcome = Unchanged(Answer) | Recorded(File, Answer, Job)
+
+fn main(file: File, e: Entry) -> Outcome
+  ensures (result == Unchanged(KnownVisit)) == (e.number <= file.seen)
+  ensures e.number > file.seen implies raised(file, e, result)
+  ensures dispensed(result) implies file.packs > 0 and e.day >= file.nextPack
+

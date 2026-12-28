@@ -1,0 +1,1 @@
+<stdin>:11:3: run post: main(Open(3)): ensures clause 1 failed for result false: `result == (delta(t) == 1)` with (delta(t) == 1) = true, t = Open(3)

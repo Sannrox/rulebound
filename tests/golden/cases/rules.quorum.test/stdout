@@ -1,0 +1,16 @@
+checked: examples: 13 passed
+checked: cases is_requester: 110 tried, 110 admitted. 110 admitted inputs passed out of 110 generated
+checked: cases in_groups: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases eligible: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases taken: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases all_different: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases add: 976 tried, 300 admitted. 300 admitted inputs passed out of 976 generated
+checked: cases collect: 1500 tried, 1080 admitted. 1080 admitted inputs passed out of 1500 generated
+checked: cases one_person_a_key: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases no_repeats: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases people: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases without: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases no_more: 925 tried, 285 admitted. 285 admitted inputs passed out of 925 generated
+checked: cases enough_is_enough: 1500 tried, 247 admitted. 247 admitted inputs passed out of 1500 generated. 1 of 2 rows not taken: line 99
+checked: cases more_never_hurts: 1000 tried, 172 admitted. 172 admitted inputs passed out of 1000 generated

@@ -1,0 +1,4 @@
+fn main(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 0
+  when n > 0 => main(n - 1) + 1

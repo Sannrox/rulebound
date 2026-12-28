@@ -1,0 +1,5 @@
+// A negative literal divisor in a row no generated test reaches. The backend alone accepts
+// it.
+fn main(a: Int) -> Int
+  when a * a != 1000018000081 => a
+  when a * a == 1000018000081 => a / -2

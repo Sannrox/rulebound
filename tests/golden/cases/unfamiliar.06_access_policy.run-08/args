@@ -1,0 +1,4 @@
+run
+examples/unfamiliar/06_access_policy.rule
+[Rule { role = Admin, action = Delete, effect = Deny }, Rule { role = Editor, action = Delete, effect = Allow }]
+Request { role = Editor, action = Delete }

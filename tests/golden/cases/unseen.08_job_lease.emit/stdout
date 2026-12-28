@@ -1,0 +1,399 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Phase = C_Waiting | C_Running(a_Running_0: int, a_Running_1: int) | C_Done(a_Done_0: int, a_Done_1: int) | C_Dead
+datatype T_Job = C_Job(d_version: int, d_token: int, d_max_claims: int, d_phase: T_Phase)
+datatype T_Command = C_Claim(a_Claim_0: int) | C_Renew(a_Renew_0: int) | C_Fail(a_Fail_0: int) | C_Finish(a_Finish_0: int, a_Finish_1: int)
+datatype T_Answer = C_Own(a_Own_0: int, a_Own_1: int) | C_Busy(a_Busy_0: int) | C_Accepted | C_Stale | C_Over
+datatype T_Step = C_Step(d_job: T_Job, d_answer: T_Answer)
+datatype T_Event = C_Event(d_command: T_Command, d_now: int)
+/*@Natural*/ /*#1*/ ghost predicate V_Natural(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Job*/ /*#2*/ ghost predicate V_Job(v: T_Job)
+{
+  V_Natural(v.d_version) && V_Natural(v.d_token) && V_Natural(v.d_max_claims)
+}
+/*@Step*/ /*#3*/ ghost predicate V_Step(v: T_Step)
+{
+  V_Job(v.d_job)
+}
+/*@claim_time*/ /*#4*/  ghost function f_claim_time(): (v_result: int)
+{
+  var g0 := true; /*#5*/
+  assert g0; /*#6*/
+  60
+}
+/*@running*/ /*#7*/  ghost function f_running(v_p: T_Phase): (v_result: bool)
+{
+  var g0 := true; /*#8*/
+  assert g0; /*#9*/
+  v_p.C_Running?
+}
+/*@finished*/ /*#10*/  ghost function f_finished(v_p: T_Phase): (v_result: bool)
+{
+  var g0 := true; /*#11*/
+  assert g0; /*#12*/
+  v_p.C_Done?
+}
+/*@held*/ /*#13*/  ghost function f_held(v_p: T_Phase, v_now: int): (v_result: bool)
+{
+  var s0 := v_p; /*#14*/
+  var g0 := s0.C_Running?; /*#15*/
+  var g1 := s0.C_Waiting?; /*#16*/
+  var g2 := s0.C_Done?; /*#17*/
+  var g3 := s0.C_Dead?; /*#18*/
+  assert g0 || g1 || g2 || g3; /*#19*/
+  assert !(g0 && g1); /*#20*/
+  assert !(g0 && g2); /*#21*/
+  assert !(g1 && g2); /*#22*/
+  assert !(g0 && g3); /*#23*/
+  assert !(g1 && g3); /*#24*/
+  assert !(g2 && g3); /*#25*/
+  if g0 then (var v_ends := s0.a_Running_1; (v_now < v_ends)) else
+  if g1 then false else
+  if g2 then false else
+  false
+}
+/*@sound*/ /*#26*/  ghost function f_sound(v_j: T_Job): (v_result: bool)
+  /*#27*/ requires V_Job(v_j)
+{
+  var g0 := true; /*#28*/
+  assert g0; /*#29*/
+  ((v_j.d_token <= v_j.d_max_claims) && f_token_fits(v_j))
+}
+/*@token_fits*/ /*#30*/  ghost function f_token_fits(v_j: T_Job): (v_result: bool)
+  /*#31*/ requires V_Job(v_j)
+{
+  var s0 := v_j.d_phase; /*#32*/
+  var g0 := s0.C_Running?; /*#33*/
+  var g1 := s0.C_Done?; /*#34*/
+  var g2 := s0.C_Waiting?; /*#35*/
+  var g3 := s0.C_Dead?; /*#36*/
+  assert g0 || g1 || g2 || g3; /*#37*/
+  assert !(g0 && g1); /*#38*/
+  assert !(g0 && g2); /*#39*/
+  assert !(g1 && g2); /*#40*/
+  assert !(g0 && g3); /*#41*/
+  assert !(g1 && g3); /*#42*/
+  assert !(g2 && g3); /*#43*/
+  if g0 then (v_j.d_token > 0) else
+  if g1 then (var v_t := s0.a_Done_0; ((v_j.d_token > 0) && (v_t == v_j.d_token))) else
+  if g2 then true else
+  true
+}
+/*@may_end*/ /*#44*/  ghost function f_may_end(v_j: T_Job, v_c: T_Command): (v_result: bool)
+  /*#45*/ requires V_Job(v_j)
+{
+  var s0 := v_c; /*#46*/
+  var g0 := s0.C_Finish?; /*#47*/
+  var g1 := s0.C_Fail?; /*#48*/
+  var g2 := s0.C_Claim?; /*#49*/
+  var g3 := s0.C_Renew?; /*#50*/
+  assert g0 || g1 || g2 || g3; /*#51*/
+  assert !(g0 && g1); /*#52*/
+  assert !(g0 && g2); /*#53*/
+  assert !(g1 && g2); /*#54*/
+  assert !(g0 && g3); /*#55*/
+  assert !(g1 && g3); /*#56*/
+  assert !(g2 && g3); /*#57*/
+  if g0 then (var v_t := s0.a_Finish_0; ((v_t == v_j.d_token) && f_running(v_j.d_phase))) else
+  if g1 then (var v_t := s0.a_Fail_0; ((v_t == v_j.d_token) && f_running(v_j.d_phase))) else
+  if g2 then false else
+  false
+}
+/*@stored_result*/ /*#58*/  ghost function f_stored_result(v_j: T_Job, v_c: T_Command): (v_result: bool)
+  /*#59*/ requires V_Job(v_j)
+{
+  var s0 := v_c; /*#60*/
+  var g0 := s0.C_Finish?; /*#61*/
+  var g1 := s0.C_Fail?; /*#62*/
+  var g2 := s0.C_Claim?; /*#63*/
+  var g3 := s0.C_Renew?; /*#64*/
+  assert g0 || g1 || g2 || g3; /*#65*/
+  assert !(g0 && g1); /*#66*/
+  assert !(g0 && g2); /*#67*/
+  assert !(g1 && g2); /*#68*/
+  assert !(g0 && g3); /*#69*/
+  assert !(g1 && g3); /*#70*/
+  assert !(g2 && g3); /*#71*/
+  if g0 then (var v_t := s0.a_Finish_0; var v_r := s0.a_Finish_1; (v_j.d_phase == C_Done(v_t, v_r))) else
+  if g1 then false else
+  if g2 then false else
+  false
+}
+/*@owner_kept*/ /*#72*/  ghost function f_owner_kept(v_before: T_Phase, v_after: T_Phase): (v_result: bool)
+{
+  var s0 := v_before; /*#73*/
+  var s1 := v_after; /*#74*/
+  var g0 := s0.C_Running? && s1.C_Running?; /*#75*/
+  var g1 := s0.C_Waiting?; /*#76*/
+  var g2 := s0.C_Done?; /*#77*/
+  var g3 := s0.C_Dead?; /*#78*/
+  var g4 := s0.C_Running? && s1.C_Waiting?; /*#79*/
+  var g5 := s0.C_Running? && s1.C_Done?; /*#80*/
+  var g6 := s0.C_Running? && s1.C_Dead?; /*#81*/
+  assert g0 || g1 || g2 || g3 || g4 || g5 || g6; /*#82*/
+  assert !(g0 && g1); /*#83*/
+  assert !(g0 && g2); /*#84*/
+  assert !(g1 && g2); /*#85*/
+  assert !(g0 && g3); /*#86*/
+  assert !(g1 && g3); /*#87*/
+  assert !(g2 && g3); /*#88*/
+  assert !(g0 && g4); /*#89*/
+  assert !(g1 && g4); /*#90*/
+  assert !(g2 && g4); /*#91*/
+  assert !(g3 && g4); /*#92*/
+  assert !(g0 && g5); /*#93*/
+  assert !(g1 && g5); /*#94*/
+  assert !(g2 && g5); /*#95*/
+  assert !(g3 && g5); /*#96*/
+  assert !(g4 && g5); /*#97*/
+  assert !(g0 && g6); /*#98*/
+  assert !(g1 && g6); /*#99*/
+  assert !(g2 && g6); /*#100*/
+  assert !(g3 && g6); /*#101*/
+  assert !(g4 && g6); /*#102*/
+  assert !(g5 && g6); /*#103*/
+  if g0 then (var v_w := s0.a_Running_0; var v_ends := s0.a_Running_1; var v_v := s1.a_Running_0; var v_later := s1.a_Running_1; ((v_w == v_v) && (v_ends <= v_later))) else
+  if g1 then false else
+  if g2 then false else
+  if g3 then false else
+  if g4 then false else
+  if g5 then false else
+  false
+}
+/*@right*/ /*#104*/  ghost function f_right(v_j: T_Job, v_c: T_Command, v_now: int, v_s: T_Step): (v_result: bool)
+  /*#105*/ requires V_Job(v_j)
+  /*#106*/ requires V_Step(v_s)
+{
+  var s0 := v_s.d_answer; /*#107*/
+  var g0 := s0.C_Own?; /*#108*/
+  var g1 := s0.C_Busy?; /*#109*/
+  var g2 := s0.C_Accepted?; /*#110*/
+  var g3 := s0.C_Stale?; /*#111*/
+  var g4 := s0.C_Over?; /*#112*/
+  assert g0 || g1 || g2 || g3 || g4; /*#113*/
+  assert !(g0 && g1); /*#114*/
+  assert !(g0 && g2); /*#115*/
+  assert !(g1 && g2); /*#116*/
+  assert !(g0 && g3); /*#117*/
+  assert !(g1 && g3); /*#118*/
+  assert !(g2 && g3); /*#119*/
+  assert !(g0 && g4); /*#120*/
+  assert !(g1 && g4); /*#121*/
+  assert !(g2 && g4); /*#122*/
+  assert !(g3 && g4); /*#123*/
+  if g0 then (var v_t := s0.a_Own_0; var v_ends := s0.a_Own_1; (((((v_t == v_s.d_job.d_token) && (v_ends >= (v_now + f_claim_time()))) && f_running(v_s.d_job.d_phase)) && (v_c.C_Claim? ==> (((v_t == (v_j.d_token + 1)) && (!f_held(v_j.d_phase, v_now))) && (v_s.d_job.d_phase == C_Running(f_claimer(v_c), v_ends))))) && ((!v_c.C_Claim?) ==> (((v_c == C_Renew(v_t)) && (v_t == v_j.d_token)) && f_owner_kept(v_j.d_phase, v_s.d_job.d_phase))))) else
+  if g1 then (var v_ends := s0.a_Busy_0; ((((v_s.d_job == v_j) && v_c.C_Claim?) && (v_now < v_ends)) && f_held(v_j.d_phase, v_now))) else
+  if g2 then (((((f_may_end(v_j, v_c) && (v_s.d_job.d_token == v_j.d_token)) && (!f_running(v_s.d_job.d_phase))) && (v_c.C_Finish? ==> f_stored_result(v_s.d_job, v_c))) && (v_c.C_Fail? ==> (!f_finished(v_s.d_job.d_phase)))) || ((v_s.d_job == v_j) && f_stored_result(v_j, v_c))) else
+  if g3 then ((((v_s.d_job == v_j) && (!v_c.C_Claim?)) && (!f_may_end(v_j, v_c))) && (!f_stored_result(v_j, v_c))) else
+  ((v_c.C_Claim? && (!f_held(v_j.d_phase, v_now))) && (v_s.d_job.d_phase.C_Done? || ((v_s.d_job.d_phase == C_Dead) && ((v_j.d_phase == C_Dead) || (v_j.d_token >= v_j.d_max_claims)))))
+}
+/*@claimer*/ /*#124*/  ghost function f_claimer(v_c: T_Command): (v_result: int)
+{
+  var s0 := v_c; /*#125*/
+  var g0 := s0.C_Claim?; /*#126*/
+  var g1 := s0.C_Renew?; /*#127*/
+  var g2 := s0.C_Fail?; /*#128*/
+  var g3 := s0.C_Finish?; /*#129*/
+  assert g0 || g1 || g2 || g3; /*#130*/
+  assert !(g0 && g1); /*#131*/
+  assert !(g0 && g2); /*#132*/
+  assert !(g1 && g2); /*#133*/
+  assert !(g0 && g3); /*#134*/
+  assert !(g1 && g3); /*#135*/
+  assert !(g2 && g3); /*#136*/
+  if g0 then (var v_w := s0.a_Claim_0; v_w) else
+  if g1 then 0 else
+  if g2 then 0 else
+  0
+}
+/*@main*/ /*#137*/  ghost function f_main(v_j: T_Job, v_c: T_Command, v_now: int): (v_result: T_Step)
+  /*#138*/ requires V_Job(v_j)
+  /*#139*/ requires f_sound(v_j)
+  /*#140*/ ensures V_Step(v_result)
+  /*#141*/ ensures f_sound(v_result.d_job)
+  /*#142*/ ensures f_right(v_j, v_c, v_now, v_result)
+  /*#143*/ ensures ((v_result.d_job.d_token >= v_j.d_token) && (v_result.d_job.d_max_claims == v_j.d_max_claims))
+  /*#144*/ ensures (v_result.d_job.d_version == (v_j.d_version + f_if_changed(v_j, v_result.d_job)))
+  /*#145*/ ensures ((v_j.d_phase.C_Done? || (v_j.d_phase == C_Dead)) ==> (v_result.d_job == v_j))
+{
+  var s0 := v_c; /*#146*/
+  var g0 := s0.C_Claim?; /*#147*/
+  var g1 := s0.C_Renew?; /*#148*/
+  var g2 := s0.C_Fail?; /*#170*/
+  var g3 := s0.C_Finish?; /*#181*/
+  assert g0 || g1 || g2 || g3; /*#192*/
+  assert !(g0 && g1); /*#193*/
+  assert !(g0 && g2); /*#194*/
+  assert !(g1 && g2); /*#195*/
+  assert !(g0 && g3); /*#196*/
+  assert !(g1 && g3); /*#197*/
+  assert !(g2 && g3); /*#198*/
+  if g0 then (var v_w := s0.a_Claim_0; f_claim(v_j, v_w, v_now)) else
+  if g1 then (var v_t := s0.a_Renew_0;
+    var s1_0 := v_j.d_phase; /*#149*/
+    var g1_0 := s1_0.C_Running?; /*#150*/
+    var g1_1 := s1_0.C_Waiting?; /*#157*/
+    var g1_2 := s1_0.C_Done?; /*#159*/
+    var g1_3 := s1_0.C_Dead?; /*#161*/
+    assert g1_0 || g1_1 || g1_2 || g1_3; /*#163*/
+    assert !(g1_0 && g1_1); /*#164*/
+    assert !(g1_0 && g1_2); /*#165*/
+    assert !(g1_1 && g1_2); /*#166*/
+    assert !(g1_0 && g1_3); /*#167*/
+    assert !(g1_1 && g1_3); /*#168*/
+    assert !(g1_2 && g1_3); /*#169*/
+    if g1_0 then (var v_w := s1_0.a_Running_0; var v_ends := s1_0.a_Running_1;
+      var g1_0_0 := (v_t == v_j.d_token); /*#151*/
+      var g1_0_1 := (v_t != v_j.d_token); /*#153*/
+      assert g1_0_0 || g1_0_1; /*#155*/
+      assert !(g1_0_0 && g1_0_1); /*#156*/
+      if g1_0_0 then (var c9 := C_Step(f_moved(v_j, v_j.d_token, C_Running(v_w, (if (v_ends >= (v_now + f_claim_time())) then v_ends else (v_now + f_claim_time())))), C_Own(v_t, (if (v_ends >= (v_now + f_claim_time())) then v_ends else (v_now + f_claim_time())))); assert V_Step(c9); /*#152*/ c9) else
+      (var c11 := C_Step(v_j, C_Stale); assert V_Step(c11); /*#154*/ c11)
+    ) else
+    if g1_1 then (var c13 := C_Step(v_j, C_Stale); assert V_Step(c13); /*#158*/ c13) else
+    if g1_2 then (var c15 := C_Step(v_j, C_Stale); assert V_Step(c15); /*#160*/ c15) else
+    (var c17 := C_Step(v_j, C_Stale); assert V_Step(c17); /*#162*/ c17)
+  ) else
+  if g2 then (var v_t := s0.a_Fail_0;
+    var g2_0 := (((v_t == v_j.d_token) && f_running(v_j.d_phase)) && (v_j.d_token < v_j.d_max_claims)); /*#171*/
+    var g2_1 := (((v_t == v_j.d_token) && f_running(v_j.d_phase)) && (v_j.d_token >= v_j.d_max_claims)); /*#173*/
+    var g2_2 := (!((v_t == v_j.d_token) && f_running(v_j.d_phase))); /*#175*/
+    assert g2_0 || g2_1 || g2_2; /*#177*/
+    assert !(g2_0 && g2_1); /*#178*/
+    assert !(g2_0 && g2_2); /*#179*/
+    assert !(g2_1 && g2_2); /*#180*/
+    if g2_0 then (var c20 := C_Step(f_moved(v_j, v_j.d_token, C_Waiting), C_Accepted); assert V_Step(c20); /*#172*/ c20) else
+    if g2_1 then (var c23 := C_Step(f_moved(v_j, v_j.d_token, C_Dead), C_Accepted); assert V_Step(c23); /*#174*/ c23) else
+    (var c25 := C_Step(v_j, C_Stale); assert V_Step(c25); /*#176*/ c25)
+  ) else
+  (var v_t := s0.a_Finish_0; var v_r := s0.a_Finish_1;
+    var g3_0 := (v_j.d_phase == C_Done(v_t, v_r)); /*#182*/
+    var g3_1 := (((v_j.d_phase != C_Done(v_t, v_r)) && (v_t == v_j.d_token)) && f_running(v_j.d_phase)); /*#184*/
+    var g3_2 := ((v_j.d_phase != C_Done(v_t, v_r)) && (!((v_t == v_j.d_token) && f_running(v_j.d_phase)))); /*#186*/
+    assert g3_0 || g3_1 || g3_2; /*#188*/
+    assert !(g3_0 && g3_1); /*#189*/
+    assert !(g3_0 && g3_2); /*#190*/
+    assert !(g3_1 && g3_2); /*#191*/
+    if g3_0 then (var c28 := C_Step(v_j, C_Accepted); assert V_Step(c28); /*#183*/ c28) else
+    if g3_1 then (var c32 := C_Step(f_moved(v_j, v_j.d_token, C_Done(v_t, v_r)), C_Accepted); assert V_Step(c32); /*#185*/ c32) else
+    (var c35 := C_Step(v_j, C_Stale); assert V_Step(c35); /*#187*/ c35)
+  )
+}
+/*@claim*/ /*#199*/  ghost function f_claim(v_j: T_Job, v_w: int, v_now: int): (v_result: T_Step)
+  /*#200*/ requires V_Job(v_j)
+  /*#201*/ ensures V_Step(v_result)
+{
+  var s0 := v_j.d_phase; /*#202*/
+  var g0 := s0.C_Done?; /*#203*/
+  var g1 := s0.C_Dead?; /*#205*/
+  var g2 := s0.C_Waiting?; /*#207*/
+  var g3 := s0.C_Running?; /*#208*/
+  assert g0 || g1 || g2 || g3; /*#214*/
+  assert !(g0 && g1); /*#215*/
+  assert !(g0 && g2); /*#216*/
+  assert !(g1 && g2); /*#217*/
+  assert !(g0 && g3); /*#218*/
+  assert !(g1 && g3); /*#219*/
+  assert !(g2 && g3); /*#220*/
+  if g0 then (var c37 := C_Step(v_j, C_Over); assert V_Step(c37); /*#204*/ c37) else
+  if g1 then (var c39 := C_Step(v_j, C_Over); assert V_Step(c39); /*#206*/ c39) else
+  if g2 then f_take(v_j, v_w, v_now) else
+  (var v_ends := s0.a_Running_1;
+    var g3_0 := (v_now < v_ends); /*#209*/
+    var g3_1 := (v_now >= v_ends); /*#211*/
+    assert g3_0 || g3_1; /*#212*/
+    assert !(g3_0 && g3_1); /*#213*/
+    if g3_0 then (var c41 := C_Step(v_j, C_Busy(v_ends)); assert V_Step(c41); /*#210*/ c41) else
+    f_take(v_j, v_w, v_now)
+  )
+}
+/*@take*/ /*#221*/  ghost function f_take(v_j: T_Job, v_w: int, v_now: int): (v_result: T_Step)
+  /*#222*/ requires V_Job(v_j)
+  /*#223*/ ensures V_Step(v_result)
+{
+  var g0 := (v_j.d_token >= v_j.d_max_claims); /*#224*/
+  var g1 := (v_j.d_token < v_j.d_max_claims); /*#226*/
+  assert g0 || g1; /*#228*/
+  assert !(g0 && g1); /*#229*/
+  if g0 then (var c44 := C_Step(f_moved(v_j, v_j.d_token, C_Dead), C_Over); assert V_Step(c44); /*#225*/ c44) else
+  (var c47 := C_Step(f_moved(v_j, (v_j.d_token + 1), C_Running(v_w, (v_now + f_claim_time()))), C_Own((v_j.d_token + 1), (v_now + f_claim_time()))); assert V_Step(c47); /*#227*/ c47)
+}
+/*@moved*/ /*#230*/  ghost function f_moved(v_j: T_Job, v_token: int, v_p: T_Phase): (v_result: T_Job)
+  /*#231*/ requires V_Job(v_j)
+  /*#232*/ requires V_Natural(v_token)
+  /*#233*/ ensures V_Job(v_result)
+{
+  var g0 := ((v_p == v_j.d_phase) && (v_token == v_j.d_token)); /*#234*/
+  var g1 := (!((v_p == v_j.d_phase) && (v_token == v_j.d_token))); /*#235*/
+  assert g0 || g1; /*#237*/
+  assert !(g0 && g1); /*#238*/
+  if g0 then v_j else
+  (var c48 := C_Job((v_j.d_version + 1), v_token, v_j.d_max_claims, v_p); assert V_Job(c48); /*#236*/ c48)
+}
+/*@if_changed*/ /*#239*/  ghost function f_if_changed(v_before: T_Job, v_after: T_Job): (v_result: int)
+  /*#240*/ requires V_Job(v_before)
+  /*#241*/ requires V_Job(v_after)
+{
+  var g0 := (v_before == v_after); /*#242*/
+  var g1 := (v_before != v_after); /*#243*/
+  assert g0 || g1; /*#244*/
+  assert !(g0 && g1); /*#245*/
+  if g0 then 0 else
+  1
+}
+/*@history*/ /*#247*/  ghost function f_history(v_j: T_Job, v_events: seq<T_Event>): (v_result: T_Job)
+  /*#248*/ requires V_Job(v_j)
+  /*#249*/ requires f_sound(v_j)
+  /*#250*/ ensures V_Job(v_result)
+  /*#251*/ ensures f_sound(v_result)
+  /*#252*/ ensures (v_result.d_token >= v_j.d_token)
+  /*#253*/ ensures (v_j.d_phase.C_Done? ==> (v_result == v_j))
+  /*#246*/ decreases |v_events|
+{
+  var g0 := (|v_events| == 0); /*#254*/
+  var g1 := (|v_events| > 0); /*#255*/
+  assert g0 || g1; /*#256*/
+  assert !(g0 && g1); /*#257*/
+  assert |v_events| > 0 ==> v_events == [v_events[0]] + v_events[1..]; /*#258*/
+  if g0 then v_j else
+  f_history(f_main(v_j, v_events[0].d_command, v_events[0].d_now).d_job, v_events[1..])
+}
+/*@old_worker_is_fenced*/ /*#259*/  ghost function f_old_worker_is_fenced(v_j: T_Job, v_worker: int, v_now: int, v_events: seq<T_Event>, v_late: int, v_r: int): (v_result: bool)
+  /*#260*/ requires V_Job(v_j)
+  /*#261*/ requires f_sound(v_j)
+  /*#262*/ ensures v_result
+{
+  var g0 := true; /*#263*/
+  assert g0; /*#264*/
+  fact_old_worker_is_fenced(v_j, v_worker, v_now, v_events, v_late, v_r);
+  (f_main(v_j, C_Claim(v_worker), v_now).d_answer.C_Own? ==> (((f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Finish(v_j.d_token, v_r), v_late).d_answer == C_Stale) && (f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Fail(v_j.d_token), v_late).d_answer == C_Stale)) && (f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Renew(v_j.d_token), v_late).d_answer == C_Stale)))
+}
+/*@old_worker_is_fenced*/ lemma fact_old_worker_is_fenced(v_j: T_Job, v_worker: int, v_now: int, v_events: seq<T_Event>, v_late: int, v_r: int)
+  requires V_Job(v_j)
+  requires f_sound(v_j)
+  /*#262*/ ensures (true ==> (f_main(v_j, C_Claim(v_worker), v_now).d_answer.C_Own? ==> (((f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Finish(v_j.d_token, v_r), v_late).d_answer == C_Stale) && (f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Fail(v_j.d_token), v_late).d_answer == C_Stale)) && (f_main(f_history(f_main(v_j, C_Claim(v_worker), v_now).d_job, v_events), C_Renew(v_j.d_token), v_late).d_answer == C_Stale))))
+{
+}
+/*@finish_twice*/ /*#265*/  ghost function f_finish_twice(v_j: T_Job, v_t: int, v_r: int, v_now: int, v_events: seq<T_Event>, v_late: int): (v_result: bool)
+  /*#266*/ requires V_Job(v_j)
+  /*#267*/ requires f_sound(v_j)
+  /*#268*/ ensures v_result
+{
+  var g0 := true; /*#269*/
+  assert g0; /*#271*/
+  fact_finish_twice(v_j, v_t, v_r, v_now, v_events, v_late);
+  ((f_main(v_j, C_Finish(v_t, v_r), v_now).d_answer == C_Accepted) ==> (f_main(f_history(f_main(v_j, C_Finish(v_t, v_r), v_now).d_job, v_events), C_Finish(v_t, v_r), v_late) == (var c65 := C_Step(f_main(v_j, C_Finish(v_t, v_r), v_now).d_job, C_Accepted); assert V_Step(c65); /*#270*/ c65)))
+}
+/*@finish_twice*/ lemma fact_finish_twice(v_j: T_Job, v_t: int, v_r: int, v_now: int, v_events: seq<T_Event>, v_late: int)
+  requires V_Job(v_j)
+  requires f_sound(v_j)
+  /*#268*/ ensures (true ==> ((f_main(v_j, C_Finish(v_t, v_r), v_now).d_answer == C_Accepted) ==> (f_main(f_history(f_main(v_j, C_Finish(v_t, v_r), v_now).d_job, v_events), C_Finish(v_t, v_r), v_late) == (var c65 := C_Step(f_main(v_j, C_Finish(v_t, v_r), v_now).d_job, C_Accepted); assert V_Step(c65); /*#270*/ c65))))
+{
+}

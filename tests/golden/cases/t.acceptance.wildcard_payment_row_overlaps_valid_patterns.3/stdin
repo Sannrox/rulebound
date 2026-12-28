@@ -1,0 +1,20 @@
+type Amount = Int where self > 0
+type Request = { id: Int, amount: Amount }
+type Status = Pending | Paid(Int)
+type Observation = Confirmed(Int) | Safe | Unknown
+type Decision = Send(Request) | Save(Int) | Return(Int) | Reconcile
+
+fn main(q: Request, p: Status, observation: Observation) -> Decision
+  ensures p == Pending and observation == Unknown implies result == Reconcile
+  ensures p == Pending and observation == Safe implies result == Send(q)
+  match p, observation
+    Paid(r), _ => Return(r)
+    Pending, Confirmed(r) => Save(r)
+    Pending, Safe => Send(q)
+    Pending, Unknown => Reconcile
+    _, _ => Reconcile
+
+example main(Request { id = 7, amount = 500 }, Pending, Safe) == Send(Request { id = 7, amount = 500 })
+example main(Request { id = 7, amount = 500 }, Pending, Unknown) == Reconcile
+example main(Request { id = 7, amount = 500 }, Pending, Confirmed(9)) == Save(9)
+example main(Request { id = 7, amount = 500 }, Paid(9), Safe) == Return(9)

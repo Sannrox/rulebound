@@ -1,0 +1,142 @@
+// A parcel label is bought from a carrier. The carrier charges for every booking and knows no request keys,
+// so booking twice costs money. It can be asked which label it holds for our order number.
+// A booking is visible to that question at most ten minutes after we sent it.
+// The order is stored. This decides the next step after a start, a crash, a timer or news from the carrier.
+type Known = NoneYet | Has(Int)
+// NoAnswer: sent or about to be sent, may have been booked. Refused: the carrier did nothing, we may try again.
+// Rejected: the carrier will never accept this parcel. Absent: the carrier later said it holds no label.
+type Outcome = NoAnswer | Refused | Rejected | Absent
+type Attempt = { sent: Int, outcome: Outcome }
+type Order = { label: Known, attempts: List<Attempt> }
+// Nothing also stands for a timeout or a failed question. Label comes from a booking or from a question.
+// NoLabel holds when we asked. Refusal and Rejection hold the position of the attempt they answer.
+type News = Nothing | Label(Int) | NoLabel(Int) | Refusal(Int) | Rejection(Int)
+type Action = Book | Ask | Wait(Int) | Use(Int) | GiveUp | Rework
+type Step = { order: Order, action: Action }
+
+fn settle_time() -> Int
+  when true => 600
+
+fn max_attempts() -> Int
+  when true => 5
+
+fn doubt(attempts: List<Attempt>) -> Bool
+  when true => any(a in attempts, a.outcome == NoAnswer)
+
+fn rejected(attempts: List<Attempt>) -> Bool
+  when true => any(a in attempts, a.outcome == Rejected)
+
+// News that shows that attempt i, sent at this time, booked nothing.
+// No label counts only when we asked late enough for the booking to be visible.
+fn clears(n: News, i: Int, sent: Int) -> Bool
+  match n
+    NoLabel(asked) => asked >= sent + settle_time()
+    Refusal(k) => k == i
+    Rejection(k) => k == i
+    Nothing => false
+    Label(_) => false
+
+fn outcome_after(n: News) -> Outcome
+  match n
+    NoLabel(_) => Absent
+    Refusal(_) => Refused
+    Rejection(_) => Rejected
+    Nothing => NoAnswer
+    Label(_) => NoAnswer
+
+fn learn(a: Attempt, i: Int, n: News) -> Attempt
+  when a.outcome == NoAnswer and clears(n, i, a.sent) => a with outcome = outcome_after(n)
+  when not (a.outcome == NoAnswer and clears(n, i, a.sent)) => a
+
+fn learn_all(attempts: List<Attempt>, i: Int, n: News) -> List<Attempt>
+  ensures len(result) == len(attempts)
+  ensures all(k in 0..len(attempts), k < len(result) and result[k] == learn(attempts[k], i + k, n))
+  when len(attempts) == 0 => []
+  when len(attempts) > 0 => [learn(attempts[0], i, n)] + learn_all(attempts[1:], i + 1, n)
+
+fn learn_label(k: Known, n: News) -> Known
+  match k, n
+    Has(_), _ => k
+    NoneYet, Label(l) => Has(l)
+    NoneYet, Nothing => k
+    NoneYet, NoLabel(_) => k
+    NoneYet, Refusal(_) => k
+    NoneYet, Rejection(_) => k
+
+fn learned(o: Order, n: News) -> Order
+  when true => Order { label = learn_label(o.label, n), attempts = learn_all(o.attempts, 0, n) }
+
+// The time from which a question settles every attempt in doubt.
+fn settled_at(attempts: List<Attempt>, now: Int) -> Int
+  ensures result >= now
+  ensures all(a in attempts, a.outcome == NoAnswer implies a.sent + settle_time() <= result)
+  ensures result == now or any(a in attempts, a.outcome == NoAnswer and a.sent + settle_time() == result)
+  when len(attempts) == 0 => now
+  when len(attempts) > 0 and attempts[0].outcome == NoAnswer => max(attempts[0].sent + settle_time(), settled_at(attempts[1:], now))
+  when len(attempts) > 0 and attempts[0].outcome != NoAnswer => settled_at(attempts[1:], now)
+
+// k is what we know after the news.
+fn right(k: Order, now: Int, s: Step) -> Bool
+  match s.action
+    Book => k.label == NoneYet and not doubt(k.attempts) and not rejected(k.attempts) and len(k.attempts) < max_attempts()
+      and s.order == (k with attempts = k.attempts + [Attempt { sent = now, outcome = NoAnswer }])
+    Use(l) => k.label == Has(l) and s.order == k
+    Rework => k.label == NoneYet and rejected(k.attempts) and not doubt(k.attempts) and s.order == k
+    Ask => k.label == NoneYet and doubt(k.attempts) and s.order == k
+      and all(a in k.attempts, a.outcome == NoAnswer implies a.sent + settle_time() <= now)
+    Wait(until) => k.label == NoneYet and s.order == k and now < until
+      and any(a in k.attempts, a.outcome == NoAnswer and a.sent + settle_time() == until)
+    GiveUp => k.label == NoneYet and not doubt(k.attempts) and not rejected(k.attempts)
+      and len(k.attempts) >= max_attempts() and s.order == k
+
+fn main(o: Order, n: News, now: Int) -> Step
+  ensures right(learned(o, n), now, result)
+  when true => next(learned(o, n), now)
+
+fn next(k: Order, now: Int) -> Step
+  ensures right(k, now, result)
+  match k.label
+    Has(l) => Step { order = k, action = Use(l) }
+    NoneYet =>
+      when doubt(k.attempts) and now >= settled_at(k.attempts, now) => Step { order = k, action = Ask }
+      when doubt(k.attempts) and now < settled_at(k.attempts, now) => Step { order = k, action = Wait(settled_at(k.attempts, now)) }
+      when not doubt(k.attempts) and rejected(k.attempts) => Step { order = k, action = Rework }
+      when not doubt(k.attempts) and not rejected(k.attempts) and len(k.attempts) < max_attempts() =>
+        Step { order = k with attempts = k.attempts + [Attempt { sent = now, outcome = NoAnswer }], action = Book }
+      when not doubt(k.attempts) and not rejected(k.attempts) and len(k.attempts) >= max_attempts() => Step { order = k, action = GiveUp }
+
+// We never book, or give up, while an earlier booking may have gone through, unless this very news rules it out.
+fn no_second_booking(o: Order, i: Int, n: News, now: Int) -> Bool
+  requires 0 <= i and i < len(o.attempts)
+  ensures result
+  when true => o.attempts[i].outcome == NoAnswer and not clears(n, i, o.attempts[i].sent)
+    implies learned(o, n).attempts[i].outcome == NoAnswer
+      and main(o, n, now).action != Book and main(o, n, now).action != GiveUp and main(o, n, now).action != Rework
+
+// After a crash between storing the attempt and calling the carrier, or before its answer, a restart does not book.
+fn restart_does_not_book(o: Order, n: News, now: Int, later: Int) -> Bool
+  ensures result
+  when true => main(o, n, now).action == Book implies
+    no_second_booking(main(o, n, now).order, len(main(o, n, now).order.attempts) - 1, Nothing, later)
+      and main(main(o, n, now).order, Nothing, later).action != Book
+
+// A label once known is used for ever.
+fn label_kept(o: Order, l: Int, n: News, now: Int) -> Bool
+  requires o.label == Has(l)
+  ensures result
+  when true => main(o, n, now).action == Use(l) and main(o, n, now).order.label == Has(l)
+
+// UNSTATED: The host stores the returned order durably before it books, and only if nobody else changed the order since it was read.
+// UNSTATED: The carrier really shows every booking within ten minutes of our sending time. If it does not, we may pay twice.
+// UNSTATED: The request leaves our side promptly after the stored sending time and is not delayed or resent on its way.
+// UNSTATED: After Ask the host really asks, and puts a pause between failed questions.
+
+example main(Order { label = NoneYet, attempts = [] }, Nothing, 100) == Step { order = Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, action = Book }
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, Nothing, 101).action == Wait(700)
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, Nothing, 700).action == Ask
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, NoLabel(699), 700).action == Ask
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, NoLabel(700), 701).order.attempts == [Attempt { sent = 100, outcome = Absent }, Attempt { sent = 701, outcome = NoAnswer }]
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, Label(42), 150) == Step { order = Order { label = Has(42), attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, action = Use(42) }
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, Refusal(0), 130).action == Book
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 100, outcome = NoAnswer }] }, Rejection(0), 130).action == Rework
+example main(Order { label = NoneYet, attempts = [Attempt { sent = 1, outcome = Refused }, Attempt { sent = 2, outcome = Refused }, Attempt { sent = 3, outcome = Refused }, Attempt { sent = 4, outcome = Absent }, Attempt { sent = 5, outcome = Refused }] }, Nothing, 130).action == GiveUp

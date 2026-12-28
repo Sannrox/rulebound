@@ -1,0 +1,30 @@
+checked: examples: 2 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Cents refinement predicate is defined (line 1): verified for admitted inputs
+proved: Amount refinement predicate is defined (line 2): verified for admitted inputs
+proved: Pair refinement predicate is defined (line 3): verified for admitted inputs
+proved: Outcome refinement predicate is defined (line 4): verified for admitted inputs
+proved: conserved reads, slices and calls are defined (line 6): verified for admitted inputs
+proved: conserved callers pass a valid before (line 6): verified for admitted inputs
+proved: conserved callers pass a valid outcome (line 6): verified for admitted inputs
+proved: conserved match subject 1 is defined (line 7): verified for admitted inputs
+proved: conserved patterns of row 1 are defined (line 8): verified for admitted inputs
+proved: conserved patterns of row 2 are defined (line 9): verified for admitted inputs
+proved: conserved every valid input hits a row (line 6): verified for admitted inputs
+proved: conserved rows 1 and 2 never both hit (line 9): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: main callers pass a valid p (line 11): verified for admitted inputs
+proved: main callers pass a valid n (line 11): verified for admitted inputs
+proved: main result satisfies the return type (line 11): verified for admitted inputs
+proved: main ensures clause 1 (line 12): verified for admitted inputs
+proved: main ensures clause 2 (line 13): verified for admitted inputs
+proved: main value built here satisfies its type (line 13): verified for admitted inputs
+proved: main guard of row 1 is defined (line 14): verified for admitted inputs
+proved: main value built here satisfies its type (line 14): verified for admitted inputs
+proved: main guard of row 2 is defined (line 15): verified for admitted inputs
+proved: main value built here satisfies its type (line 15): verified for admitted inputs
+proved: main value built here satisfies its type (line 15): verified for admitted inputs
+proved: main every valid input hits a row (line 11): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 15): verified for admitted inputs
+checked: witness conserved: 480 tried, 480 admitted. 480 admitted inputs passed out of 480 generated
+checked: witness main: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated

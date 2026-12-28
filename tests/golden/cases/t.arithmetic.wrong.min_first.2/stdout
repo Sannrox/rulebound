@@ -1,0 +1,12 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: least reads, slices and calls are defined (line 2): `fn least(a: Int, b: Int) -> Int`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: least ensures clause 1 (line 3): `ensures result == min(a, b)`: a postcondition could not be proved for row 1 (line 4)
+unresolved: least guard of row 1 is defined (line 4): `when true => a`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: least every valid input hits a row (line 2): `fn least(a: Int, b: Int) -> Int`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: main reads, slices and calls are defined (line 6): `fn main(a: Int, b: Int) -> Int`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: main ensures clause 1 (line 7): `ensures result <= a and result <= b`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: main guard of row 1 is defined (line 8): `when true => least(a, b)`: the program is not proved. Failed: least ensures clause 1 (line 3)
+unresolved: main every valid input hits a row (line 6): `fn main(a: Int, b: Int) -> Int`: the program is not proved. Failed: least ensures clause 1 (line 3)
+counterexample: witness least: 3 tried, 3 admitted. failure replayed at line 3 [post]: least(1, 0): ensures clause 1 failed for result 1: `result == min(a, b)` with min(a, b) = 0, a = 1, b = 0
+counterexample: witness main: 3 tried, 3 admitted. failure replayed at line 3 [post]: least(1, 0): ensures clause 1 failed for result 1: `result == min(a, b)` with min(a, b) = 0, a = 1, b = 0, called from main(1, 0) at line 8

@@ -1,0 +1,4 @@
+run
+-
+Account { id = 1, balance = -1 }
+3

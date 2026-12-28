@@ -1,0 +1,12 @@
+type Tok = Open(Int) | Close(Int) | Text
+
+// The wildcard row of the match under the first row also takes what the rows before it take.
+fn main(t: Tok, n: Int) -> Int
+  when n > 0 =>
+    match t
+      Open(k) => k
+      Close(k) => 0 - k
+      _ => 0
+  when n <= 0 => 0
+
+example main(Text, 0) == 0

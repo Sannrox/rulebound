@@ -1,0 +1,3 @@
+test
+examples/variants/02_circuit_breaker.rule
+--json

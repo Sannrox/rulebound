@@ -1,0 +1,1 @@
+<stdin>:5:16: run refinement: main(Account { id = 1, balance = 5 }, -9): Account.balance = -4 violates Cents where `self >= 0` with self = -4

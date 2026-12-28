@@ -1,0 +1,74 @@
+fn indices(xs: List<Int>, n: Int) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => 0 <= xs[0] and xs[0] < n and indices(xs[1:], n)
+
+fn valid(rows: List<List<Int>>, n: Int) -> Bool
+  when len(rows) == 0 => true
+  when len(rows) > 0 => indices(rows[0], n) and valid(rows[1:], n)
+
+fn unique(xs: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => not (xs[0] in xs[1:]) and unique(xs[1:])
+
+fn list_in(xs: List<Int>, ys: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] in ys and list_in(xs[1:], ys)
+
+fn all_reachable(graph: List<List<Int>>, start: Int, xs: List<Int>) -> Bool
+  requires valid(graph, len(graph))
+  requires 0 <= start and start < len(graph)
+  requires indices(xs, len(graph))
+  when len(xs) == 0 => true
+  when len(xs) > 0 => reaches(graph, [start], xs[0], len(graph)) and all_reachable(graph, start, xs[1:])
+
+fn neighbors_covered(graph: List<List<Int>>, seen: List<Int>, discovered: List<Int>) -> Bool
+  requires valid(graph, len(graph))
+  requires indices(seen, len(graph))
+  requires indices(discovered, len(graph))
+  when len(seen) == 0 => true
+  when len(seen) > 0 => list_in(graph[seen[0]], discovered) and neighbors_covered(graph, seen[1:], discovered)
+
+fn reaches(graph: List<List<Int>>, candidates: List<Int>, target: Int, fuel: Int) -> Bool
+  requires valid(graph, len(graph))
+  requires indices(candidates, len(graph))
+  requires fuel >= 0
+  when fuel == 0 or len(candidates) == 0 => false
+  when fuel > 0 and len(candidates) > 0 => candidates[0] == target
+    or reaches(graph, graph[candidates[0]], target, fuel - 1)
+    or reaches(graph, candidates[1:], target, fuel)
+
+fn exact(graph: List<List<Int>>, start: Int, visited: List<Int>, n: Int) -> Bool
+  requires valid(graph, len(graph))
+  requires 0 <= start and start < len(graph)
+  requires 0 <= n and n <= len(graph)
+  when n == 0 => true
+  when n > 0 => ((n - 1 in visited) == reaches(graph, [start], n - 1, len(graph)))
+    and exact(graph, start, visited, n - 1)
+
+fn main(graph: List<List<Int>>, start: Int) -> List<Int>
+  requires 0 <= start and start < len(graph)
+  requires valid(graph, len(graph))
+  ensures unique(result)
+  ensures indices(result, len(graph))
+  ensures exact(graph, start, result, len(graph))
+  when true => walk(graph, [start], [], start)
+
+fn walk(graph: List<List<Int>>, queue: List<Int>, seen: List<Int>, start: Int) -> List<Int>
+  requires valid(graph, len(graph))
+  requires 0 <= start and start < len(graph)
+  requires indices(queue, len(graph))
+  requires indices(seen, len(graph))
+  requires unique(seen)
+  requires all_reachable(graph, start, queue)
+  requires all_reachable(graph, start, seen)
+  requires start in seen or start in queue
+  requires neighbors_covered(graph, seen, seen + queue)
+  ensures unique(result)
+  ensures indices(result, len(graph))
+  ensures exact(graph, start, result, len(graph))
+  when len(queue) == 0 => seen
+  when len(queue) > 0 and queue[0] in seen => walk(graph, queue[1:], seen, start)
+  when len(queue) > 0 and queue[0] not in seen => walk(graph, queue[1:] + [], seen + [queue[0]], start)
+
+example main([[1, 2], [3], [], [0]], 0) == [0, 1, 2, 3]
+example main([[0], []], 0) == [0]

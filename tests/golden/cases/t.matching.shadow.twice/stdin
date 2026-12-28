@@ -1,0 +1,5 @@
+type Pair = Two(Int, Int) | Zero
+fn main(p: Pair, x: Int) -> Int
+  match p
+    Two(y, y) => y
+    Zero => x

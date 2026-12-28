@@ -1,0 +1,1 @@
+<stdin>:3:3: run post: main(-7): ensures clause 1 failed for result -3: `result * 2 <= a and a < (result + 1) * 2` at `result * 2 <= a` with result * 2 = -6, a = -7

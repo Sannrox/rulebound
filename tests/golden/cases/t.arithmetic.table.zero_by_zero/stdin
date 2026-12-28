@@ -1,0 +1,3 @@
+// 0 / 0 has no value.
+fn main() -> Int
+  when true => 0 / 0

@@ -1,0 +1,4 @@
+type Row = List<Int> where self[0] >= 0
+fn main(rows: List<Row>) -> Int
+  when true => 0
+example main([]) == 0

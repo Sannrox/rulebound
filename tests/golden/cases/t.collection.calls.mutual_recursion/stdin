@@ -1,0 +1,6 @@
+fn every(xs: List<Int>) -> Bool
+  when true => all(x in xs, one(x))
+fn one(x: Int) -> Bool
+  when true => x == 0 or every([x - 1])
+fn main(n: Int) -> Int
+  when true => n

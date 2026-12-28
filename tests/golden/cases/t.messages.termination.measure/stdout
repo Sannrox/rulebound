@@ -1,0 +1,26 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span termination (line 3): `fn span(lo: Int, hi: Int) -> Int`: termination is not shown. The measure tried is hi
+unresolved: span reads, slices and calls are defined (line 3): `fn span(lo: Int, hi: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span callers establish requires clause 1 (line 4): `requires lo <= hi`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span guard of row 1 is defined (line 5): `when lo == hi => 0`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span guard of row 2 is defined (line 6): `when lo < hi => 1 + span(lo, hi - 1)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span every valid input hits a row (line 3): `fn span(lo: Int, hi: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: span rows 1 and 2 never both hit (line 6): `when lo < hi => 1 + span(lo, hi - 1)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle termination (line 8): `fn settle(held: List<Int>, lo: Int, hi: Int) -> Int`: termination is not shown. The measure tried is len(held), hi
+unresolved: settle reads, slices and calls are defined (line 8): `fn settle(held: List<Int>, lo: Int, hi: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle callers establish requires clause 1 (line 9): `requires lo <= hi`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle guard of row 1 is defined (line 10): `when len(held) > 0 => settle(held[1:], lo, hi)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle guard of row 2 is defined (line 11): `when len(held) == 0 and lo < hi => 1 + settle(held, lo, hi - 1)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle guard of row 3 is defined (line 12): `when len(held) == 0 and lo == hi => 0`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle every valid input hits a row (line 8): `fn settle(held: List<Int>, lo: Int, hi: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle rows 1 and 2 never both hit (line 11): `when len(held) == 0 and lo < hi => 1 + settle(held, lo, hi - 1)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle rows 1 and 3 never both hit (line 12): `when len(held) == 0 and lo == hi => 0`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: settle rows 2 and 3 never both hit (line 12): `when len(held) == 0 and lo == hi => 0`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: main reads, slices and calls are defined (line 14): `fn main(xs: List<Int>, n: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: main callers establish requires clause 1 (line 15): `requires n >= 0`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: main guard of row 1 is defined (line 16): `when true => span(0, n) + settle(xs, 0, n)`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+unresolved: main every valid input hits a row (line 14): `fn main(xs: List<Int>, n: Int) -> Int`: the program is not proved. Failed: span termination (line 3), settle termination (line 8)
+checked: witness span: 81 tried, 45 admitted. 45 admitted inputs passed out of 81 generated
+checked: witness settle: 500 tried, 279 admitted. 279 admitted inputs passed out of 500 generated
+checked: witness main: 210 tried, 210 admitted. 210 admitted inputs passed out of 210 generated

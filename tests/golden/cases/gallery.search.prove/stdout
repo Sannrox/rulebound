@@ -1,0 +1,27 @@
+checked: examples: 3 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: valid reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: valid callers establish requires clause 1 (line 4): verified for admitted inputs
+proved: valid match subject 1 is defined (line 5): verified for admitted inputs
+proved: valid patterns of row 1 are defined (line 6): verified for admitted inputs
+proved: valid patterns of row 2 are defined (line 7): verified for admitted inputs
+proved: valid every valid input hits a row (line 3): verified for admitted inputs
+proved: valid rows 1 and 2 never both hit (line 7): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 9): verified for admitted inputs
+proved: main ensures clause 1 (line 10): verified for admitted inputs
+proved: main guard of row 1 is defined (line 11): verified for admitted inputs
+proved: main every valid input hits a row (line 9): verified for admitted inputs
+proved: scan termination (line 13): verified for admitted inputs
+proved: scan reads, slices and calls are defined (line 13): verified for admitted inputs
+proved: scan callers establish requires clause 1 (line 14): verified for admitted inputs
+proved: scan ensures clause 1 (line 15): verified for admitted inputs
+proved: scan guard of row 1 is defined (line 16): verified for admitted inputs
+proved: scan guard of row 2 is defined (line 17): verified for admitted inputs
+proved: scan guard of row 3 is defined (line 18): verified for admitted inputs
+proved: scan every valid input hits a row (line 13): verified for admitted inputs
+proved: scan rows 1 and 2 never both hit (line 17): verified for admitted inputs
+proved: scan rows 1 and 3 never both hit (line 18): verified for admitted inputs
+proved: scan rows 2 and 3 never both hit (line 18): verified for admitted inputs
+checked: witness valid: 500 tried, 279 admitted. 279 admitted inputs passed out of 500 generated
+checked: witness main: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness scan: 500 tried, 212 admitted. 212 admitted inputs passed out of 500 generated

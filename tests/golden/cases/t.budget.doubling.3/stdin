@@ -1,0 +1,7 @@
+// The list doubles at every call. `+` costs one step for every 16 elements of the list it
+// builds, and the call that takes the list costs the same for reading it, so the chain ends
+// in the step budget and not in memory.
+fn main(n: Int, xs: List<Int>) -> Int
+  requires n >= 0
+  when n == 0 => len(xs)
+  when n > 0 => main(n - 1, xs + xs)

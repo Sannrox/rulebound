@@ -1,0 +1,11 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main termination (line 2): `fn main(xs: List<Int>, target: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main reads, slices and calls are defined (line 2): `fn main(xs: List<Int>, target: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main ensures clause 1 (line 3): `ensures result == any(x in xs, x == target)`: a postcondition could not be proved for row 1 (line 4)
+unresolved: main guard of row 1 is defined (line 4): `when len(xs) == 0 => true`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main guard of row 2 is defined (line 5): `when len(xs) > 0 => xs[0] == target or main(xs[1:], target)`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main every valid input hits a row (line 2): `fn main(xs: List<Int>, target: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main rows 1 and 2 never both hit (line 5): `when len(xs) > 0 => xs[0] == target or main(xs[1:], target)`: the program is not proved. Failed: main ensures clause 1 (line 3)
+unresolved: main head and tail decomposition of xs (checked hint) (line 2): `fn main(xs: List<Int>, target: Int) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 3)
+counterexample: witness main: 1 tried, 1 admitted. failure replayed at line 3 [post]: main([], 0): ensures clause 1 failed for result true: `result == any(x in xs, x == target)` with any(x in xs, x == target) = false, xs = []

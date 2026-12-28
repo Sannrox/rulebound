@@ -1,0 +1,3 @@
+checked: examples: 0 passed
+unresolved: main reads, slices and calls are defined (line 2): `when true => any(i in 0..n, max(i, 0) / 2 in xs)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness main: 180 tried, 180 admitted. 180 admitted inputs passed out of 180 generated

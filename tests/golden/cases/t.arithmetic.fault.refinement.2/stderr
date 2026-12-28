@@ -1,0 +1,1 @@
+<stdin>:3:26: run bounds: main(Ratio { num = 6, den = 0 }): divisor 0 is not positive at `self.num % self.den` with self.num = 6, self.den = 0, self = Ratio { num = 6, den = 0 }

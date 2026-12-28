@@ -1,0 +1,16 @@
+type Tok = Open(Int) | Close(Int) | Text
+// The patterns of the first row run over two lines.
+fn main(a: Tok, b: Tok) -> Int
+  match a, b
+    Open(x),
+      Close(y) =>
+        when x == y => 1
+        when x != y => 0
+    Open(_), Open(_) => 2
+    Open(_), Text => 3
+    Close(_), _ => 4
+    Text, _ => 5
+
+example main(Open(1), Close(1)) == 1
+example main(Open(1), Close(2)) == 0
+example main(Text, Text) == 5

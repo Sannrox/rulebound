@@ -1,0 +1,30 @@
+// A read that may be out of range in the same places, for comparison.
+type T = Int where [1, 2][self] > 0
+
+fn before(a: Int, b: Int, xs: List<Int>) -> Int
+  requires xs[b] > 0
+  when true => a
+
+fn after(a: Int, b: Int, xs: List<Int>) -> Int
+  ensures result > 0 or xs[b] > 0
+  when true => a
+
+fn guard(a: Int, b: Int, xs: List<Int>) -> Int
+  when xs[b] > 0 => 1
+  when not (xs[b] > 0) => 0
+
+fn value(a: Int, b: Int, xs: List<Int>) -> Int
+  when true => xs[b]
+
+fn subject(a: Int, b: Int, xs: List<Int>) -> Int
+  match xs[b]
+    q => q
+
+fn under(a: Int, b: Int, xs: List<Int>) -> Int
+  when a > 0 =>
+    when xs[b] > 0 => 1
+    when not (xs[b] > 0) => 2
+  when a <= 0 => 0
+
+fn main() -> Int
+  when true => 0

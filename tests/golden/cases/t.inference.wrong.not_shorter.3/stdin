@@ -1,0 +1,11 @@
+// Wrong: rest gives the list back, and its clause says only that the result is no longer.
+// No measure may be proposed, and main does not end.
+fn rest(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) <= len(xs)
+  when true => xs
+
+fn main(xs: List<Int>) -> Int
+  ensures result == len(xs)
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + main(rest(xs))

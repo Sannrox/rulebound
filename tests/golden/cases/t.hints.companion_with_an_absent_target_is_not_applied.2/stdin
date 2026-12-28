@@ -1,0 +1,6 @@
+fn indices(xs: List<Int>, n: Int) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => 0 <= xs[0] and xs[0] < n and indices(xs[1:], n)
+
+fn main(xs: List<Int>, n: Int) -> Bool
+  when true => indices(xs, n)

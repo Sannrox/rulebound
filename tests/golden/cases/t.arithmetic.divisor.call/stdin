@@ -1,0 +1,7 @@
+// The divisor is a call. k gives -1 for two inputs the search does not try.
+fn k(b: Int) -> Int
+  when b * b == 1522756 => -1
+  when b * b != 1522756 => 1
+
+fn main(a: Int, b: Int) -> Int
+  when true => a / k(b)

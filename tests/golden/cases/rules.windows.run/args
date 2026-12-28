@@ -1,0 +1,5 @@
+run
+examples/rules/windows.rule
+Windows([Span { opens = 1, length = 9, sound = true }, Span { opens = 12, length = 3, sound = false }])
+Windows([Span { opens = 2, length = 3, sound = true }])
+3

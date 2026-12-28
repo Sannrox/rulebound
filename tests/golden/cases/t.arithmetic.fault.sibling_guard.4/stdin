@@ -1,0 +1,5 @@
+// Every guard is evaluated, so the second one divides also when the first one holds.
+fn main(a: Int, b: Int) -> Int
+  when b <= 0 => 0
+  when a / b > 1 => 2
+  when b > 0 and a / b <= 1 => 1

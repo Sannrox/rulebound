@@ -1,0 +1,1 @@
+<stdin>:2:9: run refinement: main(-5): argument a = -5 violates Amount where `self > 0` with self = -5

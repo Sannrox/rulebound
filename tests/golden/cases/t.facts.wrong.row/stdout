@@ -1,0 +1,21 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: Count refinement predicate is defined (line 2): `type Count = Int where self >= 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri termination (line 4): `fn tri(n: Count) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri reads, slices and calls are defined (line 4): `fn tri(n: Count) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri callers pass a valid n (line 4): `fn tri(n: Count) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri ensures clause 1 (line 5): `ensures result >= 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri guard of row 1 is defined (line 6): `when n == 0 => 0`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri guard of row 2 is defined (line 7): `when n > 0 => n + tri(n - 1)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri every valid input hits a row (line 4): `fn tri(n: Count) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: tri rows 1 and 2 never both hit (line 7): `when n > 0 => n + tri(n - 1)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main reads, slices and calls are defined (line 9): `fn main(a: Count, b: Count) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main callers pass a valid a (line 9): `fn main(a: Count, b: Count) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main callers pass a valid b (line 9): `fn main(a: Count, b: Count) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main ensures clause 1 (line 10): `ensures result`: a postcondition could not be proved for row 2 (line 12)
+unresolved: main guard of row 1 is defined (line 11): `when a <= b => tri(a) <= tri(b)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main guard of row 2 is defined (line 12): `when a > b => tri(a) < tri(b)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main every valid input hits a row (line 9): `fn main(a: Count, b: Count) -> Bool`: the program is not proved. Failed: main ensures clause 1 (line 10)
+unresolved: main rows 1 and 2 never both hit (line 12): `when a > b => tri(a) < tri(b)`: the program is not proved. Failed: main ensures clause 1 (line 10)
+checked: witness tri: 4 tried, 4 admitted. 4 admitted inputs passed out of 4 generated
+counterexample: witness main: 3 tried, 3 admitted. failure replayed at line 10 [post]: main(1, 0): ensures clause 1 failed for result false: `result`

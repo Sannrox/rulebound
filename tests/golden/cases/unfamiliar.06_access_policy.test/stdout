@@ -1,0 +1,8 @@
+checked: examples: 10 passed
+checked: cases rank: 3 tried, 3 admitted. 3 admitted inputs passed out of 3 generated
+checked: cases applies: 162 tried, 162 admitted. 162 admitted inputs passed out of 162 generated
+checked: cases any_match: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 770 tried, 770 admitted. 770 admitted inputs passed out of 770 generated
+checked: cases decide: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases deny_only_removes: 1000 tried, 690 admitted. 690 admitted inputs passed out of 1000 generated
+checked: cases order_free: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated

@@ -1,0 +1,23 @@
+checked: examples: 0 passed
+checked: cases claim_time: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases running: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases finished: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases held: 270 tried, 270 admitted. 270 admitted inputs passed out of 270 generated
+checked: cases sound: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases token_fits: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases may_end: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases stored_result: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owner_kept: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases right: 1220 tried, 1220 admitted. 1220 admitted inputs passed out of 1220 generated
+checked: cases claimer: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+counterexample: cases main: 936 tried, 490 admitted. failure replayed at line 109 [post]: effect_of(Claim(0), Own(2, 60)): ensures clause 1 failed for result Export(1, 60): `right_effect(c, a, result)` with c = Claim(0), a = Own(2, 60), called from main(Job { version = 0, token = 1, max_claims = 2, phase = Waiting }, Claim(0), 0) at line 100
+checked: cases right_effect: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+counterexample: cases effect_of: 1 tried, 1 admitted. failure replayed at line 109 [post]: effect_of(Claim(0), Own(0, 0)): ensures clause 1 failed for result Export(1, 0): `right_effect(c, a, result)` with c = Claim(0), a = Own(0, 0)
+checked: cases decide: 2260 tried, 1116 admitted. 1116 admitted inputs passed out of 2260 generated. 2 of 16 rows not taken: lines 135, 142
+checked: cases claim: 1710 tried, 1710 admitted. 1710 admitted inputs passed out of 1710 generated
+checked: cases take: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases moved: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases if_changed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+counterexample: cases history: 275 tried, 131 admitted. failure replayed at line 109 [post]: effect_of(Claim(0), Own(2, 60)): ensures clause 1 failed for result Export(1, 60): `right_effect(c, a, result)` with c = Claim(0), a = Own(2, 60), called from main(Job { version = 0, token = 1, max_claims = 2, phase = Waiting }, Claim(0), 0) at line 100, history(Job { version = 0, token = 1, max_claims = 2, phase = Waiting }, [Event { command = Claim(0), now = 0 }]) at line 176
+counterexample: cases old_worker_is_fenced: 635 tried, 475 admitted. failure replayed at line 109 [post]: effect_of(Claim(0), Own(2, 120)): ensures clause 1 failed for result Export(1, 120): `right_effect(c, a, result)` with c = Claim(0), a = Own(2, 120), called from main(Job { version = 1, token = 1, max_claims = 2, phase = Running(0, 60) }, Claim(0), 60) at line 100, history(Job { version = 1, token = 1, max_claims = 2, phase = Running(0, 60) }, [Event { command = Claim(0), now = 60 }]) at line 176, old_worker_is_fenced(Job { version = 0, token = 0, max_claims = 2, phase = Waiting }, 0, 0, [Event { command = Claim(0), now = 60 }], 0, 0) at line 183
+checked: cases finish_twice: 1000 tried, 792 admitted. 792 admitted inputs passed out of 1000 generated

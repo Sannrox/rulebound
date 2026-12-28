@@ -1,0 +1,8 @@
+// A product beyond the machine word in a proof.
+fn main(a: Int) -> Int
+  requires a >= 0
+  ensures result >= a
+  ensures result % 1000000000000000000000 == 0
+  when true => a * 1000000000000000000000
+
+example main(123) == 123000000000000000000000

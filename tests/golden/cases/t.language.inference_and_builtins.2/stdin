@@ -1,0 +1,4 @@
+fn main(xs: List<Int>) -> Bool
+  when true => multiset(xs) == multiset(xs + [])
+example ordered([1, 2, 2]) and not ordered([2, 1])
+example multiset([1, 2]) == multiset([2, 1])

@@ -1,0 +1,1 @@
+Tally { counted = [Approval { key = 1, person = 1, groups = [], automatic = false }], missing = 1 }

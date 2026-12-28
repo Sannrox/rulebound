@@ -1,0 +1,14 @@
+checked: examples: 25 passed
+checked: cases closes: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases covers: 439 tried, 439 admitted. 439 admitted inputs passed out of 439 generated
+checked: cases open_at: 650 tried, 650 admitted. 650 admitted inputs passed out of 650 generated
+checked: cases broken_at: 650 tried, 650 admitted. 650 admitted inputs passed out of 650 generated
+checked: cases main: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases both: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases any_order: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases answer: 1994 tried, 1994 admitted. 1994 admitted inputs passed out of 1994 generated
+checked: cases latest: 2300 tried, 2300 admitted. 2300 admitted inputs passed out of 2300 generated
+checked: cases next: 1748 tried, 1748 admitted. 1748 admitted inputs passed out of 1748 generated
+checked: cases stays_open: 1000 tried, 129 admitted. 129 admitted inputs passed out of 1000 generated
+checked: cases before: 230 tried, 230 admitted. 230 admitted inputs passed out of 230 generated
+checked: cases nothing_missed: 1000 tried, 203 admitted. 203 admitted inputs passed out of 1000 generated

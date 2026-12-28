@@ -1,0 +1,9 @@
+checked: examples: 0 passed
+checked: cases filing_days: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases in_force: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases waited: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases in_time: 202 tried, 202 admitted. 202 admitted inputs passed out of 202 generated
+checked: cases entitled: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases justified: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases honest: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+counterexample: cases main: 928 tried, 928 admitted. failure replayed at line 42 [post]: main(Policy { starts = 0, ends = 1, waiting = 0, excluded = [] }, Claim { id = 0, treatment = 0, treated = 0, filed = 90, accident = false }): ensures clause 1 failed for result Denied(FiledLate): `(result == Covered) == entitled(p, c)` with (result == Covered) = false, entitled(p, c) = true, p = Policy { starts = 0, ends = 1, waiting = 0, excluded = [] }, c = Claim { id = 0, treatment = 0, treated = 0, filed = 90, accident = false }

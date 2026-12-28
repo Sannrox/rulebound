@@ -1,0 +1,11 @@
+checked: examples: 2 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: main termination (line 2): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 2): verified for admitted inputs
+proved: main ensures clause 1 (line 3): verified for admitted inputs
+proved: main guard of row 1 is defined (line 4): verified for admitted inputs
+proved: main guard of row 2 is defined (line 5): verified for admitted inputs
+proved: main every valid input hits a row (line 2): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 5): verified for admitted inputs
+proved: main head and tail decomposition of xs (checked hint) (line 2): verified for admitted inputs
+checked: witness main: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated

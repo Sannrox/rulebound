@@ -1,0 +1,2 @@
+fn main(a: Int, ok: Bool) -> Int
+  when true => a / ok

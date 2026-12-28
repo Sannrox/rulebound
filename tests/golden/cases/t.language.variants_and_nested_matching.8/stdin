@@ -1,0 +1,5 @@
+type Outcome = Paid(Int) | Pending
+fn main(a: Outcome, b: Int) -> Int
+  match a, b
+    Paid(n), _ => n
+    Pending, x => x

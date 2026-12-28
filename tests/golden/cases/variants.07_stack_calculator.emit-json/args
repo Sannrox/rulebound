@@ -1,0 +1,3 @@
+emit
+examples/variants/07_stack_calculator.rule
+--json

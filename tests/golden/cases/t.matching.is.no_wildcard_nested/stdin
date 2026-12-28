@@ -1,0 +1,4 @@
+type Shape = Circle(Int) | Empty
+type Box = Wrap(Shape) | Plain
+fn main(b: Box) -> Bool
+  when true => b is Wrap(Empty)

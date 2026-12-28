@@ -1,0 +1,5 @@
+fn main(a: Int, b: Int) -> Int
+  requires b > 0 and a % b == 0
+  ensures result * b == a
+  ensures b > 1 implies result % b == a / b % b
+  when true => a / b

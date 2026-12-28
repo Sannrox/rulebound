@@ -1,0 +1,33 @@
+fn t(c: Int, ok: Bool) -> Int
+  when true => c
+
+// Each test reads i in one product, quotient or remainder that the backend cannot use.
+fn sum(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * (m + 1) >= 0)
+
+fn difference(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, (m - n) * i >= 0)
+
+fn minus(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * -m >= 0)
+
+fn smaller(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * min(m, n) >= 0)
+
+fn quotient(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * (m / n) >= 0)
+
+fn comparison(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * t(m, m > 0) >= 0)
+
+fn absent(xs: List<Int>, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, i * t(m, m not in xs) >= 0)
+
+fn inner(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, all(j in 0..m, i * j >= 0))
+
+fn deeper(xs: List<Int>, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, (i * (m + 1)) / 2 in xs)
+
+fn main() -> Int
+  when true => 0

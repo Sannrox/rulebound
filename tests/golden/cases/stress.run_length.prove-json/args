@@ -1,0 +1,3 @@
+prove
+examples/stress/run_length.rule
+--json

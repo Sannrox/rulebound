@@ -1,0 +1,9 @@
+fn main(x: Int, a: Int, b: Int) -> Bool
+  ensures result == (a <= x and x < b)
+  ensures (x not in a..b) == not result
+  when true => x in a..b
+
+example main(0, 0, 1) and not main(1, 0, 1)
+example 2 in 0..1 + 2
+example 2 not in 0 .. 1 + 1
+example not (3 in 5..1) and all(i in 5..1, false) and not any(i in 5..1, true)

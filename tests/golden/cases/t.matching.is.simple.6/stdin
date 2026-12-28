@@ -1,0 +1,30 @@
+type Tok = Open(Int) | Close(Int) | Text
+
+fn delta(t: Tok) -> Int
+  match t
+    Open(_) => 1
+    Close(_) => -1
+    Text => 0
+
+// Whether a token opens a bracket.
+fn main(t: Tok) -> Bool
+  ensures result == (delta(t) == 1)
+  when true => t is Open(_)
+
+// Whether a token is a bracket of either kind.
+fn bracket(t: Tok) -> Bool
+  ensures result == (delta(t) != 0)
+  when t is not Open(_) and t is not Close(_) => false
+  when t is Open(_) or t is Close(_) => true
+
+// A test compared with another Boolean stands in parentheses.
+fn same_kind(a: Tok, b: Tok) -> Bool
+  ensures result == (delta(a) == delta(b))
+  when true => (a is Open(_)) == (b is Open(_)) and (a is Close(_)) == (b is Close(_))
+
+example main(Open(3))
+example not main(Close(3))
+example Text is not Open(_)
+example not (Open(1) is not Open(_))
+example bracket(Close(0)) and not bracket(Text)
+example same_kind(Open(1), Open(2)) and not same_kind(Open(1), Close(1))

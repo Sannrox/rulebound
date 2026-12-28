@@ -1,0 +1,6 @@
+run
+examples/unseen/04_dose_check.rule
+Patient { weight = 20000, kidney = 90 }
+Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }
+[]
+Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }

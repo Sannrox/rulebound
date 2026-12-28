@@ -1,0 +1,54 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_R0 = C_R0(d_v: int)
+datatype T_R1 = C_R1(d_a: T_R0, d_b: T_R0)
+datatype T_R2 = C_R2(d_a: T_R1, d_b: T_R1)
+datatype T_R3 = C_R3(d_a: T_R2, d_b: T_R2)
+datatype T_R4 = C_R4(d_a: T_R3, d_b: T_R3)
+datatype T_R5 = C_R5(d_a: T_R4, d_b: T_R4)
+datatype T_R6 = C_R6(d_a: T_R5, d_b: T_R5)
+datatype T_R7 = C_R7(d_a: T_R6, d_b: T_R6)
+datatype T_R8 = C_R8(d_a: T_R7, d_b: T_R7)
+datatype T_R9 = C_R9(d_a: T_R8, d_b: T_R8)
+datatype T_R10 = C_R10(d_a: T_R9, d_b: T_R9)
+datatype T_R11 = C_R11(d_a: T_R10, d_b: T_R10)
+datatype T_R12 = C_R12(d_a: T_R11, d_b: T_R11)
+datatype T_R13 = C_R13(d_a: T_R12, d_b: T_R12)
+datatype T_R14 = C_R14(d_a: T_R13, d_b: T_R13)
+datatype T_R15 = C_R15(d_a: T_R14, d_b: T_R14)
+datatype T_R16 = C_R16(d_a: T_R15, d_b: T_R15)
+datatype T_R17 = C_R17(d_a: T_R16, d_b: T_R16)
+datatype T_R18 = C_R18(d_a: T_R17, d_b: T_R17)
+datatype T_R19 = C_R19(d_a: T_R18, d_b: T_R18)
+datatype T_R20 = C_R20(d_a: T_R19, d_b: T_R19)
+datatype T_R21 = C_R21(d_a: T_R20, d_b: T_R20)
+datatype T_R22 = C_R22(d_a: T_R21, d_b: T_R21)
+datatype T_R23 = C_R23(d_a: T_R22, d_b: T_R22)
+datatype T_R24 = C_R24(d_a: T_R23, d_b: T_R23)
+datatype T_R25 = C_R25(d_a: T_R24, d_b: T_R24)
+datatype T_R26 = C_R26(d_a: T_R25, d_b: T_R25)
+datatype T_R27 = C_R27(d_a: T_R26, d_b: T_R26)
+datatype T_R28 = C_R28(d_a: T_R27, d_b: T_R27)
+datatype T_R29 = C_R29(d_a: T_R28, d_b: T_R28)
+datatype T_R30 = C_R30(d_a: T_R29, d_b: T_R29)
+datatype T_R31 = C_R31(d_a: T_R30, d_b: T_R30)
+datatype T_R32 = C_R32(d_a: T_R31, d_b: T_R31)
+datatype T_R33 = C_R33(d_a: T_R32, d_b: T_R32)
+datatype T_R34 = C_R34(d_a: T_R33, d_b: T_R33)
+datatype T_R35 = C_R35(d_a: T_R34, d_b: T_R34)
+datatype T_R36 = C_R36(d_a: T_R35, d_b: T_R35)
+datatype T_R37 = C_R37(d_a: T_R36, d_b: T_R36)
+datatype T_R38 = C_R38(d_a: T_R37, d_b: T_R37)
+datatype T_R39 = C_R39(d_a: T_R38, d_b: T_R38)
+datatype T_R40 = C_R40(d_a: T_R39, d_b: T_R39)
+/*@main*/ /*#1*/  ghost function f_main(v_r: T_R40): (v_result: int)
+  /*#2*/ ensures (v_result == 1)
+{
+  var g0 := true; /*#3*/
+  assert g0; /*#4*/
+  1
+}

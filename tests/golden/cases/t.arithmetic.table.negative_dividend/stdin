@@ -1,0 +1,6 @@
+// -7 / 2 is -4 and -7 % 2 is 1: rounding is downward and the remainder is never negative.
+fn main() -> List<Int>
+  ensures result == [-4, 1]
+  when true => [-7 / 2, -7 % 2]
+
+example main() == [-4, 1]

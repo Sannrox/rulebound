@@ -1,0 +1,4 @@
+run
+examples/unfamiliar/03_election_tally.rule
+[0, 1, 1, 0, 2, 2, 2]
+4

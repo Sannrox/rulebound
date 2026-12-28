@@ -1,0 +1,31 @@
+// Wrong: the amount by which the result is shorter is no positive literal. It is a
+// parameter that may be zero in by_parameter, and zero in the other two. No measure may be
+// proposed for any of them, and none ends for every input.
+fn cut(xs: List<Int>, k: Int) -> List<Int>
+  requires 0 <= k and k <= len(xs)
+  ensures len(result) == len(xs) - k
+  when true => xs[k:]
+
+fn minus_zero(xs: List<Int>) -> List<Int>
+  ensures len(result) == len(xs) - 0
+  when true => xs
+
+fn plus_zero(xs: List<Int>) -> List<Int>
+  ensures len(result) + 0 == len(xs)
+  when true => xs
+
+fn by_parameter(xs: List<Int>, k: Int) -> Int
+  requires k >= 0
+  when len(xs) <= k => 0
+  when len(xs) > k => 1 + by_parameter(cut(xs, k), k)
+
+fn by_minus_zero(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_minus_zero(minus_zero(xs))
+
+fn by_plus_zero(xs: List<Int>) -> Int
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + by_plus_zero(plus_zero(xs))
+
+fn main(xs: List<Int>) -> Int
+  when true => by_parameter(xs, 0) + by_minus_zero(xs) + by_plus_zero(xs)

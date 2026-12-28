@@ -1,0 +1,6 @@
+// The backend of this case fails and says nothing, so no line claims a failed obligation.
+fn main(n: Int) -> Int
+  ensures result > n
+  when true => n + 1
+
+example main(1) == 2

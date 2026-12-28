@@ -1,0 +1,3 @@
+// not binds stronger than %, so this negates a and is a type error, as not x in xs is.
+fn main(a: Int) -> Bool
+  when true => not a % 2 == 0

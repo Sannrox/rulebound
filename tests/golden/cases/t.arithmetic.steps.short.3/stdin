@@ -1,0 +1,15 @@
+// Numbers below 10^9 cost one step, as a sum does: both loops end at the same count.
+fn times(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 0
+  when n > 0 => times(n - 1) * 1 + 7 / 7 % 2
+
+fn plus(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 0
+  when n > 0 => plus(n - 1) + 0 + 7 - 7 + 1
+
+fn main(n: Int, product: Bool) -> Int
+  requires n >= 0
+  when product => times(n)
+  when not product => plus(n)

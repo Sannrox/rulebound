@@ -1,0 +1,11 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: D refinement predicate is defined (line 2): `type D = Int where self >= 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main reads, slices and calls are defined (line 4): `fn main(a: Int, ds: List<D>) -> Int`: divisor might not be positive
+unresolved: main callers pass a valid ds (line 4): `fn main(a: Int, ds: List<D>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main callers establish requires clause 1 (line 5): `requires len(ds) > 1`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main guard of row 1 is defined (line 6): `when true => a / ds[1]`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main element satisfies its type (line 6): `when true => a / ds[1]`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main first element of ds is valid (checked hint) (line 4): `fn main(a: Int, ds: List<D>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main every valid input hits a row (line 4): `fn main(a: Int, ds: List<D>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+counterexample: witness main: 4 tried, 1 admitted. failure replayed at line 6 [bounds]: main(0, [0, 0]): divisor 0 is not positive at `a / ds[1]` with a = 0, ds[1] = 0, ds = [0, 0]

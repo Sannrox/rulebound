@@ -1,0 +1,21 @@
+checked: examples: 0 passed
+unresolved: sum reads, slices and calls are defined (line 6): `when true => all(i in 0..n, i * (m + 1) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: difference reads, slices and calls are defined (line 9): `when true => all(i in 0..n, (m - n) * i >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: minus reads, slices and calls are defined (line 12): `when true => all(i in 0..n, i * -m >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: smaller reads, slices and calls are defined (line 15): `when true => all(i in 0..n, i * min(m, n) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: quotient reads, slices and calls are defined (line 18): `when true => all(i in 0..n, i * (m / n) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: comparison reads, slices and calls are defined (line 21): `when true => all(i in 0..n, i * t(m, m > 0) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: absent reads, slices and calls are defined (line 24): `when true => all(i in 0..n, i * t(m, m not in xs) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: inner reads, slices and calls are defined (line 27): `when true => all(i in 0..n, all(j in 0..m, i * j >= 0))`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: deeper reads, slices and calls are defined (line 30): `when true => all(i in 0..n, (i * (m + 1)) / 2 in xs)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness t: 12 tried, 12 admitted. 12 admitted inputs passed out of 12 generated
+checked: witness sum: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness difference: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness minus: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness smaller: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness quotient: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness comparison: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness absent: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness inner: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness deeper: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated

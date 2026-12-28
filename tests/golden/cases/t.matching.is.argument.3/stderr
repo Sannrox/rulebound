@@ -1,0 +1,1 @@
+arg 1:1:1: check syntax: a pattern without _ is a whole value, write == in place of is

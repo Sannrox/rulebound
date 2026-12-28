@@ -1,0 +1,200 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Use = C_Use(d_request: int, d_customer: int)
+datatype T_Campaign = C_Campaign(d_version: int, d_limit: int, d_open: bool, d_uses: seq<T_Use>)
+datatype T_Reason = C_SoldOut | C_AlreadyUsed | C_Closed | C_RequestReused
+datatype T_Decision = C_Commit(a_Commit_0: T_Campaign) | C_Granted | C_Refuse(a_Refuse_0: T_Reason)
+/*@Natural*/ /*#1*/ ghost predicate V_Natural(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Campaign*/ /*#2*/ ghost predicate V_Campaign(v: T_Campaign)
+{
+  V_Natural(v.d_version) && V_Natural(v.d_limit)
+}
+/*@Decision*/ /*#3*/ ghost predicate V_Decision(v: T_Decision)
+{
+  (v.C_Commit? ==> V_Campaign(v.a_Commit_0))
+}
+/*@request_known*/ /*#4*/  ghost function f_request_known(v_uses: seq<T_Use>, v_request: int): (v_result: bool)
+{
+  var g0 := true; /*#5*/
+  assert g0; /*#6*/
+  ((exists k1: int :: 0 <= k1 < |v_uses| && (v_uses[k1].d_request == v_request)) || (exists v_u: T_Use :: v_u in v_uses && (v_u.d_request == v_request)))
+}
+/*@customer_known*/ /*#7*/  ghost function f_customer_known(v_uses: seq<T_Use>, v_customer: int): (v_result: bool)
+{
+  var g0 := true; /*#8*/
+  assert g0; /*#9*/
+  ((exists k2: int :: 0 <= k2 < |v_uses| && (v_uses[k2].d_customer == v_customer)) || (exists v_u: T_Use :: v_u in v_uses && (v_u.d_customer == v_customer)))
+}
+/*@sound*/ /*#10*/  ghost function f_sound(v_c: T_Campaign): (v_result: bool)
+  /*#11*/ requires V_Campaign(v_c)
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  ((|v_c.d_uses| <= v_c.d_limit) && (forall v_i: int :: 0 <= v_i < |v_c.d_uses| ==> (forall v_j: int :: 0 <= v_j < v_i ==> ((v_c.d_uses[v_i].d_customer != v_c.d_uses[v_j].d_customer) && (v_c.d_uses[v_i].d_request != v_c.d_uses[v_j].d_request)))))
+}
+/*@grantable*/ /*#14*/  ghost function f_grantable(v_c: T_Campaign, v_u: T_Use): (v_result: bool)
+  /*#15*/ requires V_Campaign(v_c)
+{
+  var g0 := true; /*#16*/
+  assert g0; /*#17*/
+  (((v_c.d_open && (|v_c.d_uses| < v_c.d_limit)) && (!f_request_known(v_c.d_uses, v_u.d_request))) && (!f_customer_known(v_c.d_uses, v_u.d_customer)))
+}
+/*@justified*/ /*#18*/  ghost function f_justified(v_c: T_Campaign, v_u: T_Use, v_r: T_Reason): (v_result: bool)
+  /*#19*/ requires V_Campaign(v_c)
+{
+  var s0 := v_r; /*#20*/
+  var g0 := s0.C_SoldOut?; /*#21*/
+  var g1 := s0.C_AlreadyUsed?; /*#22*/
+  var g2 := s0.C_Closed?; /*#23*/
+  var g3 := s0.C_RequestReused?; /*#24*/
+  assert g0 || g1 || g2 || g3; /*#25*/
+  assert !(g0 && g1); /*#26*/
+  assert !(g0 && g2); /*#27*/
+  assert !(g1 && g2); /*#28*/
+  assert !(g0 && g3); /*#29*/
+  assert !(g1 && g3); /*#30*/
+  assert !(g2 && g3); /*#31*/
+  if g0 then (|v_c.d_uses| >= v_c.d_limit) else
+  if g1 then f_customer_known(v_c.d_uses, v_u.d_customer) else
+  if g2 then (!v_c.d_open) else
+  f_request_known(v_c.d_uses, v_u.d_request)
+}
+/*@right*/ /*#32*/  ghost function f_right(v_c: T_Campaign, v_u: T_Use, v_d: T_Decision): (v_result: bool)
+  /*#33*/ requires V_Campaign(v_c)
+  /*#34*/ requires V_Decision(v_d)
+{
+  var s0 := v_d; /*#35*/
+  var g0 := s0.C_Commit?; /*#36*/
+  var g1 := s0.C_Granted?; /*#39*/
+  var g2 := s0.C_Refuse?; /*#40*/
+  assert g0 || g1 || g2; /*#41*/
+  assert !(g0 && g1); /*#42*/
+  assert !(g0 && g2); /*#43*/
+  assert !(g1 && g2); /*#44*/
+  if g0 then (var v_after := s0.a_Commit_0; ((f_grantable(v_c, v_u) && f_sound(v_after)) && (v_after == (var c4 := (var c3 := v_c.(d_uses := (v_c.d_uses + [v_u])); assert V_Campaign(c3); /*#37*/ c3).(d_version := (v_c.d_version + 1)); assert V_Campaign(c4); /*#38*/ c4)))) else
+  if g1 then (v_u in v_c.d_uses) else
+  (var v_r := s0.a_Refuse_0; ((v_u !in v_c.d_uses) && f_justified(v_c, v_u, v_r)))
+}
+/*@main*/ /*#45*/  ghost function f_main(v_c: T_Campaign, v_u: T_Use): (v_result: T_Decision)
+  /*#46*/ requires V_Campaign(v_c)
+  /*#47*/ requires f_sound(v_c)
+  /*#48*/ ensures V_Decision(v_result)
+  /*#49*/ ensures f_right(v_c, v_u, v_result)
+  /*#50*/ ensures (f_grantable(v_c, v_u) ==> v_result.C_Commit?)
+  /*#51*/ ensures ((v_u in v_c.d_uses) ==> (v_result == (var c5 := C_Granted; assert V_Decision(c5); /*#52*/ c5)))
+{
+  var g0 := (v_u in v_c.d_uses); /*#53*/
+  var g1 := (v_u !in v_c.d_uses); /*#55*/
+  assert g0 || g1; /*#77*/
+  assert !(g0 && g1); /*#78*/
+  if g0 then (var c6 := C_Granted; assert V_Decision(c6); /*#54*/ c6) else
+  (
+    var g1_0 := f_request_known(v_c.d_uses, v_u.d_request); /*#56*/
+    var g1_1 := ((!f_request_known(v_c.d_uses, v_u.d_request)) && f_customer_known(v_c.d_uses, v_u.d_customer)); /*#58*/
+    var g1_2 := ((!f_request_known(v_c.d_uses, v_u.d_request)) && (!f_customer_known(v_c.d_uses, v_u.d_customer))); /*#60*/
+    assert g1_0 || g1_1 || g1_2; /*#73*/
+    assert !(g1_0 && g1_1); /*#74*/
+    assert !(g1_0 && g1_2); /*#75*/
+    assert !(g1_1 && g1_2); /*#76*/
+    if g1_0 then (var c8 := C_Refuse(C_RequestReused); assert V_Decision(c8); /*#57*/ c8) else
+    if g1_1 then (var c10 := C_Refuse(C_AlreadyUsed); assert V_Decision(c10); /*#59*/ c10) else
+    (
+      var g1_2_0 := (!v_c.d_open); /*#61*/
+      var g1_2_1 := (v_c.d_open && (|v_c.d_uses| >= v_c.d_limit)); /*#63*/
+      var g1_2_2 := (v_c.d_open && (|v_c.d_uses| < v_c.d_limit)); /*#65*/
+      assert g1_2_0 || g1_2_1 || g1_2_2; /*#69*/
+      assert !(g1_2_0 && g1_2_1); /*#70*/
+      assert !(g1_2_0 && g1_2_2); /*#71*/
+      assert !(g1_2_1 && g1_2_2); /*#72*/
+      if g1_2_0 then (var c12 := C_Refuse(C_Closed); assert V_Decision(c12); /*#62*/ c12) else
+      if g1_2_1 then (var c14 := C_Refuse(C_SoldOut); assert V_Decision(c14); /*#64*/ c14) else
+      (var c17 := C_Commit((var c16 := (var c15 := v_c.(d_uses := (v_c.d_uses + [v_u])); assert V_Campaign(c15); /*#66*/ c15).(d_version := (v_c.d_version + 1)); assert V_Campaign(c16); /*#67*/ c16)); assert V_Decision(c17); /*#68*/ c17)
+    )
+  )
+}
+/*@store*/ /*#79*/  ghost function f_store(v_now: T_Campaign, v_read: T_Campaign, v_d: T_Decision): (v_result: T_Campaign)
+  /*#80*/ requires V_Campaign(v_now)
+  /*#81*/ requires V_Campaign(v_read)
+  /*#82*/ requires V_Decision(v_d)
+  /*#83*/ ensures V_Campaign(v_result)
+{
+  var s0 := v_d; /*#84*/
+  var g0 := s0.C_Commit?; /*#85*/
+  var g1 := s0.C_Granted?; /*#90*/
+  var g2 := s0.C_Refuse?; /*#91*/
+  assert g0 || g1 || g2; /*#92*/
+  assert !(g0 && g1); /*#93*/
+  assert !(g0 && g2); /*#94*/
+  assert !(g1 && g2); /*#95*/
+  if g0 then (var v_after := s0.a_Commit_0;
+    var g0_0 := (v_now.d_version == v_read.d_version); /*#86*/
+    var g0_1 := (v_now.d_version != v_read.d_version); /*#87*/
+    assert g0_0 || g0_1; /*#88*/
+    assert !(g0_0 && g0_1); /*#89*/
+    if g0_0 then v_after else
+    v_now
+  ) else
+  if g1 then v_now else
+  v_now
+}
+/*@attempt*/ /*#96*/  ghost function f_attempt(v_c: T_Campaign, v_u: T_Use): (v_result: T_Campaign)
+  /*#97*/ requires V_Campaign(v_c)
+  /*#98*/ requires f_sound(v_c)
+  /*#99*/ ensures V_Campaign(v_result)
+  /*#100*/ ensures f_sound(v_result)
+  /*#101*/ ensures (var list18 := v_c.d_uses; forall k19: int :: 0 <= k19 < |list18| ==> (list18[k19] in v_result.d_uses))
+  /*#102*/ ensures (v_result.d_version >= v_c.d_version)
+{
+  var g0 := true; /*#103*/
+  assert g0; /*#104*/
+  f_store(v_c, v_c, f_main(v_c, v_u))
+}
+/*@others*/ /*#106*/  ghost function f_others(v_c: T_Campaign, v_us: seq<T_Use>): (v_result: T_Campaign)
+  /*#107*/ requires V_Campaign(v_c)
+  /*#108*/ requires f_sound(v_c)
+  /*#109*/ ensures V_Campaign(v_result)
+  /*#110*/ ensures f_sound(v_result)
+  /*#111*/ ensures (var list20 := v_c.d_uses; forall k21: int :: 0 <= k21 < |list20| ==> (list20[k21] in v_result.d_uses))
+  /*#112*/ ensures (v_result.d_version >= v_c.d_version)
+  /*#105*/ decreases |v_us|
+{
+  var g0 := (|v_us| == 0); /*#113*/
+  var g1 := (|v_us| > 0); /*#114*/
+  assert g0 || g1; /*#115*/
+  assert !(g0 && g1); /*#116*/
+  assert |v_us| > 0 ==> v_us == [v_us[0]] + v_us[1..]; /*#117*/
+  if g0 then v_c else
+  f_others(f_attempt(v_c, v_us[0]), v_us[1..])
+}
+/*@retry_is_granted*/ /*#118*/  ghost function f_retry_is_granted(v_c: T_Campaign, v_u: T_Use, v_between: seq<T_Use>): (v_result: bool)
+  /*#119*/ requires V_Campaign(v_c)
+  /*#120*/ requires f_sound(v_c)
+  /*#121*/ ensures v_result
+{
+  var g0 := true; /*#122*/
+  assert g0; /*#124*/
+  fact_retry_is_granted(v_c, v_u, v_between);
+  (f_main(v_c, v_u).C_Commit? ==> (((v_u in f_attempt(v_c, v_u).d_uses) && (v_u in f_others(f_attempt(v_c, v_u), v_between).d_uses)) && (f_main(f_others(f_attempt(v_c, v_u), v_between), v_u) == (var c22 := C_Granted; assert V_Decision(c22); /*#123*/ c22))))
+}
+/*@retry_is_granted*/ lemma fact_retry_is_granted(v_c: T_Campaign, v_u: T_Use, v_between: seq<T_Use>)
+  requires V_Campaign(v_c)
+  requires f_sound(v_c)
+  /*#121*/ ensures (true ==> (f_main(v_c, v_u).C_Commit? ==> (((v_u in f_attempt(v_c, v_u).d_uses) && (v_u in f_others(f_attempt(v_c, v_u), v_between).d_uses)) && (f_main(f_others(f_attempt(v_c, v_u), v_between), v_u) == (var c22 := C_Granted; assert V_Decision(c22); /*#123*/ c22)))))
+{
+}
+/*@race_is_safe*/ /*#125*/  ghost function f_race_is_safe(v_c: T_Campaign, v_first: T_Use, v_second: T_Use): (v_result: bool)
+  /*#126*/ requires V_Campaign(v_c)
+  /*#127*/ requires f_sound(v_c)
+  /*#128*/ ensures v_result
+{
+  var g0 := true; /*#129*/
+  assert g0; /*#130*/
+  (f_sound(f_store(f_attempt(v_c, v_first), v_c, f_main(v_c, v_second))) && (f_main(v_c, v_first).C_Commit? ==> (f_store(f_attempt(v_c, v_first), v_c, f_main(v_c, v_second)) == f_attempt(v_c, v_first))))
+}

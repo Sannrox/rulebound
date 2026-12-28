@@ -1,0 +1,14 @@
+// Wrong: pick ensures a result shorter than its first list, and the recursive call passes xs
+// for the second one. No measure may be proposed, and walk does not end.
+fn pick(a: List<Int>, b: List<Int>) -> List<Int>
+  requires len(a) > 0
+  ensures len(result) == len(a) - 1
+  when true => a[1:]
+
+fn walk(xs: List<Int>, ys: List<Int>) -> Int
+  requires len(ys) > 1
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + walk(pick(ys, xs), ys)
+
+fn main(xs: List<Int>) -> Int
+  when true => walk(xs, [1, 2])

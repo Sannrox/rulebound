@@ -1,0 +1,117 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Bucket = C_Bucket(d_tokens: int, d_cap: int, d_last: int)
+datatype T_Verdict = C_Admit(a_Admit_0: T_Bucket) | C_Wait(a_Wait_0: T_Bucket, a_Wait_1: int) | C_TooLarge
+/*@Tokens*/ /*#1*/ ghost predicate V_Tokens(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Cost*/ /*#2*/ ghost predicate V_Cost(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Bucket*/ /*#3*/ ghost predicate V_Bucket(v: T_Bucket)
+{
+  V_Tokens(v.d_tokens) && V_Tokens(v.d_cap)
+}
+/*@Verdict*/ /*#4*/ ghost predicate V_Verdict(v: T_Verdict)
+{
+  (v.C_Admit? ==> V_Bucket(v.a_Admit_0)) && (v.C_Wait? ==> V_Bucket(v.a_Wait_0) && V_Cost(v.a_Wait_1))
+}
+/*@main*/ /*#5*/  ghost function f_main(v_b: T_Bucket, v_now: int, v_cost: int): (v_result: T_Verdict)
+  /*#6*/ requires V_Bucket(v_b)
+  /*#7*/ requires V_Cost(v_cost)
+  /*#8*/ requires (v_b.d_tokens <= v_b.d_cap)
+  /*#9*/ requires (v_now >= v_b.d_last)
+  /*#10*/ ensures V_Verdict(v_result)
+  /*#11*/ ensures ((v_result == (var c1 := C_TooLarge; assert V_Verdict(c1); /*#12*/ c1)) == (v_cost > v_b.d_cap))
+  /*#13*/ ensures (f_admits(v_result) == (v_cost <= f_level(v_b, v_now)))
+  /*#14*/ ensures f_fresh(v_result, v_b.d_cap, v_now)
+  /*#15*/ ensures f_spends(v_result, f_level(v_b, v_now), v_cost)
+{
+  var g0 := (v_cost > v_b.d_cap); /*#16*/
+  var g1 := ((v_cost <= v_b.d_cap) && (v_cost <= f_level(v_b, v_now))); /*#18*/
+  var g2 := ((v_cost <= v_b.d_cap) && (v_cost > f_level(v_b, v_now))); /*#20*/
+  assert g0 || g1 || g2; /*#22*/
+  assert !(g0 && g1); /*#23*/
+  assert !(g0 && g2); /*#24*/
+  assert !(g1 && g2); /*#25*/
+  if g0 then (var c2 := C_TooLarge; assert V_Verdict(c2); /*#17*/ c2) else
+  if g1 then (var c3 := C_Admit(f_stamp(v_b, v_now, (f_level(v_b, v_now) - v_cost))); assert V_Verdict(c3); /*#19*/ c3) else
+  (var c4 := C_Wait(f_stamp(v_b, v_now, f_level(v_b, v_now)), (v_cost - f_level(v_b, v_now))); assert V_Verdict(c4); /*#21*/ c4)
+}
+/*@level*/ /*#26*/  ghost function f_level(v_b: T_Bucket, v_now: int): (v_result: int)
+  /*#27*/ requires V_Bucket(v_b)
+  /*#28*/ requires (v_b.d_tokens <= v_b.d_cap)
+  /*#29*/ requires (v_now >= v_b.d_last)
+  /*#30*/ ensures V_Tokens(v_result)
+  /*#31*/ ensures (v_result <= v_b.d_cap)
+  /*#32*/ ensures (v_result >= v_b.d_tokens)
+{
+  var g0 := ((v_b.d_tokens + (v_now - v_b.d_last)) >= v_b.d_cap); /*#33*/
+  var g1 := ((v_b.d_tokens + (v_now - v_b.d_last)) < v_b.d_cap); /*#34*/
+  assert g0 || g1; /*#35*/
+  assert !(g0 && g1); /*#36*/
+  if g0 then v_b.d_cap else
+  (v_b.d_tokens + (v_now - v_b.d_last))
+}
+/*@stamp*/ /*#37*/  ghost function f_stamp(v_b: T_Bucket, v_now: int, v_t: int): (v_result: T_Bucket)
+  /*#38*/ requires V_Bucket(v_b)
+  /*#39*/ requires V_Tokens(v_t)
+  /*#40*/ requires (v_t <= v_b.d_cap)
+  /*#41*/ ensures V_Bucket(v_result)
+  /*#42*/ ensures (((v_result.d_tokens == v_t) && (v_result.d_cap == v_b.d_cap)) && (v_result.d_last == v_now))
+{
+  var g0 := true; /*#43*/
+  assert g0; /*#46*/
+  (var c6 := (var c5 := v_b.(d_tokens := v_t); assert V_Bucket(c5); /*#44*/ c5).(d_last := v_now); assert V_Bucket(c6); /*#45*/ c6)
+}
+/*@admits*/ /*#47*/  ghost function f_admits(v_v: T_Verdict): (v_result: bool)
+  /*#48*/ requires V_Verdict(v_v)
+{
+  var s0 := v_v; /*#49*/
+  var g0 := s0.C_Admit?; /*#50*/
+  var g1 := s0.C_Wait?; /*#51*/
+  var g2 := s0.C_TooLarge?; /*#52*/
+  assert g0 || g1 || g2; /*#53*/
+  assert !(g0 && g1); /*#54*/
+  assert !(g0 && g2); /*#55*/
+  assert !(g1 && g2); /*#56*/
+  if g0 then true else
+  if g1 then false else
+  false
+}
+/*@fresh*/ /*#57*/  ghost function f_fresh(v_v: T_Verdict, v_cap: int, v_now: int): (v_result: bool)
+  /*#58*/ requires V_Verdict(v_v)
+{
+  var s0 := v_v; /*#59*/
+  var g0 := s0.C_Admit?; /*#60*/
+  var g1 := s0.C_Wait?; /*#61*/
+  var g2 := s0.C_TooLarge?; /*#62*/
+  assert g0 || g1 || g2; /*#63*/
+  assert !(g0 && g1); /*#64*/
+  assert !(g0 && g2); /*#65*/
+  assert !(g1 && g2); /*#66*/
+  if g0 then (var v_n := s0.a_Admit_0; (((v_n.d_cap == v_cap) && (v_n.d_last == v_now)) && (v_n.d_tokens <= v_cap))) else
+  if g1 then (var v_n := s0.a_Wait_0; (((v_n.d_cap == v_cap) && (v_n.d_last == v_now)) && (v_n.d_tokens <= v_cap))) else
+  true
+}
+/*@spends*/ /*#67*/  ghost function f_spends(v_v: T_Verdict, v_available: int, v_cost: int): (v_result: bool)
+  /*#68*/ requires V_Verdict(v_v)
+{
+  var s0 := v_v; /*#69*/
+  var g0 := s0.C_Admit?; /*#70*/
+  var g1 := s0.C_Wait?; /*#71*/
+  var g2 := s0.C_TooLarge?; /*#72*/
+  assert g0 || g1 || g2; /*#73*/
+  assert !(g0 && g1); /*#74*/
+  assert !(g0 && g2); /*#75*/
+  assert !(g1 && g2); /*#76*/
+  if g0 then (var v_n := s0.a_Admit_0; ((v_n.d_tokens + v_cost) == v_available)) else
+  if g1 then (var v_n := s0.a_Wait_0; var v_w := s0.a_Wait_1; ((v_n.d_tokens == v_available) && ((v_n.d_tokens + v_w) == v_cost))) else
+  true
+}

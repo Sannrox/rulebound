@@ -1,0 +1,85 @@
+checked: examples: 10 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: merge3 reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: merge3 ensures clause 1 (line 12): verified for admitted inputs
+proved: merge3 ensures clause 2 (line 13): verified for admitted inputs
+proved: merge3 ensures clause 3 (line 14): verified for admitted inputs
+proved: merge3 ensures clause 4 (line 15): verified for admitted inputs
+proved: merge3 guard of row 1 is defined (line 16): verified for admitted inputs
+proved: merge3 guard of row 2 is defined (line 17): verified for admitted inputs
+proved: merge3 guard of row 3 is defined (line 18): verified for admitted inputs
+proved: merge3 guard of row 4 is defined (line 19): verified for admitted inputs
+proved: merge3 every valid input hits a row (line 11): verified for admitted inputs
+proved: merge3 rows 1 and 2 never both hit (line 17): verified for admitted inputs
+proved: merge3 rows 1 and 3 never both hit (line 18): verified for admitted inputs
+proved: merge3 rows 2 and 3 never both hit (line 18): verified for admitted inputs
+proved: merge3 rows 1 and 4 never both hit (line 19): verified for admitted inputs
+proved: merge3 rows 2 and 4 never both hit (line 19): verified for admitted inputs
+proved: merge3 rows 3 and 4 never both hit (line 19): verified for admitted inputs
+proved: is_conflict reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: is_conflict match subject 1 is defined (line 22): verified for admitted inputs
+proved: is_conflict patterns of row 1 are defined (line 23): verified for admitted inputs
+proved: is_conflict patterns of row 2 are defined (line 24): verified for admitted inputs
+proved: is_conflict every valid input hits a row (line 21): verified for admitted inputs
+proved: is_conflict rows 1 and 2 never both hit (line 24): verified for admitted inputs
+proved: settled reads, slices and calls are defined (line 27): verified for admitted inputs
+proved: settled match subject 1 is defined (line 28): verified for admitted inputs
+proved: settled patterns of row 1 are defined (line 29): verified for admitted inputs
+proved: settled patterns of row 2 are defined (line 30): verified for admitted inputs
+proved: settled every valid input hits a row (line 27): verified for admitted inputs
+proved: settled rows 1 and 2 never both hit (line 30): verified for admitted inputs
+proved: clashes_exact reads, slices and calls are defined (line 33): verified for admitted inputs
+proved: clashes_exact callers establish requires clause 1 (line 34): verified for admitted inputs
+proved: clashes_exact callers establish requires clause 2 (line 35): verified for admitted inputs
+proved: clashes_exact guard of row 1 is defined (line 36): verified for admitted inputs
+proved: clashes_exact every valid input hits a row (line 33): verified for admitted inputs
+proved: sound reads, slices and calls are defined (line 38): verified for admitted inputs
+proved: sound callers establish requires clause 1 (line 39): verified for admitted inputs
+proved: sound match subject 1 is defined (line 40): verified for admitted inputs
+proved: sound patterns of row 1 are defined (line 41): verified for admitted inputs
+proved: sound patterns of row 2 are defined (line 42): verified for admitted inputs
+proved: sound every valid input hits a row (line 38): verified for admitted inputs
+proved: sound rows 1 and 2 never both hit (line 42): verified for admitted inputs
+proved: walk termination (line 46): verified for admitted inputs
+proved: walk reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: walk callers establish requires clause 1 (line 47): verified for admitted inputs
+proved: walk callers establish requires clause 2 (line 48): verified for admitted inputs
+proved: walk ensures clause 1 (line 49): verified for admitted inputs
+proved: walk ensures clause 2 (line 50): verified for admitted inputs
+proved: walk ensures clause 3 (line 51): verified for admitted inputs
+proved: walk ensures clause 4 (line 52): verified for admitted inputs
+proved: walk ensures clause 5 (line 53): verified for admitted inputs
+proved: walk guard of row 1 is defined (line 54): verified for admitted inputs
+proved: walk guard of row 2 is defined (line 55): verified for admitted inputs
+proved: walk every valid input hits a row (line 46): verified for admitted inputs
+proved: walk rows 1 and 2 never both hit (line 55): verified for admitted inputs
+proved: step reads, slices and calls are defined (line 58): verified for admitted inputs
+proved: step ensures clause 1 (line 59): verified for admitted inputs
+proved: step ensures clause 2 (line 60): verified for admitted inputs
+proved: step ensures clause 3 (line 61): verified for admitted inputs
+proved: step ensures clause 4 (line 62): verified for admitted inputs
+proved: step ensures clause 5 (line 63): verified for admitted inputs
+proved: step match subject 1 is defined (line 64): verified for admitted inputs
+proved: step patterns of row 1 are defined (line 65): verified for admitted inputs
+proved: step patterns of row 2 are defined (line 66): verified for admitted inputs
+proved: step every valid input hits a row (line 58): verified for admitted inputs
+proved: step rows 1 and 2 never both hit (line 66): verified for admitted inputs
+proved: report reads, slices and calls are defined (line 68): verified for admitted inputs
+proved: report guard of row 1 is defined (line 69): verified for admitted inputs
+proved: report guard of row 2 is defined (line 70): verified for admitted inputs
+proved: report every valid input hits a row (line 68): verified for admitted inputs
+proved: report rows 1 and 2 never both hit (line 70): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 72): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 73): verified for admitted inputs
+proved: main ensures clause 1 (line 74): verified for admitted inputs
+proved: main guard of row 1 is defined (line 75): verified for admitted inputs
+proved: main every valid input hits a row (line 72): verified for admitted inputs
+checked: witness merge3: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness is_conflict: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness settled: 330 tried, 330 admitted. 330 admitted inputs passed out of 330 generated
+checked: witness clashes_exact: 500 tried, 19 admitted. 19 admitted inputs passed out of 500 generated
+checked: witness sound: 500 tried, 28 admitted. 28 admitted inputs passed out of 500 generated
+checked: witness walk: 500 tried, 12 admitted. 12 admitted inputs passed out of 500 generated
+checked: witness step: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness report: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 500 tried, 35 admitted. 35 admitted inputs passed out of 500 generated

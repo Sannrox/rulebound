@@ -1,0 +1,13 @@
+type Found = Some(Int) | None
+// The clash is three bodies apart.
+fn main(a: Found, b: Found, n: Int) -> Int
+  match a
+    None => 0
+    Some(x) =>
+      when n > 0 =>
+        when n > x => x
+        when n <= x =>
+          match b
+            None => n
+            Some(x) => x
+      when n <= 0 => 0

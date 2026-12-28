@@ -1,0 +1,4 @@
+checked: examples: 1 passed
+unresolved: tail_positive reads, slices and calls are defined (line 2): `when true => all(i in 0..len(xs) - 1, xs[i + 1] > 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness tail_positive: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 7 admitted. 7 admitted inputs passed out of 30 generated

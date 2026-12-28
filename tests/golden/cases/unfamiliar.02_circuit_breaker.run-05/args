@@ -1,0 +1,5 @@
+run
+examples/unfamiliar/02_circuit_breaker.rule
+Config { threshold = 1, cooldown = 30 }
+Closed(0)
+[Timed { ev = Failure, at = 5 }]

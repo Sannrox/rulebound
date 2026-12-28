@@ -1,0 +1,27 @@
+// A parking fee, written twice with the same mistake: a stay of exactly 24 hours has no
+// row, since the second day starts above 24 where it should start at 24. `fee` is a
+// function of its own and gets its own inputs, and a stay of 24 hours is among them.
+// `main` holds the same rows as a body under its row for a guest. The normal pass takes
+// every row of `main` and brings no guest who stays 24 hours. The second pass changes one
+// place of the inputs that took the row for a guest, and finds the stay.
+type Car = Resident | Guest | Staff
+
+fn fee(hours: Int, free: Int, rate: Int) -> Int
+  requires hours >= 0 and hours <= 48 and free >= 0 and rate >= 0
+  ensures result >= 0
+  when hours <= free => 0
+  when hours > free and hours < 24 => rate
+  when hours > free and hours > 24 => rate + rate
+
+fn main(car: Car, hours: Int, free: Int, rate: Int, paid: Int) -> Int
+  requires hours >= 0 and hours <= 48 and free >= 0 and rate >= 0 and paid >= 0
+  ensures result >= 0 - paid
+  match car
+    Resident => 0
+    Staff => 0
+    Guest =>
+      when hours <= free => 0 - paid
+      when hours > free and hours < 24 => rate - paid
+      when hours > free and hours > 24 => rate + rate - paid
+
+example fee(1, 2, 5) == 0

@@ -1,0 +1,32 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@total*/ /*#2*/  ghost function f_total(v_xs: seq<int>): (v_result: int)
+  /*#3*/ ensures (v_result >= 0)
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#4*/
+  var g1 := (|v_xs| > 0); /*#5*/
+  assert g0 || g1; /*#10*/
+  assert !(g0 && g1); /*#11*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#12*/
+  if g0 then 0 else
+  (
+    var g1_0 := (v_xs[0] >= 0); /*#6*/
+    var g1_1 := (v_xs[0] < 0); /*#7*/
+    assert g1_0 || g1_1; /*#8*/
+    assert !(g1_0 && g1_1); /*#9*/
+    if g1_0 then (v_xs[0] + f_total(v_xs[1..])) else
+    f_total(v_xs[1..])
+  )
+}
+/*@main*/ /*#13*/  ghost function f_main(v_xs: seq<int>): (v_result: int)
+  /*#14*/ ensures (v_result >= 0)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  f_total(v_xs)
+}

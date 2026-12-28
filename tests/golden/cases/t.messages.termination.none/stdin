@@ -1,0 +1,13 @@
+// The call counts i up to n, which fits no measure the translation proposes.
+fn up(i: Int, n: Int) -> Int
+  requires i <= n
+  ensures result == n - i
+  when i == n => 0
+  when i < n => 1 + up(i + 1, n)
+
+fn main(n: Int) -> Int
+  requires n >= 0
+  ensures result == n
+  when true => up(0, n)
+
+example main(3) == 3

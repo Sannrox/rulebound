@@ -1,0 +1,9 @@
+// The second row can never apply, since the first takes every negative number. The report
+// names it.
+fn main(n: Int) -> Int
+  ensures result >= 0
+  when n < 0 => 0 - n
+  when n < 0 - 5 and n >= 0 => n + n
+  when n >= 0 => n
+
+example main(-3) == 3

@@ -1,0 +1,61 @@
+// Health insurance: who pays what for one covered bill?
+// The member pays the open deductible, then a percentage of the rest, never more than the yearly maximum.
+type Cents = Int where self >= 0
+type Percent = Int where 0 <= self and self <= 100
+type Plan = { deductible: Cents, coinsurance: Percent, out_max: Cents }
+type Year = { met: Cents, spent: Cents }
+type Split = { member: Cents, insurer: Cents, year: Year }
+
+// met is what counted toward the deductible, spent is all the member paid this year.
+// Coinsurance starts only after the deductible, so before that both are equal.
+fn sound(plan: Plan, year: Year) -> Bool
+  when true => plan.deductible <= plan.out_max
+    and year.met <= plan.deductible and year.met <= year.spent and year.spent <= plan.out_max
+    and (year.met < plan.deductible implies year.spent == year.met)
+
+fn open_deductible(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(bill, plan.deductible - year.met)
+
+// A broken cent goes to the insurer.
+fn owed(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => open_deductible(plan, year, bill)
+    + (bill - open_deductible(plan, year, bill)) * plan.coinsurance / 100
+
+fn member_share(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(owed(plan, year, bill), plan.out_max - year.spent)
+
+fn main(plan: Plan, year: Year, bill: Cents) -> Split
+  requires sound(plan, year)
+  ensures result.member + result.insurer == bill
+  ensures result.member == member_share(plan, year, bill)
+  ensures result.year.spent == year.spent + result.member
+  ensures sound(plan, result.year)
+  ensures result.insurer > 0 implies result.year.met == plan.deductible
+  when true => Split {
+    member = member_share(plan, year, bill),
+    insurer = bill - member_share(plan, year, bill),
+    year = Year {
+      met = year.met + open_deductible(plan, year, bill),
+      spent = year.spent + member_share(plan, year, bill) } }
+
+// A dearer bill never costs the member less.
+fn dearer_not_cheaper(plan: Plan, year: Year, small: Cents, large: Cents) -> Bool
+  requires sound(plan, year)
+  requires small <= large
+  ensures result
+  when percent_grows(plan.coinsurance, small - open_deductible(plan, year, small), large - open_deductible(plan, year, large)) =>
+    main(plan, year, small).member <= main(plan, year, large).member
+
+fn percent_grows(p: Percent, a: Int, b: Int) -> Bool
+  requires a <= b
+  ensures result
+  when true => a * p <= b * p and a * p / 100 <= b * p / 100
+
+// UNSTATED: The year passed in is the latest one stored for this member and the returned year replaces it before another bill is split.
+
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, 300) == Split { member = 300, insurer = 0, year = Year { met = 300, spent = 300 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 300, spent = 300 }, 700) == Split { member = 300, insurer = 400, year = Year { met = 500, spent = 600 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 500, spent = 600 }, 9000) == Split { member = 400, insurer = 8600, year = Year { met = 500, spent = 1000 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 500, spent = 1000 }, 77) == Split { member = 0, insurer = 77, year = Year { met = 500, spent = 1000 } }
+example main(Plan { deductible = 0, coinsurance = 33, out_max = 1000 }, Year { met = 0, spent = 0 }, 101).member == 33
+example main(Plan { deductible = 0, coinsurance = 0, out_max = 0 }, Year { met = 0, spent = 0 }, 101).insurer == 101

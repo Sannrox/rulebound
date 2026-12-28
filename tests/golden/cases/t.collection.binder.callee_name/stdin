@@ -1,0 +1,8 @@
+fn inc(x: Int) -> Int
+  when true => x + 1
+
+// Inside inc, x is its parameter and not the element under test.
+fn main(xs: List<Int>) -> Bool
+  when true => all(x in xs, inc(x + 10) == x + 11)
+
+example main([1, 2])

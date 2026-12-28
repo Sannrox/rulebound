@@ -1,0 +1,6 @@
+fn main(n: Int) -> Int
+  when true => ping(n)
+fn ping(n: Int) -> Int
+  when true => pong(n)
+fn pong(n: Int) -> Int
+  when true => ping(n)

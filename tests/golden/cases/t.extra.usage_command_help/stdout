@@ -1,0 +1,11 @@
+usage: python3 -m rulebound check [-h] [--json] [--version] FILE
+
+types and examples
+
+positional arguments:
+  FILE        source file, or - for stdin
+
+options:
+  -h, --help  show this help message and exit
+  --json      print one JSON object
+  --version   show program's version number and exit

@@ -1,0 +1,2 @@
+fn main(xs: List<Int>) -> Bool
+  when true => xs[0] == 1 or len(xs) == 0

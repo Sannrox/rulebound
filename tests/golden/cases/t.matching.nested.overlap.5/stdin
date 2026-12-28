@@ -1,0 +1,13 @@
+// Takes an amount from a balance when the balance covers it.
+fn main(balance: Int, amount: Int) -> Int
+  requires balance >= 0
+  ensures result >= 0
+  ensures result <= balance
+  when amount <= 0 => balance
+  when amount > 0 =>
+    when balance >= amount => balance - amount
+    when balance <= amount => balance
+
+example main(5, 3) == 2
+example main(3, 5) == 3
+example main(3, 0) == 3

@@ -1,0 +1,115 @@
+checked: examples: 10 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Part refinement predicate is defined (line 4): verified for admitted inputs
+proved: Version refinement predicate is defined (line 5): verified for admitted inputs
+proved: Choice refinement predicate is defined (line 6): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 8): verified for admitted inputs
+proved: main callers pass a valid req (line 8): verified for admitted inputs
+proved: main callers pass a valid have (line 8): verified for admitted inputs
+proved: main result satisfies the return type (line 8): verified for admitted inputs
+proved: main ensures clause 1 (line 9): verified for admitted inputs
+proved: main guard of row 1 is defined (line 10): verified for admitted inputs
+proved: main first element of have is valid (checked hint) (line 8): verified for admitted inputs
+proved: main every valid input hits a row (line 8): verified for admitted inputs
+proved: picks reads, slices and calls are defined (line 13): verified for admitted inputs
+proved: picks callers pass a valid req (line 13): verified for admitted inputs
+proved: picks callers pass a valid have (line 13): verified for admitted inputs
+proved: picks callers pass a valid c (line 13): verified for admitted inputs
+proved: picks match subject 1 is defined (line 14): verified for admitted inputs
+proved: picks patterns of row 1 are defined (line 15): verified for admitted inputs
+proved: picks patterns of row 2 are defined (line 16): verified for admitted inputs
+proved: picks first element of have is valid (checked hint) (line 13): verified for admitted inputs
+proved: picks every valid input hits a row (line 13): verified for admitted inputs
+proved: picks rows 1 and 2 never both hit (line 16): verified for admitted inputs
+proved: best termination (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best reads, slices and calls are defined (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best callers pass a valid req (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best callers pass a valid have (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best result satisfies the return type (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best ensures clause 1 (line 19): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best guard of row 1 is defined (line 20): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best value built here satisfies its type (line 20): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best guard of row 2 is defined (line 21): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best guard of row 3 is defined (line 22): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best first element of have is valid (checked hint) (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best every valid input hits a row (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best rows 1 and 2 never both hit (line 21): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best rows 1 and 3 never both hit (line 22): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best rows 2 and 3 never both hit (line 22): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best head and tail decomposition of have (checked hint) (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: newer reads, slices and calls are defined (line 24): verified for admitted inputs
+proved: newer callers pass a valid v (line 24): verified for admitted inputs
+proved: newer callers pass a valid c (line 24): verified for admitted inputs
+proved: newer result satisfies the return type (line 24): verified for admitted inputs
+proved: newer match subject 1 is defined (line 25): verified for admitted inputs
+proved: newer patterns of row 1 are defined (line 26): verified for admitted inputs
+proved: newer value built here satisfies its type (line 26): verified for admitted inputs
+proved: newer patterns of row 2 are defined (line 27): verified for admitted inputs
+proved: newer every valid input hits a row (line 24): verified for admitted inputs
+proved: newer rows 1 and 2 never both hit (line 27): verified for admitted inputs
+proved: later reads, slices and calls are defined (line 30): verified for admitted inputs
+proved: later callers pass a valid v (line 30): verified for admitted inputs
+proved: later callers pass a valid w (line 30): verified for admitted inputs
+proved: later result satisfies the return type (line 30): verified for admitted inputs
+proved: later guard of row 1 is defined (line 31): verified for admitted inputs
+proved: later value built here satisfies its type (line 31): verified for admitted inputs
+proved: later guard of row 2 is defined (line 32): verified for admitted inputs
+proved: later value built here satisfies its type (line 32): verified for admitted inputs
+proved: later every valid input hits a row (line 30): verified for admitted inputs
+proved: later rows 1 and 2 never both hit (line 32): verified for admitted inputs
+proved: below reads, slices and calls are defined (line 35): verified for admitted inputs
+proved: below callers pass a valid a (line 35): verified for admitted inputs
+proved: below callers pass a valid b (line 35): verified for admitted inputs
+proved: below guard of row 1 is defined (line 36): verified for admitted inputs
+proved: below every valid input hits a row (line 35): verified for admitted inputs
+proved: upper reads, slices and calls are defined (line 41): verified for admitted inputs
+proved: upper callers pass a valid req (line 41): verified for admitted inputs
+proved: upper result satisfies the return type (line 41): verified for admitted inputs
+proved: upper guard of row 1 is defined (line 42): verified for admitted inputs
+proved: upper value built here satisfies its type (line 42): verified for admitted inputs
+proved: upper guard of row 2 is defined (line 43): verified for admitted inputs
+proved: upper value built here satisfies its type (line 43): verified for admitted inputs
+proved: upper guard of row 3 is defined (line 44): verified for admitted inputs
+proved: upper value built here satisfies its type (line 44): verified for admitted inputs
+proved: upper every valid input hits a row (line 41): verified for admitted inputs
+proved: upper rows 1 and 2 never both hit (line 43): verified for admitted inputs
+proved: upper rows 1 and 3 never both hit (line 44): verified for admitted inputs
+proved: upper rows 2 and 3 never both hit (line 44): verified for admitted inputs
+proved: allows reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: allows callers pass a valid req (line 46): verified for admitted inputs
+proved: allows callers pass a valid v (line 46): verified for admitted inputs
+proved: allows guard of row 1 is defined (line 47): verified for admitted inputs
+proved: allows every valid input hits a row (line 46): verified for admitted inputs
+proved: none_allowed termination (line 49): verified for admitted inputs
+proved: none_allowed reads, slices and calls are defined (line 49): verified for admitted inputs
+proved: none_allowed callers pass a valid req (line 49): verified for admitted inputs
+proved: none_allowed callers pass a valid have (line 49): verified for admitted inputs
+proved: none_allowed guard of row 1 is defined (line 50): verified for admitted inputs
+proved: none_allowed guard of row 2 is defined (line 51): verified for admitted inputs
+proved: none_allowed first element of have is valid (checked hint) (line 49): verified for admitted inputs
+proved: none_allowed every valid input hits a row (line 49): verified for admitted inputs
+proved: none_allowed rows 1 and 2 never both hit (line 51): verified for admitted inputs
+proved: none_allowed head and tail decomposition of have (checked hint) (line 49): verified for admitted inputs
+proved: none_newer termination (line 53): verified for admitted inputs
+proved: none_newer reads, slices and calls are defined (line 53): verified for admitted inputs
+proved: none_newer callers pass a valid req (line 53): verified for admitted inputs
+proved: none_newer callers pass a valid have (line 53): verified for admitted inputs
+proved: none_newer callers pass a valid v (line 53): verified for admitted inputs
+proved: none_newer guard of row 1 is defined (line 54): verified for admitted inputs
+proved: none_newer guard of row 2 is defined (line 55): verified for admitted inputs
+proved: none_newer first element of have is valid (checked hint) (line 53): verified for admitted inputs
+proved: none_newer every valid input hits a row (line 53): verified for admitted inputs
+proved: none_newer rows 1 and 2 never both hit (line 55): verified for admitted inputs
+proved: none_newer head and tail decomposition of have (checked hint) (line 53): verified for admitted inputs
+proved: best call hint 1 from best.dfy (line 18): verified for admitted inputs (checked proof hints from best.dfy)
+proved: best.dfy companion declarations verify (line 18): verified for admitted inputs
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness picks: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness best: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness newer: 480 tried, 480 admitted. 480 admitted inputs passed out of 480 generated
+checked: witness later: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness below: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness upper: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness allows: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness none_allowed: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness none_newer: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

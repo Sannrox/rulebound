@@ -1,0 +1,101 @@
+// Health insurance: the nightly run settles a member's covered bills in order of filing.
+type Cents = Int where self >= 0
+type Percent = Int where 0 <= self and self <= 100
+type Plan = { deductible: Cents, coinsurance: Percent, out_max: Cents }
+type Year = { met: Cents, spent: Cents }
+type Split = { member: Cents, insurer: Cents, year: Year }
+type Bill = { claim: Int, amount: Cents }
+type Line = { claim: Int, member: Cents, insurer: Cents }
+type Run = { lines: List<Line>, year: Year }
+
+fn sound(plan: Plan, year: Year) -> Bool
+  when true => plan.deductible <= plan.out_max
+    and year.met <= plan.deductible and year.met <= year.spent and year.spent <= plan.out_max
+    and (year.met < plan.deductible implies year.spent == year.met)
+
+fn open_deductible(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(bill, plan.deductible - year.met)
+
+// A broken cent goes to the insurer.
+fn owed(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => open_deductible(plan, year, bill)
+    + (bill - open_deductible(plan, year, bill)) * plan.coinsurance / 100
+
+fn member_share(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(owed(plan, year, bill), plan.out_max - year.spent)
+
+fn split(plan: Plan, year: Year, bill: Cents) -> Split
+  requires sound(plan, year)
+  ensures result.member + result.insurer == bill
+  ensures result.member == member_share(plan, year, bill)
+  ensures result.year.spent == year.spent + result.member
+  ensures sound(plan, result.year)
+  when true => Split {
+    member = member_share(plan, year, bill),
+    insurer = bill - member_share(plan, year, bill),
+    year = Year {
+      met = year.met + open_deductible(plan, year, bill),
+      spent = year.spent + member_share(plan, year, bill) } }
+
+fn paid_by_member(lines: List<Line>) -> Int
+  when len(lines) == 0 => 0
+  when len(lines) > 0 => lines[0].member + paid_by_member(lines[1:])
+
+// Line i belongs to bill i and shares out exactly its amount.
+fn matches(bills: List<Bill>, lines: List<Line>) -> Bool
+  when true => len(lines) == len(bills)
+    and all(i in 0..len(bills), i < len(lines) and lines[i].claim == bills[i].claim
+      and lines[i].member + lines[i].insurer == bills[i].amount)
+
+// Nobody is charged twice for one claim in a night.
+fn once_each(bills: List<Bill>) -> Bool
+  when true => all(i in 0..len(bills), all(j in 0..i, bills[i].claim != bills[j].claim))
+
+fn main(plan: Plan, year: Year, bills: List<Bill>) -> Run
+  requires sound(plan, year)
+  requires once_each(bills)
+  ensures matches(bills, result.lines)
+  ensures result.year.spent == year.spent + paid_by_member(result.lines)
+  ensures sound(plan, result.year)
+  when len(bills) == 0 => Run { lines = [], year = year }
+  when len(bills) > 0 => join(bills[0], split(plan, year, bills[0].amount),
+    main(plan, split(plan, year, bills[0].amount).year, bills[1:]))
+
+fn join(b: Bill, s: Split, rest: Run) -> Run
+  when true => rest with lines = [Line { claim = b.claim, member = s.member, insurer = s.insurer }] + rest.lines
+
+// The first line of a run is what the single split says for that bill.
+fn agrees_with_split(plan: Plan, year: Year, bills: List<Bill>) -> Bool
+  requires sound(plan, year)
+  requires once_each(bills) and len(bills) > 0
+  ensures result
+  when true => len(main(plan, year, bills).lines) > 0
+    and main(plan, year, bills).lines[0].member == split(plan, year, bills[0].amount).member
+    and main(plan, year, bills).year == main(plan, split(plan, year, bills[0].amount).year, bills[1:]).year
+
+// Two nights with the bills cut anywhere give the same lines and year as one night.
+fn cut_does_not_matter(plan: Plan, year: Year, early: List<Bill>, late: List<Bill>) -> Bool
+  requires sound(plan, year)
+  requires once_each(early) and once_each(late) and once_each(early + late)
+  ensures result
+  when len(early) == 0 => early + late == late and main(plan, year, early) == Run { lines = [], year = year }
+    and [] + main(plan, year, late).lines == main(plan, year, late).lines
+    and main(plan, year, early + late) == Run {
+      lines = main(plan, year, early).lines + main(plan, main(plan, year, early).year, late).lines,
+      year = main(plan, main(plan, year, early).year, late).year }
+  when len(early) > 0 => (early + late)[0] == early[0] and (early + late)[1:] == early[1:] + late
+    and cut_does_not_matter(plan, split(plan, year, early[0].amount).year, early[1:], late)
+    and main(plan, year, early + late) == Run {
+      lines = main(plan, year, early).lines + main(plan, main(plan, year, early).year, late).lines,
+      year = main(plan, main(plan, year, early).year, late).year }
+
+// UNSTATED: No bill enters a second run on another night, and a run repeated after a crash must not start from the year it already produced.
+// UNSTATED: The split here is the same rule as the split a member is quoted for a single bill in 02_claim_split.rule.
+
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, []) == Run { lines = [], year = Year { met = 0, spent = 0 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, [Bill { claim = 1, amount = 300 }, Bill { claim = 2, amount = 700 }]) == Run { lines = [Line { claim = 1, member = 300, insurer = 0 }, Line { claim = 2, member = 300, insurer = 400 }], year = Year { met = 500, spent = 600 } }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, [Bill { claim = 2, amount = 700 }, Bill { claim = 1, amount = 300 }]).year == Year { met = 500, spent = 600 }
+example main(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 500, spent = 900 }, [Bill { claim = 3, amount = 5000 }, Bill { claim = 4, amount = 50 }]).lines == [Line { claim = 3, member = 100, insurer = 4900 }, Line { claim = 4, member = 0, insurer = 50 }]
+example main(Plan { deductible = 0, coinsurance = 50, out_max = 9 }, Year { met = 0, spent = 0 }, [Bill { claim = 5, amount = 3 }, Bill { claim = 6, amount = 3 }]).year.spent == 2
+example paid_by_member([Line { claim = 1, member = 3, insurer = 0 }, Line { claim = 2, member = 4, insurer = 9 }]) == 7
+example cut_does_not_matter(Plan { deductible = 500, coinsurance = 20, out_max = 1000 }, Year { met = 0, spent = 0 }, [Bill { claim = 1, amount = 300 }], [Bill { claim = 2, amount = 700 }])

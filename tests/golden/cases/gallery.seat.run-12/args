@@ -1,0 +1,5 @@
+run
+examples/seat.rule
+Sold(7, 1)
+Hold(8, 2)
+9999

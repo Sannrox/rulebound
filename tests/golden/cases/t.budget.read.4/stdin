@@ -1,0 +1,20 @@
+// One round reads its list once. `in`, `not in`, `ordered` and `multiset` cost steps by the
+// list they read, and `==` and `!=` by the shorter side, so a list of 16 elements beside one
+// of 15 is free. Fewer than 16 elements cost nothing beyond the round.
+fn main(n: Int, xs: List<Int>, ys: List<Int>, long: Bool, reader: Int) -> Bool
+  match pick(long, xs, ys)
+    zs =>
+      when reader == 1 => all(i in 0..n, zs == zs)
+      when reader == 2 => any(i in 0..n, zs != zs)
+      when reader == 3 => any(i in 0..n, 0 in zs)
+      when reader == 4 => all(i in 0..n, 0 not in zs)
+      when reader == 5 => all(i in 0..n, ordered(zs))
+      when reader == 6 => all(i in 0..n, multiset(zs) == multiset(zs))
+      when reader == 7 => any(i in 0..n, zs != xs)
+      when reader < 1 or reader > 7 => false
+
+// Both lists are arguments in every run, so the runs of one pair differ only in the list
+// the rounds use.
+fn pick(long: Bool, xs: List<Int>, ys: List<Int>) -> List<Int>
+  when long => ys
+  when not long => xs

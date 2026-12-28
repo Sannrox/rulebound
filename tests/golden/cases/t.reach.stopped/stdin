@@ -1,0 +1,24 @@
+// Three searches that do not run to their end. None of their lines names rows, and none
+// gets a second pass. `main` stops at its counterexample before a number takes its second
+// row. `deep` ends in the step budget with its first row not taken. `wide` ends in the
+// step budget too: it has a body under a row and more inputs than the bound, and still
+// tries the bound and no more, since its normal pass alone did not leave it checked.
+fn main(n: Int) -> Int
+  ensures result >= 0
+  when n < 50000 => n
+  when n >= 50000 => 1
+
+fn deep(n: Int) -> Int
+  requires n >= 0
+  when n < 0 => 0
+  when n == 0 => 0
+  when n > 0 => 1 + deep(n - 1)
+
+fn wide(n: Int, a: Int, b: Int) -> Int
+  requires n >= 0
+  when n == 0 => a
+  when n > 0 =>
+    when a < b => 1 + wide(n - 1, a, b)
+    when a >= b => 1 + wide(n - 1, b, a)
+
+example main(3) == 3

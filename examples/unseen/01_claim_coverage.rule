@@ -1,0 +1,62 @@
+// Health insurance: is a filed claim covered at all?
+// Days are day numbers. A policy is in force from starts up to but not including ends.
+type Policy = { starts: Int, ends: Int, waiting: Days, excluded: List<Int> }
+type Claim = { id: Int, treatment: Int, treated: Int, filed: Int, accident: Bool }
+type Days = Int where self >= 0
+type Reason = NotInForce | InWaitingPeriod | Excluded | FiledLate | FiledBeforeTreatment
+type Verdict = Covered | Denied(Reason)
+
+fn filing_days() -> Int
+  when true => 90
+
+fn in_force(p: Policy, c: Claim) -> Bool
+  when true => c.treated in p.starts..p.ends
+
+// An accident is covered from the first day.
+fn waited(p: Policy, c: Claim) -> Bool
+  when true => c.accident or c.treated >= p.starts + p.waiting
+
+fn in_time(c: Claim) -> Bool
+  when true => c.filed <= c.treated + filing_days()
+
+fn entitled(p: Policy, c: Claim) -> Bool
+  when true => c.filed >= c.treated and in_force(p, c) and waited(p, c)
+    and c.treatment not in p.excluded and in_time(c)
+
+// The reason on a denial letter must be true for this claim.
+fn justified(p: Policy, c: Claim, r: Reason) -> Bool
+  match r
+    FiledBeforeTreatment => c.filed < c.treated
+    NotInForce => not in_force(p, c)
+    InWaitingPeriod => in_force(p, c) and not waited(p, c)
+    Excluded => c.treatment in p.excluded
+    FiledLate => not in_time(c)
+
+fn honest(p: Policy, c: Claim, v: Verdict) -> Bool
+  match v
+    Covered => entitled(p, c)
+    Denied(r) => justified(p, c, r)
+
+fn main(p: Policy, c: Claim) -> Verdict
+  ensures (result == Covered) == entitled(p, c)
+  ensures honest(p, c, result)
+  // A member can repair only a late filing next time, so it is named only when nothing else is wrong.
+  ensures result == Denied(FiledLate) implies entitled(p, c with filed = c.treated)
+  when c.filed < c.treated => Denied(FiledBeforeTreatment)
+  when c.filed >= c.treated =>
+    when not in_force(p, c) => Denied(NotInForce)
+    when in_force(p, c) and not waited(p, c) => Denied(InWaitingPeriod)
+    when in_force(p, c) and waited(p, c) =>
+      when c.treatment in p.excluded => Denied(Excluded)
+      when c.treatment not in p.excluded and not in_time(c) => Denied(FiledLate)
+      when c.treatment not in p.excluded and in_time(c) => Covered
+
+// UNSTATED: The policy passed in is the one that was in force for this member on the day of treatment, not a later amendment.
+
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 130, filed = 220, accident = false }) == Covered
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 130, filed = 221, accident = false }) == Denied(FiledLate)
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 129, filed = 140, accident = false }) == Denied(InWaitingPeriod)
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 100, filed = 100, accident = true }) == Covered
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 9, treated = 200, filed = 999, accident = false }) == Denied(Excluded)
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 465, filed = 466, accident = true }) == Denied(NotInForce)
+example main(Policy { starts = 100, ends = 465, waiting = 30, excluded = [9] }, Claim { id = 1, treatment = 4, treated = 200, filed = 199, accident = false }) == Denied(FiledBeforeTreatment)

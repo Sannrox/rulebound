@@ -1,0 +1,363 @@
+checked: examples: 25 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Length refinement predicate is defined (line 6): verified for admitted inputs
+proved: Span refinement predicate is defined (line 7): verified for admitted inputs
+proved: Schedule refinement predicate is defined (line 10): verified for admitted inputs
+proved: Next refinement predicate is defined (line 15): verified for admitted inputs
+proved: closes reads, slices and calls are defined (line 17): verified for admitted inputs
+proved: closes callers pass a valid s (line 17): verified for admitted inputs
+proved: closes guard of row 1 is defined (line 18): verified for admitted inputs
+proved: closes every valid input hits a row (line 17): verified for admitted inputs
+proved: covers reads, slices and calls are defined (line 20): verified for admitted inputs
+proved: covers callers pass a valid s (line 20): verified for admitted inputs
+proved: covers guard of row 1 is defined (line 21): verified for admitted inputs
+proved: covers every valid input hits a row (line 20): verified for admitted inputs
+proved: open_at reads, slices and calls are defined (line 23): verified for admitted inputs
+proved: open_at callers pass a valid s (line 23): verified for admitted inputs
+proved: open_at match subject 1 is defined (line 24): verified for admitted inputs
+proved: open_at patterns of row 1 are defined (line 25): verified for admitted inputs
+proved: open_at patterns of row 2 are defined (line 26): verified for admitted inputs
+proved: open_at element satisfies its type (line 26): verified for admitted inputs
+proved: open_at element satisfies its type (line 26): verified for admitted inputs
+proved: open_at patterns of row 3 are defined (line 27): verified for admitted inputs
+proved: open_at every valid input hits a row (line 23): verified for admitted inputs
+proved: open_at rows 1 and 2 never both hit (line 26): verified for admitted inputs
+proved: open_at rows 1 and 3 never both hit (line 27): verified for admitted inputs
+proved: open_at rows 2 and 3 never both hit (line 27): verified for admitted inputs
+proved: broken_at reads, slices and calls are defined (line 29): verified for admitted inputs
+proved: broken_at callers pass a valid s (line 29): verified for admitted inputs
+proved: broken_at match subject 1 is defined (line 30): verified for admitted inputs
+proved: broken_at patterns of row 1 are defined (line 31): verified for admitted inputs
+proved: broken_at patterns of row 2 are defined (line 32): verified for admitted inputs
+proved: broken_at element satisfies its type (line 32): verified for admitted inputs
+proved: broken_at element satisfies its type (line 32): verified for admitted inputs
+proved: broken_at patterns of row 3 are defined (line 33): verified for admitted inputs
+proved: broken_at every valid input hits a row (line 29): verified for admitted inputs
+proved: broken_at rows 1 and 2 never both hit (line 32): verified for admitted inputs
+proved: broken_at rows 1 and 3 never both hit (line 33): verified for admitted inputs
+proved: broken_at rows 2 and 3 never both hit (line 33): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 36): verified for admitted inputs
+proved: main callers pass a valid environment (line 36): verified for admitted inputs
+proved: main callers pass a valid product (line 36): verified for admitted inputs
+proved: main ensures clause 1 (line 38): verified for admitted inputs
+proved: main ensures clause 2 (line 39): verified for admitted inputs
+proved: main ensures clause 3 (line 41): verified for admitted inputs
+proved: main ensures clause 4 (line 42): verified for admitted inputs
+proved: main value built here satisfies its type (line 42): verified for admitted inputs
+proved: main value built here satisfies its type (line 42): verified for admitted inputs
+proved: main ensures clause 5 (line 43): verified for admitted inputs
+proved: main guard of row 1 is defined (line 44): verified for admitted inputs
+proved: main every valid input hits a row (line 36): verified for admitted inputs
+proved: both reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: both match subject 1 is defined (line 47): verified for admitted inputs
+proved: both match subject 2 is defined (line 47): verified for admitted inputs
+proved: both patterns of row 1 are defined (line 48): verified for admitted inputs
+proved: both patterns of row 2 are defined (line 49): verified for admitted inputs
+proved: both patterns of row 3 are defined (line 50): verified for admitted inputs
+proved: both patterns of row 4 are defined (line 51): verified for admitted inputs
+proved: both patterns of row 5 are defined (line 52): verified for admitted inputs
+proved: both patterns of row 6 are defined (line 53): verified for admitted inputs
+proved: both patterns of row 7 are defined (line 54): verified for admitted inputs
+proved: both patterns of row 8 are defined (line 55): verified for admitted inputs
+proved: both patterns of row 9 are defined (line 56): verified for admitted inputs
+proved: both patterns of row 10 are defined (line 57): verified for admitted inputs
+proved: both patterns of row 11 are defined (line 58): verified for admitted inputs
+proved: both patterns of row 12 are defined (line 59): verified for admitted inputs
+proved: both patterns of row 13 are defined (line 60): verified for admitted inputs
+proved: both patterns of row 14 are defined (line 61): verified for admitted inputs
+proved: both patterns of row 15 are defined (line 62): verified for admitted inputs
+proved: both patterns of row 16 are defined (line 63): verified for admitted inputs
+proved: both patterns of row 17 are defined (line 64): verified for admitted inputs
+proved: both every valid input hits a row (line 46): verified for admitted inputs
+proved: both rows 1 and 2 never both hit (line 49): verified for admitted inputs
+proved: both rows 1 and 3 never both hit (line 50): verified for admitted inputs
+proved: both rows 2 and 3 never both hit (line 50): verified for admitted inputs
+proved: both rows 1 and 4 never both hit (line 51): verified for admitted inputs
+proved: both rows 2 and 4 never both hit (line 51): verified for admitted inputs
+proved: both rows 3 and 4 never both hit (line 51): verified for admitted inputs
+proved: both rows 1 and 5 never both hit (line 52): verified for admitted inputs
+proved: both rows 2 and 5 never both hit (line 52): verified for admitted inputs
+proved: both rows 3 and 5 never both hit (line 52): verified for admitted inputs
+proved: both rows 4 and 5 never both hit (line 52): verified for admitted inputs
+proved: both rows 1 and 6 never both hit (line 53): verified for admitted inputs
+proved: both rows 2 and 6 never both hit (line 53): verified for admitted inputs
+proved: both rows 3 and 6 never both hit (line 53): verified for admitted inputs
+proved: both rows 4 and 6 never both hit (line 53): verified for admitted inputs
+proved: both rows 5 and 6 never both hit (line 53): verified for admitted inputs
+proved: both rows 1 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 2 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 3 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 4 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 5 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 6 and 7 never both hit (line 54): verified for admitted inputs
+proved: both rows 1 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 2 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 3 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 4 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 5 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 6 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 7 and 8 never both hit (line 55): verified for admitted inputs
+proved: both rows 1 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 2 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 3 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 4 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 5 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 6 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 7 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 8 and 9 never both hit (line 56): verified for admitted inputs
+proved: both rows 1 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 2 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 3 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 4 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 5 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 6 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 7 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 8 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 9 and 10 never both hit (line 57): verified for admitted inputs
+proved: both rows 1 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 2 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 3 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 4 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 5 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 6 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 7 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 8 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 9 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 10 and 11 never both hit (line 58): verified for admitted inputs
+proved: both rows 1 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 2 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 3 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 4 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 5 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 6 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 7 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 8 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 9 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 10 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 11 and 12 never both hit (line 59): verified for admitted inputs
+proved: both rows 1 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 2 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 3 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 4 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 5 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 6 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 7 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 8 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 9 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 10 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 11 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 12 and 13 never both hit (line 60): verified for admitted inputs
+proved: both rows 1 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 2 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 3 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 4 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 5 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 6 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 7 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 8 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 9 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 10 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 11 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 12 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 13 and 14 never both hit (line 61): verified for admitted inputs
+proved: both rows 1 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 2 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 3 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 4 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 5 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 6 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 7 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 8 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 9 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 10 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 11 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 12 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 13 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 14 and 15 never both hit (line 62): verified for admitted inputs
+proved: both rows 1 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 2 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 3 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 4 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 5 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 6 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 7 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 8 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 9 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 10 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 11 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 12 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 13 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 14 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 15 and 16 never both hit (line 63): verified for admitted inputs
+proved: both rows 1 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 2 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 3 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 4 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 5 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 6 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 7 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 8 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 9 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 10 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 11 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 12 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 13 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 14 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 15 and 17 never both hit (line 64): verified for admitted inputs
+proved: both rows 16 and 17 never both hit (line 64): verified for admitted inputs
+proved: any_order reads, slices and calls are defined (line 67): verified for admitted inputs
+proved: any_order ensures clause 1 (line 68): verified for admitted inputs
+proved: any_order guard of row 1 is defined (line 69): verified for admitted inputs
+proved: any_order every valid input hits a row (line 67): verified for admitted inputs
+proved: answer reads, slices and calls are defined (line 71): verified for admitted inputs
+proved: answer callers pass a valid s (line 71): verified for admitted inputs
+proved: answer ensures clause 1 (line 72): verified for admitted inputs
+proved: answer value built here satisfies its type (line 72): verified for admitted inputs
+proved: answer ensures clause 2 (line 73): verified for admitted inputs
+proved: answer ensures clause 3 (line 74): verified for admitted inputs
+proved: answer match subject 1 is defined (line 75): verified for admitted inputs
+proved: answer patterns of row 1 are defined (line 76): verified for admitted inputs
+proved: answer patterns of row 2 are defined (line 77): verified for admitted inputs
+proved: answer patterns of row 3 are defined (line 78): verified for admitted inputs
+proved: answer element satisfies its type (line 79): verified for admitted inputs
+proved: answer element satisfies its type (line 79): verified for admitted inputs
+proved: answer guard of row 1 in the body at line 79 is defined (line 79): verified for admitted inputs
+proved: answer element satisfies its type (line 80): verified for admitted inputs
+proved: answer element satisfies its type (line 80): verified for admitted inputs
+proved: answer guard of row 2 in the body at line 79 is defined (line 80): verified for admitted inputs
+proved: answer match subject 1 in the body at line 81 is defined (line 81): verified for admitted inputs
+proved: answer match subject 2 in the body at line 81 is defined (line 81): verified for admitted inputs
+proved: answer patterns of row 1 in the body at line 81 are defined (line 82): verified for admitted inputs
+proved: answer patterns of row 2 in the body at line 81 are defined (line 83): verified for admitted inputs
+proved: answer patterns of row 3 in the body at line 81 are defined (line 84): verified for admitted inputs
+proved: answer guard of row 1 in the body at line 85 is defined (line 85): verified for admitted inputs
+proved: answer guard of row 2 in the body at line 85 is defined (line 86): verified for admitted inputs
+proved: answer every valid input hits a row in the body at line 85 (line 85): verified for admitted inputs
+proved: answer rows 1 and 2 in the body at line 85 never both hit (line 86): verified for admitted inputs
+proved: answer every valid input hits a row in the body at line 81 (line 81): verified for admitted inputs
+proved: answer rows 1 and 2 in the body at line 81 never both hit (line 83): verified for admitted inputs
+proved: answer rows 1 and 3 in the body at line 81 never both hit (line 84): verified for admitted inputs
+proved: answer rows 2 and 3 in the body at line 81 never both hit (line 84): verified for admitted inputs
+proved: answer every valid input hits a row in the body at line 79 (line 79): verified for admitted inputs
+proved: answer rows 1 and 2 in the body at line 79 never both hit (line 80): verified for admitted inputs
+proved: answer every valid input hits a row (line 71): verified for admitted inputs
+proved: answer rows 1 and 2 never both hit (line 77): verified for admitted inputs
+proved: answer rows 1 and 3 never both hit (line 78): verified for admitted inputs
+proved: answer rows 2 and 3 never both hit (line 78): verified for admitted inputs
+proved: latest termination (line 89): verified for admitted inputs
+proved: latest reads, slices and calls are defined (line 89): verified for admitted inputs
+proved: latest callers pass a valid spans (line 89): verified for admitted inputs
+proved: latest ensures clause 1 (line 90): verified for admitted inputs
+proved: latest element satisfies its type (line 90): verified for admitted inputs
+proved: latest element satisfies its type (line 90): verified for admitted inputs
+proved: latest ensures clause 2 (line 91): verified for admitted inputs
+proved: latest element satisfies its type (line 91): verified for admitted inputs
+proved: latest element satisfies its type (line 91): verified for admitted inputs
+proved: latest element satisfies its type (line 91): verified for admitted inputs
+proved: latest element satisfies its type (line 91): verified for admitted inputs
+proved: latest guard of row 1 is defined (line 92): verified for admitted inputs
+proved: latest guard of row 2 is defined (line 93): verified for admitted inputs
+proved: latest match subject 1 in the body at line 94 is defined (line 94): verified for admitted inputs
+proved: latest patterns of row 1 in the body at line 94 are defined (line 95): verified for admitted inputs
+proved: latest guard of row 1 in the body at line 96 is defined (line 96): verified for admitted inputs
+proved: latest guard of row 2 in the body at line 96 is defined (line 97): verified for admitted inputs
+proved: latest every valid input hits a row in the body at line 96 (line 96): verified for admitted inputs
+proved: latest rows 1 and 2 in the body at line 96 never both hit (line 97): verified for admitted inputs
+proved: latest patterns of row 2 in the body at line 94 are defined (line 98): verified for admitted inputs
+proved: latest guard of row 1 in the body at line 99 is defined (line 99): verified for admitted inputs
+proved: latest guard of row 2 in the body at line 99 is defined (line 100): verified for admitted inputs
+proved: latest every valid input hits a row in the body at line 99 (line 99): verified for admitted inputs
+proved: latest rows 1 and 2 in the body at line 99 never both hit (line 100): verified for admitted inputs
+proved: latest every valid input hits a row in the body at line 94 (line 94): verified for admitted inputs
+proved: latest rows 1 and 2 in the body at line 94 never both hit (line 98): verified for admitted inputs
+proved: latest first element of spans is valid (checked hint) (line 89): verified for admitted inputs
+proved: latest every valid input hits a row (line 89): verified for admitted inputs
+proved: latest rows 1 and 2 never both hit (line 93): verified for admitted inputs
+proved: latest head and tail decomposition of spans (checked hint) (line 89): verified for admitted inputs
+proved: next termination (line 103): verified for admitted inputs
+proved: next reads, slices and calls are defined (line 103): verified for admitted inputs
+proved: next callers pass a valid spans (line 103): verified for admitted inputs
+proved: next result satisfies the return type (line 103): verified for admitted inputs
+proved: next ensures clause 1 (line 104): verified for admitted inputs
+proved: next value built here satisfies its type (line 104): verified for admitted inputs
+proved: next element satisfies its type (line 104): verified for admitted inputs
+proved: next ensures clause 2 (line 105): verified for admitted inputs
+proved: next element satisfies its type (line 105): verified for admitted inputs
+proved: next value built here satisfies its type (line 105): verified for admitted inputs
+proved: next element satisfies its type (line 105): verified for admitted inputs
+proved: next element satisfies its type (line 105): verified for admitted inputs
+proved: next value built here satisfies its type (line 105): verified for admitted inputs
+proved: next element satisfies its type (line 105): verified for admitted inputs
+proved: next guard of row 1 is defined (line 106): verified for admitted inputs
+proved: next value built here satisfies its type (line 106): verified for admitted inputs
+proved: next guard of row 2 is defined (line 107): verified for admitted inputs
+proved: next match subject 1 in the body at line 108 is defined (line 108): verified for admitted inputs
+proved: next patterns of row 1 in the body at line 108 are defined (line 109): verified for admitted inputs
+proved: next guard of row 1 in the body at line 110 is defined (line 110): verified for admitted inputs
+proved: next value built here satisfies its type (line 110): verified for admitted inputs
+proved: next guard of row 2 in the body at line 110 is defined (line 111): verified for admitted inputs
+proved: next value built here satisfies its type (line 111): verified for admitted inputs
+proved: next every valid input hits a row in the body at line 110 (line 110): verified for admitted inputs
+proved: next rows 1 and 2 in the body at line 110 never both hit (line 111): verified for admitted inputs
+proved: next patterns of row 2 in the body at line 108 are defined (line 112): verified for admitted inputs
+proved: next guard of row 1 in the body at line 113 is defined (line 113): verified for admitted inputs
+proved: next value built here satisfies its type (line 113): verified for admitted inputs
+proved: next guard of row 2 in the body at line 113 is defined (line 114): verified for admitted inputs
+proved: next value built here satisfies its type (line 114): verified for admitted inputs
+proved: next every valid input hits a row in the body at line 113 (line 113): verified for admitted inputs
+proved: next rows 1 and 2 in the body at line 113 never both hit (line 114): verified for admitted inputs
+proved: next every valid input hits a row in the body at line 108 (line 108): verified for admitted inputs
+proved: next rows 1 and 2 in the body at line 108 never both hit (line 112): verified for admitted inputs
+proved: next first element of spans is valid (checked hint) (line 103): verified for admitted inputs
+proved: next every valid input hits a row (line 103): verified for admitted inputs
+proved: next rows 1 and 2 never both hit (line 107): verified for admitted inputs
+proved: next head and tail decomposition of spans (checked hint) (line 103): verified for admitted inputs
+proved: stays_open reads, slices and calls are defined (line 117): verified for admitted inputs
+proved: stays_open callers pass a valid environment (line 117): verified for admitted inputs
+proved: stays_open callers pass a valid product (line 117): verified for admitted inputs
+proved: stays_open callers establish requires clause 1 (line 118): verified for admitted inputs
+proved: stays_open callers establish requires clause 2 (line 119): verified for admitted inputs
+proved: stays_open callers establish requires clause 3 (line 120): verified for admitted inputs
+proved: stays_open ensures clause 1 (line 121): verified for admitted inputs
+proved: stays_open guard of row 1 is defined (line 122): verified for admitted inputs
+proved: stays_open every valid input hits a row (line 117): verified for admitted inputs
+proved: before reads, slices and calls are defined (line 124): verified for admitted inputs
+proved: before match subject 1 is defined (line 125): verified for admitted inputs
+proved: before patterns of row 1 are defined (line 126): verified for admitted inputs
+proved: before patterns of row 2 are defined (line 127): verified for admitted inputs
+proved: before patterns of row 3 are defined (line 128): verified for admitted inputs
+proved: before patterns of row 4 are defined (line 129): verified for admitted inputs
+proved: before patterns of row 5 are defined (line 130): verified for admitted inputs
+proved: before every valid input hits a row (line 124): verified for admitted inputs
+proved: before rows 1 and 2 never both hit (line 127): verified for admitted inputs
+proved: before rows 1 and 3 never both hit (line 128): verified for admitted inputs
+proved: before rows 2 and 3 never both hit (line 128): verified for admitted inputs
+proved: before rows 1 and 4 never both hit (line 129): verified for admitted inputs
+proved: before rows 2 and 4 never both hit (line 129): verified for admitted inputs
+proved: before rows 3 and 4 never both hit (line 129): verified for admitted inputs
+proved: before rows 1 and 5 never both hit (line 130): verified for admitted inputs
+proved: before rows 2 and 5 never both hit (line 130): verified for admitted inputs
+proved: before rows 3 and 5 never both hit (line 130): verified for admitted inputs
+proved: before rows 4 and 5 never both hit (line 130): verified for admitted inputs
+proved: nothing_missed reads, slices and calls are defined (line 133): verified for admitted inputs
+proved: nothing_missed callers pass a valid environment (line 133): verified for admitted inputs
+proved: nothing_missed callers pass a valid product (line 133): verified for admitted inputs
+proved: nothing_missed callers establish requires clause 1 (line 134): verified for admitted inputs
+proved: nothing_missed callers establish requires clause 2 (line 135): verified for admitted inputs
+proved: nothing_missed callers establish requires clause 3 (line 136): verified for admitted inputs
+proved: nothing_missed ensures clause 1 (line 137): verified for admitted inputs
+proved: nothing_missed guard of row 1 is defined (line 138): verified for admitted inputs
+proved: nothing_missed every valid input hits a row (line 133): verified for admitted inputs
+checked: witness closes: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness covers: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness open_at: 150 tried, 150 admitted. 150 admitted inputs passed out of 150 generated
+checked: witness broken_at: 150 tried, 150 admitted. 150 admitted inputs passed out of 150 generated
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness both: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness any_order: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness answer: 150 tried, 150 admitted. 150 admitted inputs passed out of 150 generated
+checked: witness latest: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness next: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness stays_open: 500 tried, 32 admitted. 32 admitted inputs passed out of 500 generated
+checked: witness before: 230 tried, 230 admitted. 230 admitted inputs passed out of 230 generated
+checked: witness nothing_missed: 500 tried, 83 admitted. 83 admitted inputs passed out of 500 generated

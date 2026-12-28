@@ -1,0 +1,3 @@
+run
+examples/sort.rule
+[3, -1, 3, 0]

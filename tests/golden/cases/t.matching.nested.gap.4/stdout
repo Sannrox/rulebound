@@ -1,0 +1,2 @@
+checked: examples: 3 passed
+counterexample: cases main: 5 tried, 5 admitted. failure replayed at line 2 [definition]: main(1, 1): no row matches in the body at line 8, row 1: `balance > amount` with balance = 1, amount = 1, row 2: `balance < amount` with balance = 1, amount = 1

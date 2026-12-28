@@ -1,0 +1,4 @@
+test
+examples/real/wrong/lease_stale_write.rule
+--bound
+2000

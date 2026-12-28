@@ -1,0 +1,3 @@
+run
+examples/stress/shift_rest.rule
+[Shift { worker = 1, start = 20, finish = 28 }, Shift { worker = 1, start = 0, finish = 8 }]

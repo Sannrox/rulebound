@@ -1,0 +1,96 @@
+checked: examples: 7 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Floor refinement predicate is defined (line 4): verified for admitted inputs
+proved: Car refinement predicate is defined (line 6): verified for admitted inputs
+proved: Next refinement predicate is defined (line 7): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 9): verified for admitted inputs
+proved: main callers pass a valid car (line 9): verified for admitted inputs
+proved: main callers pass a valid calls (line 9): verified for admitted inputs
+proved: main result satisfies the return type (line 9): verified for admitted inputs
+proved: main ensures clause 1 (line 10): verified for admitted inputs
+proved: main value built here satisfies its type (line 10): verified for admitted inputs
+proved: main ensures clause 2 (line 11): verified for admitted inputs
+proved: main guard of row 1 is defined (line 12): verified for admitted inputs
+proved: main value built here satisfies its type (line 12): verified for admitted inputs
+proved: main guard of row 2 is defined (line 13): verified for admitted inputs
+proved: main value built here satisfies its type (line 13): verified for admitted inputs
+proved: main guard of row 3 is defined (line 14): verified for admitted inputs
+proved: main value built here satisfies its type (line 14): verified for admitted inputs
+proved: main first element of calls is valid (checked hint) (line 9): verified for admitted inputs
+proved: main every valid input hits a row (line 9): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 13): verified for admitted inputs
+proved: main rows 1 and 3 never both hit (line 14): verified for admitted inputs
+proved: main rows 2 and 3 never both hit (line 14): verified for admitted inputs
+proved: keeps reads, slices and calls are defined (line 18): verified for admitted inputs
+proved: keeps callers pass a valid car (line 18): verified for admitted inputs
+proved: keeps callers pass a valid calls (line 18): verified for admitted inputs
+proved: keeps callers pass a valid n (line 18): verified for admitted inputs
+proved: keeps match subject 1 is defined (line 19): verified for admitted inputs
+proved: keeps patterns of row 1 are defined (line 20): verified for admitted inputs
+proved: keeps patterns of row 2 are defined (line 21): verified for admitted inputs
+proved: keeps first element of calls is valid (checked hint) (line 18): verified for admitted inputs
+proved: keeps every valid input hits a row (line 18): verified for admitted inputs
+proved: keeps rows 1 and 2 never both hit (line 21): verified for admitted inputs
+proved: flip reads, slices and calls are defined (line 24): verified for admitted inputs
+proved: flip match subject 1 is defined (line 25): verified for admitted inputs
+proved: flip patterns of row 1 are defined (line 26): verified for admitted inputs
+proved: flip patterns of row 2 are defined (line 27): verified for admitted inputs
+proved: flip every valid input hits a row (line 24): verified for admitted inputs
+proved: flip rows 1 and 2 never both hit (line 27): verified for admitted inputs
+proved: ahead reads, slices and calls are defined (line 29): verified for admitted inputs
+proved: ahead match subject 1 is defined (line 30): verified for admitted inputs
+proved: ahead patterns of row 1 are defined (line 31): verified for admitted inputs
+proved: ahead patterns of row 2 are defined (line 32): verified for admitted inputs
+proved: ahead every valid input hits a row (line 29): verified for admitted inputs
+proved: ahead rows 1 and 2 never both hit (line 32): verified for admitted inputs
+proved: any_ahead reads, slices and calls are defined (line 34): verified for admitted inputs
+proved: any_ahead callers pass a valid calls (line 34): verified for admitted inputs
+proved: any_ahead guard of row 1 is defined (line 35): verified for admitted inputs
+proved: any_ahead element satisfies its type (line 35): verified for admitted inputs
+proved: any_ahead element satisfies its type (line 35): verified for admitted inputs
+proved: any_ahead first element of calls is valid (checked hint) (line 34): verified for admitted inputs
+proved: any_ahead every valid input hits a row (line 34): verified for admitted inputs
+proved: no_closer reads, slices and calls are defined (line 38): verified for admitted inputs
+proved: no_closer callers pass a valid calls (line 38): verified for admitted inputs
+proved: no_closer guard of row 1 is defined (line 39): verified for admitted inputs
+proved: no_closer element satisfies its type (line 39): verified for admitted inputs
+proved: no_closer first element of calls is valid (checked hint) (line 38): verified for admitted inputs
+proved: no_closer every valid input hits a row (line 38): verified for admitted inputs
+proved: nearest termination (line 41): verified for admitted inputs
+proved: nearest reads, slices and calls are defined (line 41): verified for admitted inputs
+proved: nearest callers pass a valid calls (line 41): verified for admitted inputs
+proved: nearest callers establish requires clause 1 (line 42): verified for admitted inputs
+proved: nearest result satisfies the return type (line 41): verified for admitted inputs
+proved: nearest ensures clause 1 (line 43): verified for admitted inputs
+proved: nearest ensures clause 2 (line 44): verified for admitted inputs
+proved: nearest ensures clause 3 (line 45): verified for admitted inputs
+proved: nearest guard of row 1 is defined (line 46): verified for admitted inputs
+proved: nearest guard of row 2 is defined (line 47): verified for admitted inputs
+proved: nearest guard of row 3 is defined (line 48): verified for admitted inputs
+proved: nearest guard of row 4 is defined (line 49): verified for admitted inputs
+proved: nearest first element of calls is valid (checked hint) (line 41): verified for admitted inputs
+proved: nearest every valid input hits a row (line 41): verified for admitted inputs
+proved: nearest rows 1 and 2 never both hit (line 47): verified for admitted inputs
+proved: nearest rows 1 and 3 never both hit (line 48): verified for admitted inputs
+proved: nearest rows 2 and 3 never both hit (line 48): verified for admitted inputs
+proved: nearest rows 1 and 4 never both hit (line 49): verified for admitted inputs
+proved: nearest rows 2 and 4 never both hit (line 49): verified for admitted inputs
+proved: nearest rows 3 and 4 never both hit (line 49): verified for admitted inputs
+proved: nearest head and tail decomposition of calls (checked hint) (line 41): verified for admitted inputs
+proved: closer reads, slices and calls are defined (line 51): verified for admitted inputs
+proved: closer callers pass a valid a (line 51): verified for admitted inputs
+proved: closer callers pass a valid b (line 51): verified for admitted inputs
+proved: closer result satisfies the return type (line 51): verified for admitted inputs
+proved: closer match subject 1 is defined (line 52): verified for admitted inputs
+proved: closer patterns of row 1 are defined (line 53): verified for admitted inputs
+proved: closer patterns of row 2 are defined (line 54): verified for admitted inputs
+proved: closer every valid input hits a row (line 51): verified for admitted inputs
+proved: closer rows 1 and 2 never both hit (line 54): verified for admitted inputs
+checked: witness main: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness keeps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness flip: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: witness ahead: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: witness any_ahead: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness no_closer: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness nearest: 500 tried, 337 admitted. 337 admitted inputs passed out of 500 generated
+checked: witness closer: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated

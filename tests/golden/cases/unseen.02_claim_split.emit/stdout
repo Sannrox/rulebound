@@ -1,0 +1,102 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Plan = C_Plan(d_deductible: int, d_coinsurance: int, d_out_max: int)
+datatype T_Year = C_Year(d_met: int, d_spent: int)
+datatype T_Split = C_Split(d_member: int, d_insurer: int, d_year: T_Year)
+/*@Cents*/ /*#1*/ ghost predicate V_Cents(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Percent*/ /*#2*/ ghost predicate V_Percent(v_self: int)
+{
+  ((0 <= v_self) && (v_self <= 100))
+}
+/*@Plan*/ /*#3*/ ghost predicate V_Plan(v: T_Plan)
+{
+  V_Cents(v.d_deductible) && V_Percent(v.d_coinsurance) && V_Cents(v.d_out_max)
+}
+/*@Year*/ /*#4*/ ghost predicate V_Year(v: T_Year)
+{
+  V_Cents(v.d_met) && V_Cents(v.d_spent)
+}
+/*@Split*/ /*#5*/ ghost predicate V_Split(v: T_Split)
+{
+  V_Cents(v.d_member) && V_Cents(v.d_insurer) && V_Year(v.d_year)
+}
+/*@sound*/ /*#6*/  ghost function f_sound(v_plan: T_Plan, v_year: T_Year): (v_result: bool)
+  /*#7*/ requires V_Plan(v_plan)
+  /*#8*/ requires V_Year(v_year)
+{
+  var g0 := true; /*#9*/
+  assert g0; /*#10*/
+  (((((v_plan.d_deductible <= v_plan.d_out_max) && (v_year.d_met <= v_plan.d_deductible)) && (v_year.d_met <= v_year.d_spent)) && (v_year.d_spent <= v_plan.d_out_max)) && ((v_year.d_met < v_plan.d_deductible) ==> (v_year.d_spent == v_year.d_met)))
+}
+/*@open_deductible*/ /*#11*/  ghost function f_open_deductible(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#12*/ requires V_Plan(v_plan)
+  /*#13*/ requires V_Year(v_year)
+  /*#14*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  (if (v_bill <= (v_plan.d_deductible - v_year.d_met)) then v_bill else (v_plan.d_deductible - v_year.d_met))
+}
+/*@owed*/ /*#17*/  ghost function f_owed(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#18*/ requires V_Plan(v_plan)
+  /*#19*/ requires V_Year(v_year)
+  /*#20*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#21*/
+  assert g0; /*#22*/
+  (f_open_deductible(v_plan, v_year, v_bill) + (((v_bill - f_open_deductible(v_plan, v_year, v_bill)) * v_plan.d_coinsurance) / 100))
+}
+/*@member_share*/ /*#23*/  ghost function f_member_share(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: int)
+  /*#24*/ requires V_Plan(v_plan)
+  /*#25*/ requires V_Year(v_year)
+  /*#26*/ requires V_Cents(v_bill)
+{
+  var g0 := true; /*#27*/
+  assert g0; /*#28*/
+  (if (f_owed(v_plan, v_year, v_bill) <= (v_plan.d_out_max - v_year.d_spent)) then f_owed(v_plan, v_year, v_bill) else (v_plan.d_out_max - v_year.d_spent))
+}
+/*@main*/ /*#29*/  ghost function f_main(v_plan: T_Plan, v_year: T_Year, v_bill: int): (v_result: T_Split)
+  /*#30*/ requires V_Plan(v_plan)
+  /*#31*/ requires V_Year(v_year)
+  /*#32*/ requires V_Cents(v_bill)
+  /*#33*/ requires f_sound(v_plan, v_year)
+  /*#34*/ ensures V_Split(v_result)
+  /*#35*/ ensures ((v_result.d_member + v_result.d_insurer) == v_bill)
+  /*#36*/ ensures (v_result.d_member == f_member_share(v_plan, v_year, v_bill))
+  /*#37*/ ensures (v_result.d_year.d_spent == (v_year.d_spent + v_result.d_member))
+  /*#38*/ ensures f_sound(v_plan, v_result.d_year)
+  /*#39*/ ensures ((v_result.d_insurer > 0) ==> (v_result.d_year.d_met == v_plan.d_deductible))
+{
+  var g0 := true; /*#40*/
+  assert g0; /*#43*/
+  (var c2 := C_Split(f_member_share(v_plan, v_year, v_bill), (v_bill - f_member_share(v_plan, v_year, v_bill)), (var c1 := C_Year((v_year.d_met + f_open_deductible(v_plan, v_year, v_bill)), (v_year.d_spent + f_member_share(v_plan, v_year, v_bill))); assert V_Year(c1); /*#41*/ c1)); assert V_Split(c2); /*#42*/ c2)
+}
+/*@dearer_not_cheaper*/ /*#44*/  ghost function f_dearer_not_cheaper(v_plan: T_Plan, v_year: T_Year, v_small: int, v_large: int): (v_result: bool)
+  /*#45*/ requires V_Plan(v_plan)
+  /*#46*/ requires V_Year(v_year)
+  /*#47*/ requires V_Cents(v_small)
+  /*#48*/ requires V_Cents(v_large)
+  /*#49*/ requires f_sound(v_plan, v_year)
+  /*#50*/ requires (v_small <= v_large)
+  /*#51*/ ensures v_result
+{
+  var g0 := f_percent_grows(v_plan.d_coinsurance, (v_small - f_open_deductible(v_plan, v_year, v_small)), (v_large - f_open_deductible(v_plan, v_year, v_large))); /*#52*/
+  assert g0; /*#53*/
+  (f_main(v_plan, v_year, v_small).d_member <= f_main(v_plan, v_year, v_large).d_member)
+}
+/*@percent_grows*/ /*#54*/  ghost function f_percent_grows(v_p: int, v_a: int, v_b: int): (v_result: bool)
+  /*#55*/ requires V_Percent(v_p)
+  /*#56*/ requires (v_a <= v_b)
+  /*#57*/ ensures v_result
+{
+  var g0 := true; /*#58*/
+  assert g0; /*#59*/
+  (((v_a * v_p) <= (v_b * v_p)) && (((v_a * v_p) / 100) <= ((v_b * v_p) / 100)))
+}

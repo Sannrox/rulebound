@@ -1,0 +1,6 @@
+fn main(a: Int, b: Int) -> Int
+  when a > 0
+      and b > 0 =>
+    when a >= b => a - b
+    when a < b => b - a
+  when a <= 0 or b <= 0 => 0

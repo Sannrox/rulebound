@@ -1,0 +1,5 @@
+run
+examples/stress/token_bucket.rule
+Bucket { tokens = 1, cap = 5, last = 7 }
+8
+4

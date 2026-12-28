@@ -1,0 +1,3 @@
+fn main(xs: List<Int>) -> Int
+  when len(xs) == 0 => -1
+  when len(xs) > 0 => xs[0]

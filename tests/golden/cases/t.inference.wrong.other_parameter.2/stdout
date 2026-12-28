@@ -1,0 +1,20 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: walk termination (line 8)
+unresolved: pick reads, slices and calls are defined (line 3): `fn pick(a: List<Int>, b: List<Int>) -> List<Int>`: the program is not proved. Failed: walk termination (line 8)
+unresolved: pick callers establish requires clause 1 (line 4): `requires len(a) > 0`: the program is not proved. Failed: walk termination (line 8)
+unresolved: pick ensures clause 1 (line 5): `ensures len(result) == len(a) - 1`: the program is not proved. Failed: walk termination (line 8)
+unresolved: pick guard of row 1 is defined (line 6): `when true => a[1:]`: the program is not proved. Failed: walk termination (line 8)
+unresolved: pick every valid input hits a row (line 3): `fn pick(a: List<Int>, b: List<Int>) -> List<Int>`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk termination (line 8): `fn walk(xs: List<Int>, ys: List<Int>) -> Int`: termination is not shown. No measure was found
+unresolved: walk reads, slices and calls are defined (line 8): `fn walk(xs: List<Int>, ys: List<Int>) -> Int`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk callers establish requires clause 1 (line 9): `requires len(ys) > 1`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk guard of row 1 is defined (line 10): `when len(xs) == 0 => 0`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk guard of row 2 is defined (line 11): `when len(xs) > 0 => 1 + walk(pick(ys, xs), ys)`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk every valid input hits a row (line 8): `fn walk(xs: List<Int>, ys: List<Int>) -> Int`: the program is not proved. Failed: walk termination (line 8)
+unresolved: walk rows 1 and 2 never both hit (line 11): `when len(xs) > 0 => 1 + walk(pick(ys, xs), ys)`: the program is not proved. Failed: walk termination (line 8)
+unresolved: main reads, slices and calls are defined (line 13): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: walk termination (line 8)
+unresolved: main guard of row 1 is defined (line 14): `when true => walk(xs, [1, 2])`: the program is not proved. Failed: walk termination (line 8)
+unresolved: main every valid input hits a row (line 13): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: walk termination (line 8)
+checked: witness pick: 500 tried, 470 admitted. 470 admitted inputs passed out of 500 generated
+counterexample: witness walk: 8 tried, 3 admitted. failure replayed at line 8 [cycle]: walk([0], [0, 0]): calls walk([0], [0, 0]) again while that call is still active
+counterexample: witness main: 2 tried, 2 admitted. failure replayed at line 8 [cycle]: walk([2], [1, 2]): calls walk([2], [1, 2]) again while that call is still active, called from walk([0], [1, 2]) at line 11, main([0]) at line 14

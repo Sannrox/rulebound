@@ -1,0 +1,9 @@
+// A quotient and a remainder of long numbers cost steps as a product does.
+fn power(n: Int) -> Int
+  requires n >= 0
+  when n == 0 => 3
+  when n > 0 => power(n - 1) * power(n - 1)
+
+fn main(n: Int) -> List<Int>
+  requires n >= 1
+  when true => [power(n) / power(n - 1) - power(n - 1), power(n) % power(n - 1)]

@@ -1,0 +1,11 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: Items refinement predicate is defined (line 2): `type Items = Int where self >= 0`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: Packing refinement predicate is defined (line 3): `type Packing = { per_crate: Items, crates: Int }`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: main reads, slices and calls are defined (line 5): `fn main(n: Items, crates: Int) -> Packing`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: main callers pass a valid n (line 5): `fn main(n: Items, crates: Int) -> Packing`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: main result satisfies the return type (line 5): `fn main(n: Items, crates: Int) -> Packing`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: main guard of row 1 is defined (line 6): `when true => Packing { per_crate = n / crates, crates = crates }`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+unresolved: main value built here satisfies its type (line 6): `when true => Packing { per_crate = n / crates, crates = crates }`: divisor might not be positive
+unresolved: main every valid input hits a row (line 5): `fn main(n: Items, crates: Int) -> Packing`: the program is not proved. Failed: main value built here satisfies its type (line 6)
+counterexample: witness main: 1 tried, 1 admitted. failure replayed at line 6 [bounds]: main(0, 0): divisor 0 is not positive at `n / crates` with n = 0, crates = 0

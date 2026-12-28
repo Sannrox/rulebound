@@ -1,0 +1,75 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Raw = C_Raw(d_next: int, d_held: seq<int>)
+/*@Window*/ /*#1*/ ghost predicate V_Window(v_self: T_Raw)
+{
+  f_sound(v_self)
+}
+/*@unique*/ /*#2*/  ghost function f_unique(v_xs: seq<int>): (v_result: bool)
+{
+  var g0 := true; /*#3*/
+  assert g0; /*#4*/
+  (forall v_i: int :: 0 <= v_i < |v_xs| ==> (v_xs[v_i] !in v_xs[(v_i + 1)..]))
+}
+/*@sound*/ /*#5*/  ghost function f_sound(v_w: T_Raw): (v_result: bool)
+{
+  var g0 := true; /*#6*/
+  assert g0; /*#7*/
+  (f_unique(v_w.d_held) && (var list1 := v_w.d_held; forall k2: int :: 0 <= k2 < |list1| ==> (list1[k2] > v_w.d_next)))
+}
+/*@remove*/ /*#9*/  ghost function f_remove(v_xs: seq<int>, v_x: int): (v_result: seq<int>)
+  /*#10*/ requires (v_x in v_xs)
+  /*#11*/ ensures (|v_result| == (|v_xs| - 1))
+  /*#12*/ ensures (multiset((v_result + [v_x])) == multiset(v_xs))
+  /*#13*/ ensures (f_unique(v_xs) ==> f_unique(v_result))
+  /*#14*/ ensures (f_unique(v_xs) ==> (!((exists k3: int :: 0 <= k3 < |v_result| && ((v_result[k3] !in v_xs) || (v_result[k3] == v_x))) || (exists v_y: int :: v_y in v_result && ((v_y !in v_xs) || (v_y == v_x))))))
+  /*#15*/ ensures (f_unique(v_xs) ==> (forall k4: int :: 0 <= k4 < |v_xs| ==> ((v_xs[k4] == v_x) || (v_xs[k4] in v_result))))
+  /*#8*/ decreases |v_xs|
+{
+  var g0 := (v_xs[0] == v_x); /*#16*/
+  var g1 := (v_xs[0] != v_x); /*#17*/
+  assert g0 || g1; /*#18*/
+  assert !(g0 && g1); /*#19*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#20*/
+  if g0 then v_xs[1..] else
+  ([v_xs[0]] + f_remove(v_xs[1..], v_x))
+}
+/*@main*/ /*#21*/  ghost function f_main(v_w: T_Raw, v_seq: int): (v_result: T_Raw)
+  /*#22*/ requires V_Window(v_w)
+  /*#23*/ ensures V_Window(v_result)
+  /*#24*/ ensures (v_result.d_next >= v_w.d_next)
+  /*#25*/ ensures (((v_seq < v_w.d_next) || (v_seq in v_w.d_held)) ==> (v_result == v_w))
+  /*#26*/ ensures (forall v_s: int :: v_w.d_next <= v_s < v_result.d_next ==> (v_s in (v_w.d_held + [v_seq])))
+  /*#27*/ ensures (v_result.d_next !in (v_w.d_held + [v_seq]))
+  /*#28*/ ensures (var list5 := (v_w.d_held + [v_seq]); forall k6: int :: 0 <= k6 < |list5| ==> ((list5[k6] < v_result.d_next) || (list5[k6] in v_result.d_held)))
+  /*#29*/ ensures (var list7 := v_result.d_held; forall k8: int :: 0 <= k8 < |list7| ==> (list7[k8] in (v_w.d_held + [v_seq])))
+{
+  var g0 := ((v_seq < v_w.d_next) || (v_seq in v_w.d_held)); /*#30*/
+  var g1 := ((v_seq >= v_w.d_next) && (v_seq !in v_w.d_held)); /*#31*/
+  assert g0 || g1; /*#32*/
+  assert !(g0 && g1); /*#33*/
+  if g0 then v_w else
+  f_drain(v_w.d_next, (v_w.d_held + [v_seq]))
+}
+/*@drain*/ /*#35*/  ghost function f_drain(v_next: int, v_held: seq<int>): (v_result: T_Raw)
+  /*#36*/ requires f_unique(v_held)
+  /*#37*/ requires (forall k9: int :: 0 <= k9 < |v_held| ==> (v_held[k9] > (v_next - 1)))
+  /*#38*/ ensures V_Window(v_result)
+  /*#39*/ ensures (v_result.d_next >= v_next)
+  /*#40*/ ensures (forall v_s: int :: v_next <= v_s < v_result.d_next ==> (v_s in v_held))
+  /*#41*/ ensures (v_result.d_next !in v_held)
+  /*#42*/ ensures (forall k10: int :: 0 <= k10 < |v_held| ==> ((v_held[k10] < v_result.d_next) || (v_held[k10] in v_result.d_held)))
+  /*#43*/ ensures (var list11 := v_result.d_held; forall k12: int :: 0 <= k12 < |list11| ==> (list11[k12] in v_held))
+  /*#34*/ decreases |v_held|
+{
+  var g0 := (v_next in v_held); /*#44*/
+  var g1 := (v_next !in v_held); /*#45*/
+  assert g0 || g1; /*#46*/
+  assert !(g0 && g1); /*#47*/
+  if g0 then f_drain((v_next + 1), f_remove(v_held, v_next)) else
+  C_Raw(v_next, v_held)
+}

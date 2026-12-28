@@ -1,0 +1,5 @@
+// The left side of and protects the division to its right. A sibling guard does not.
+fn main(a: Int, b: Int) -> Int
+  when b > 0 and a / b > 1 => 2
+  when b > 0 and a / b <= 1 => 1
+  when b <= 0 => 0

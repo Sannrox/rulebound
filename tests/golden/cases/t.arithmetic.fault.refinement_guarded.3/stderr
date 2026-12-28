@@ -1,0 +1,1 @@
+<stdin>:5:9: run refinement: main(Ratio { num = 7, den = 3 }): argument r = Ratio { num = 7, den = 3 } violates Whole where `self.den > 0 and self.num % self.den == 0` at `self.num % self.den == 0` with self.num % self.den = 1, self = Ratio { num = 7, den = 3 }

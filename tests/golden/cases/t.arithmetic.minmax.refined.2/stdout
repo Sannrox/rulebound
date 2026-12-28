@@ -1,0 +1,3 @@
+checked: examples: 0 passed
+checked: cases main: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+counterexample: cases above: 16 tried, 16 admitted. failure replayed at line 9 [post]: above(0, 41): result 41 violates Floor where `self >= 0 and self <= 40` at `self <= 40` with self = 41

@@ -1,0 +1,10 @@
+checked: examples: 12 passed
+checked: cases main: 495 tried, 495 admitted. 495 admitted inputs passed out of 495 generated
+checked: cases expected: 860 tried, 860 admitted. 860 admitted inputs passed out of 860 generated
+checked: cases check: 294 tried, 294 admitted. 294 admitted inputs passed out of 294 generated
+checked: cases weighted: 182 tried, 182 admitted. 182 admitted inputs passed out of 182 generated
+checked: cases full: 182 tried, 182 admitted. 182 admitted inputs passed out of 182 generated
+checked: cases mod10: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: cases odd: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+checked: cases init: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated
+checked: cases last: 30 tried, 29 admitted. 29 admitted inputs passed out of 30 generated

@@ -1,0 +1,14 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#1*/  ghost function f_main(v_n: int): (v_result: bool)
+  /*#2*/ requires (v_n >= 0)
+  /*#3*/ ensures v_result
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  (((forall v_i: int :: 0 <= v_i < v_n ==> (((v_i % 2) == 0) || ((v_i % 2) == 1))) && (forall v_i: int :: 0 <= v_i < v_n ==> ((v_i * 2) >= v_i))) && (forall v_i: int :: 1 <= v_i < v_n ==> ((var d1 := v_i; assert {:error "divisor might not be positive"} d1 > 0; (v_n % d1)) < v_i)))
+}

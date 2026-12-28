@@ -1,0 +1,1 @@
+<stdin>:2:55: run bounds: main([]): index 0 is out of range for a list of length 0 at `xs[len(xs) * 0]` with xs = [], len(xs) * 0 = 0

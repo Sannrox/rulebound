@@ -1,0 +1,9 @@
+// Whether every element before position n is positive.
+fn main(xs: List<Int>, n: Int) -> Bool
+  requires n in 0..len(xs)
+  ensures result == all(i in 0..n, xs[i] > 0)
+  when n == 0 => true
+  when n > 0 => xs[n - 1] > 0 and main(xs, n - 1)
+
+example main([1, 0], 1)
+example not main([1, 0, 5], 2)

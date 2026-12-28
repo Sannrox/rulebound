@@ -1,0 +1,3 @@
+run
+examples/stress/crate_split.rule
+Shipment { layers = 3, items_per_layer = 1, crates = 3, capacity = 2 }

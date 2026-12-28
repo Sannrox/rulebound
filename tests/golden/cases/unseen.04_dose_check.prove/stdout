@@ -1,0 +1,167 @@
+checked: examples: 7 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Positive refinement predicate is defined (line 3): verified for admitted inputs
+proved: Natural refinement predicate is defined (line 4): verified for admitted inputs
+proved: Order refinement predicate is defined (line 5): verified for admitted inputs
+proved: Patient refinement predicate is defined (line 6): verified for admitted inputs
+proved: Limits refinement predicate is defined (line 8): verified for admitted inputs
+proved: Decision refinement predicate is defined (line 10): verified for admitted inputs
+proved: overlaps reads, slices and calls are defined (line 12): verified for admitted inputs
+proved: overlaps callers pass a valid a (line 12): verified for admitted inputs
+proved: overlaps callers pass a valid b (line 12): verified for admitted inputs
+proved: overlaps guard of row 1 is defined (line 13): verified for admitted inputs
+proved: overlaps every valid input hits a row (line 12): verified for admitted inputs
+proved: load termination (line 16): verified for admitted inputs
+proved: load reads, slices and calls are defined (line 16): verified for admitted inputs
+proved: load callers pass a valid orders (line 16): verified for admitted inputs
+proved: load callers pass a valid new (line 16): verified for admitted inputs
+proved: load result satisfies the return type (line 16): verified for admitted inputs
+proved: load guard of row 1 is defined (line 17): verified for admitted inputs
+proved: load guard of row 2 is defined (line 18): verified for admitted inputs
+proved: load guard of row 1 in the body at line 19 is defined (line 19): verified for admitted inputs
+proved: load guard of row 2 in the body at line 19 is defined (line 20): verified for admitted inputs
+proved: load every valid input hits a row in the body at line 19 (line 19): verified for admitted inputs
+proved: load rows 1 and 2 in the body at line 19 never both hit (line 20): verified for admitted inputs
+proved: load first element of orders is valid (checked hint) (line 16): verified for admitted inputs
+proved: load every valid input hits a row (line 16): verified for admitted inputs
+proved: load rows 1 and 2 never both hit (line 18): verified for admitted inputs
+proved: load head and tail decomposition of orders (checked hint) (line 16): verified for admitted inputs
+proved: safe reads, slices and calls are defined (line 22): verified for admitted inputs
+proved: safe callers pass a valid pt (line 22): verified for admitted inputs
+proved: safe callers pass a valid lim (line 22): verified for admitted inputs
+proved: safe guard of row 1 is defined (line 23): verified for admitted inputs
+proved: safe every valid input hits a row (line 22): verified for admitted inputs
+proved: per_dose reads, slices and calls are defined (line 28): verified for admitted inputs
+proved: per_dose callers pass a valid times (line 28): verified for admitted inputs
+proved: per_dose ensures clause 1 (line 29): verified for admitted inputs
+proved: per_dose guard of row 1 is defined (line 30): verified for admitted inputs
+proved: per_dose every valid input hits a row (line 28): verified for admitted inputs
+proved: times_grows reads, slices and calls are defined (line 32): verified for admitted inputs
+proved: times_grows callers pass a valid times (line 32): verified for admitted inputs
+proved: times_grows callers establish requires clause 1 (line 33): verified for admitted inputs
+proved: times_grows ensures clause 1 (line 34): verified for admitted inputs
+proved: times_grows guard of row 1 is defined (line 35): verified for admitted inputs
+proved: times_grows every valid input hits a row (line 32): verified for admitted inputs
+proved: daily_room reads, slices and calls are defined (line 37): verified for admitted inputs
+proved: daily_room callers pass a valid pt (line 37): verified for admitted inputs
+proved: daily_room callers pass a valid lim (line 37): verified for admitted inputs
+proved: daily_room guard of row 1 is defined (line 38): verified for admitted inputs
+proved: daily_room every valid input hits a row (line 37): verified for admitted inputs
+proved: ceiling reads, slices and calls are defined (line 41): verified for admitted inputs
+proved: ceiling callers pass a valid pt (line 41): verified for admitted inputs
+proved: ceiling callers pass a valid lim (line 41): verified for admitted inputs
+proved: ceiling callers pass a valid times (line 41): verified for admitted inputs
+proved: ceiling ensures clause 1 (line 42): verified for admitted inputs
+proved: ceiling ensures clause 2 (line 43): verified for admitted inputs
+proved: ceiling match subject 1 is defined (line 44): verified for admitted inputs
+proved: ceiling patterns of row 1 are defined (line 45): verified for admitted inputs
+proved: ceiling guard of row 1 in the body at line 46 is defined (line 46): verified for admitted inputs
+proved: ceiling every valid input hits a row in the body at line 46 (line 46): verified for admitted inputs
+proved: ceiling every valid input hits a row (line 41): verified for admitted inputs
+proved: smaller_is_safe reads, slices and calls are defined (line 49): verified for admitted inputs
+proved: smaller_is_safe callers pass a valid pt (line 49): verified for admitted inputs
+proved: smaller_is_safe callers pass a valid lim (line 49): verified for admitted inputs
+proved: smaller_is_safe callers pass a valid times (line 49): verified for admitted inputs
+proved: smaller_is_safe callers establish requires clause 1 (line 50): verified for admitted inputs
+proved: smaller_is_safe ensures clause 1 (line 51): verified for admitted inputs
+proved: smaller_is_safe guard of row 1 is defined (line 52): verified for admitted inputs
+proved: smaller_is_safe every valid input hits a row (line 49): verified for admitted inputs
+proved: one_quotient reads, slices and calls are defined (line 54): verified for admitted inputs
+proved: one_quotient callers pass a valid b (line 54): verified for admitted inputs
+proved: one_quotient callers establish requires clause 1 (line 55): verified for admitted inputs
+proved: one_quotient ensures clause 1 (line 56): verified for admitted inputs
+proved: one_quotient guard of row 1 is defined (line 57): verified for admitted inputs
+proved: one_quotient guard of row 2 is defined (line 58): verified for admitted inputs
+proved: one_quotient guard of row 3 is defined (line 59): verified for admitted inputs
+proved: one_quotient every valid input hits a row (line 54): verified for admitted inputs
+proved: one_quotient rows 1 and 2 never both hit (line 58): verified for admitted inputs
+proved: one_quotient rows 1 and 3 never both hit (line 59): verified for admitted inputs
+proved: one_quotient rows 2 and 3 never both hit (line 59): verified for admitted inputs
+proved: round_down reads, slices and calls are defined (line 61): verified for admitted inputs
+proved: round_down callers pass a valid tablet (line 61): verified for admitted inputs
+proved: round_down ensures clause 1 (line 62): verified for admitted inputs
+proved: round_down ensures clause 2 (line 63): verified for admitted inputs
+proved: round_down match subject 1 is defined (line 64): verified for admitted inputs
+proved: round_down patterns of row 1 are defined (line 65): verified for admitted inputs
+proved: round_down guard of row 1 in the body at line 66 is defined (line 66): verified for admitted inputs
+proved: round_down every valid input hits a row in the body at line 66 (line 66): verified for admitted inputs
+proved: round_down every valid input hits a row (line 61): verified for admitted inputs
+proved: best_dose reads, slices and calls are defined (line 68): verified for admitted inputs
+proved: best_dose callers pass a valid pt (line 68): verified for admitted inputs
+proved: best_dose callers pass a valid lim (line 68): verified for admitted inputs
+proved: best_dose callers pass a valid o (line 68): verified for admitted inputs
+proved: best_dose ensures clause 1 (line 69): verified for admitted inputs
+proved: best_dose ensures clause 2 (line 70): verified for admitted inputs
+proved: best_dose ensures clause 3 (line 71): verified for admitted inputs
+proved: best_dose match subject 1 is defined (line 72): verified for admitted inputs
+proved: best_dose patterns of row 1 are defined (line 73): verified for admitted inputs
+proved: best_dose match subject 1 in the body at line 74 is defined (line 74): verified for admitted inputs
+proved: best_dose patterns of row 1 in the body at line 74 are defined (line 75): verified for admitted inputs
+proved: best_dose guard of row 1 in the body at line 76 is defined (line 76): verified for admitted inputs
+proved: best_dose every valid input hits a row in the body at line 76 (line 76): verified for admitted inputs
+proved: best_dose every valid input hits a row in the body at line 74 (line 74): verified for admitted inputs
+proved: best_dose every valid input hits a row (line 68): verified for admitted inputs
+proved: dispensable reads, slices and calls are defined (line 80): verified for admitted inputs
+proved: dispensable callers pass a valid pt (line 80): verified for admitted inputs
+proved: dispensable callers pass a valid lim (line 80): verified for admitted inputs
+proved: dispensable callers pass a valid o (line 80): verified for admitted inputs
+proved: dispensable guard of row 1 is defined (line 81): verified for admitted inputs
+proved: dispensable every valid input hits a row (line 80): verified for admitted inputs
+proved: right reads, slices and calls are defined (line 84): verified for admitted inputs
+proved: right callers pass a valid pt (line 84): verified for admitted inputs
+proved: right callers pass a valid lim (line 84): verified for admitted inputs
+proved: right callers pass a valid o (line 84): verified for admitted inputs
+proved: right callers pass a valid d (line 84): verified for admitted inputs
+proved: right match subject 1 is defined (line 85): verified for admitted inputs
+proved: right patterns of row 1 are defined (line 86): verified for admitted inputs
+proved: right patterns of row 2 are defined (line 87): verified for admitted inputs
+proved: right patterns of row 3 are defined (line 89): verified for admitted inputs
+proved: right patterns of row 4 are defined (line 90): verified for admitted inputs
+proved: right every valid input hits a row (line 84): verified for admitted inputs
+proved: right rows 1 and 2 never both hit (line 87): verified for admitted inputs
+proved: right rows 1 and 3 never both hit (line 89): verified for admitted inputs
+proved: right rows 2 and 3 never both hit (line 89): verified for admitted inputs
+proved: right rows 1 and 4 never both hit (line 90): verified for admitted inputs
+proved: right rows 2 and 4 never both hit (line 90): verified for admitted inputs
+proved: right rows 3 and 4 never both hit (line 90): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 92): verified for admitted inputs
+proved: main callers pass a valid pt (line 92): verified for admitted inputs
+proved: main callers pass a valid lim (line 92): verified for admitted inputs
+proved: main callers pass a valid orders (line 92): verified for admitted inputs
+proved: main callers pass a valid o (line 92): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 93): verified for admitted inputs
+proved: main result satisfies the return type (line 92): verified for admitted inputs
+proved: main ensures clause 1 (line 94): verified for admitted inputs
+proved: main guard of row 1 is defined (line 95): verified for admitted inputs
+proved: main value built here satisfies its type (line 95): verified for admitted inputs
+proved: main guard of row 2 is defined (line 96): verified for admitted inputs
+proved: main match subject 1 in the body at line 97 is defined (line 97): verified for admitted inputs
+proved: main patterns of row 1 in the body at line 97 are defined (line 98): verified for admitted inputs
+proved: main guard of row 1 in the body at line 99 is defined (line 99): verified for admitted inputs
+proved: main value built here satisfies its type (line 99): verified for admitted inputs
+proved: main guard of row 2 in the body at line 99 is defined (line 100): verified for admitted inputs
+proved: main value built here satisfies its type (line 100): verified for admitted inputs
+proved: main guard of row 3 in the body at line 99 is defined (line 101): verified for admitted inputs
+proved: main value built here satisfies its type (line 101): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 99 (line 99): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 99 never both hit (line 100): verified for admitted inputs
+proved: main rows 1 and 3 in the body at line 99 never both hit (line 101): verified for admitted inputs
+proved: main rows 2 and 3 in the body at line 99 never both hit (line 101): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 97 (line 97): verified for admitted inputs
+proved: main first element of orders is valid (checked hint) (line 92): verified for admitted inputs
+proved: main every valid input hits a row (line 92): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 96): verified for admitted inputs
+checked: witness overlaps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness load: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness safe: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness per_dose: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: witness times_grows: 500 tried, 275 admitted. 275 admitted inputs passed out of 500 generated
+checked: witness daily_room: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness ceiling: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness smaller_is_safe: 500 tried, 336 admitted. 336 admitted inputs passed out of 500 generated
+checked: witness one_quotient: 500 tried, 74 admitted. 74 admitted inputs passed out of 500 generated
+checked: witness round_down: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: witness best_dose: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness dispensable: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness right: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 500 tried, 469 admitted. 469 admitted inputs passed out of 500 generated

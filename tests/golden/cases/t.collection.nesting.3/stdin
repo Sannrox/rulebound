@@ -1,0 +1,8 @@
+// No two positions hold the same value.
+fn main(xs: List<Int>) -> Bool
+  when true => all(i in 0..len(xs), all(j in 0..i, xs[j] != xs[i]))
+
+example main([1, 2, 3])
+example not main([1, 2, 1])
+example any(x in [1, 2], all(y in [2, 3], x <= y))
+example not all(x in [1, 2], any(y in [2, 3], x == y))

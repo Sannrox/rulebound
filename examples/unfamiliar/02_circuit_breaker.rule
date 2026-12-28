@@ -1,0 +1,90 @@
+// Circuit breaker in front of an unreliable downstream service.
+// Closed carries the count of consecutive failures.
+// Open carries the time from which one probe call may be let through.
+type Positive = Int where self > 0
+type Config = { threshold: Positive, cooldown: Positive }
+type Breaker = Closed(Int) | Open(Int) | HalfOpen
+type Event = Request | Success | Failure
+type Timed = { ev: Event, at: Int }
+
+// The failure count of a closed breaker stays below the trip threshold.
+fn well_formed(cfg: Config, b: Breaker) -> Bool
+  match b
+    Closed(n) => 0 <= n and n < cfg.threshold
+    Open(_) => true
+    HalfOpen => true
+
+fn is_open(b: Breaker) -> Bool
+  match b
+    Closed(_) => false
+    Open(_) => true
+    HalfOpen => false
+
+fn failures(b: Breaker) -> Int
+  match b
+    Closed(n) => n
+    Open(_) => 0
+    HalfOpen => 0
+
+// Would a call be let through at this time.
+fn admits(b: Breaker, now: Int) -> Bool
+  match b
+    Closed(_) => true
+    Open(t) => now >= t
+    HalfOpen => true
+
+fn pick(ok: Bool, yes: Breaker, no: Breaker) -> Breaker
+  when ok => yes
+  when not ok => no
+
+// One event. Only a failure can open the breaker, and only a due request can leave Open.
+fn step(cfg: Config, b: Breaker, ev: Event, now: Int) -> Breaker
+  requires well_formed(cfg, b)
+  ensures well_formed(cfg, result)
+  ensures (not is_open(b) and is_open(result)) implies (ev == Failure and result == Open(now + cfg.cooldown))
+  ensures (is_open(b) and not is_open(result)) implies (ev == Request and result == HalfOpen and admits(b, now))
+  ensures (is_open(b) and ev == Request) implies (admits(b, now) == (result == HalfOpen))
+  ensures (ev == Success and not is_open(b)) implies result == Closed(0)
+  ensures (ev == Request and not is_open(b)) implies result == b
+  ensures failures(result) <= failures(b) + 1
+  match b, ev
+    Closed(_), Request => b
+    Closed(_), Success => Closed(0)
+    Closed(n), Failure => pick(n + 1 < cfg.threshold, Closed(n + 1), Open(now + cfg.cooldown))
+    Open(t), Request => pick(now >= t, HalfOpen, b)
+    Open(_), Success => b
+    Open(_), Failure => b
+    HalfOpen, Request => b
+    HalfOpen, Success => Closed(0)
+    HalfOpen, Failure => Open(now + cfg.cooldown)
+
+fn in_order(events: List<Timed>) -> Bool
+  when len(events) < 2 => true
+  when len(events) >= 2 => events[0].at <= events[1].at and in_order(events[1:])
+
+fn no_failure(events: List<Timed>) -> Bool
+  when len(events) == 0 => true
+  when len(events) > 0 => events[0].ev != Failure and no_failure(events[1:])
+
+// Replays a time-ordered event log. A breaker that sees no failure never opens.
+fn main(cfg: Config, b: Breaker, events: List<Timed>) -> Breaker
+  requires well_formed(cfg, b)
+  requires in_order(events)
+  ensures well_formed(cfg, result)
+  ensures (not is_open(b) and no_failure(events)) implies not is_open(result)
+  ensures len(events) == 0 implies result == b
+  when len(events) == 0 => b
+  when len(events) > 0 => main(cfg, step(cfg, b, events[0].ev, events[0].at), events[1:])
+
+example main(Config { threshold = 2, cooldown = 30 }, Closed(0), []) == Closed(0)
+example main(Config { threshold = 2, cooldown = 30 }, Closed(0), [Timed { ev = Failure, at = 1 }]) == Closed(1)
+example main(Config { threshold = 2, cooldown = 30 }, Closed(0), [Timed { ev = Failure, at = 1 }, Timed { ev = Failure, at = 5 }]) == Open(35)
+example main(Config { threshold = 2, cooldown = 30 }, Closed(1), [Timed { ev = Success, at = 1 }, Timed { ev = Failure, at = 5 }]) == Closed(1)
+example main(Config { threshold = 1, cooldown = 30 }, Closed(0), [Timed { ev = Failure, at = 5 }]) == Open(35)
+example step(Config { threshold = 2, cooldown = 30 }, Open(35), Request, 34) == Open(35)
+example step(Config { threshold = 2, cooldown = 30 }, Open(35), Request, 35) == HalfOpen
+example step(Config { threshold = 2, cooldown = 30 }, Open(35), Success, 40) == Open(35)
+example step(Config { threshold = 2, cooldown = 30 }, HalfOpen, Failure, 40) == Open(70)
+example step(Config { threshold = 2, cooldown = 30 }, HalfOpen, Success, 40) == Closed(0)
+example main(Config { threshold = 2, cooldown = 30 }, Open(35), [Timed { ev = Request, at = 35 }, Timed { ev = Success, at = 36 }, Timed { ev = Request, at = 36 }]) == Closed(0)
+example not in_order([Timed { ev = Request, at = 2 }, Timed { ev = Request, at = 1 }])

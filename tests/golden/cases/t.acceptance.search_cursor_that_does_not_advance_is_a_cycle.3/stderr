@@ -1,0 +1,1 @@
+<stdin>:13:1: run cycle: scan([4, 7], 7, 0): calls scan([4, 7], 7, 0) again while that call is still active, called from main([4, 7], 7) at line 11

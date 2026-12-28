@@ -1,0 +1,35 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@rest*/ /*#2*/  ghost function f_rest(v_xs: seq<int>): (v_result: seq<int>)
+  /*#3*/ requires (|v_xs| > 0)
+  /*#4*/ ensures (|v_result| == (|v_xs| - 1))
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 1); /*#5*/
+  var g1 := (|v_xs| > 1); /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#9*/
+  if g0 then (var nil1: seq<int> := []; nil1) else
+  ([v_xs[0]] + f_rest(v_xs[1..]))
+}
+/*@walk*/ /*#11*/ /*#10*/ ghost function f_walk(v_xs: seq<int>, v_ys: seq<int>): (v_result: int)
+  /*#12*/ requires (|v_ys| > 1)
+{
+  var g0 := (|v_xs| == 0); /*#13*/
+  var g1 := (|v_xs| > 0); /*#14*/
+  assert g0 || g1; /*#15*/
+  assert !(g0 && g1); /*#16*/
+  if g0 then 0 else
+  (1 + f_walk(f_rest(v_ys), v_ys))
+}
+/*@main*/ /*#17*/  ghost function f_main(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  f_walk(v_xs, [1, 2])
+}

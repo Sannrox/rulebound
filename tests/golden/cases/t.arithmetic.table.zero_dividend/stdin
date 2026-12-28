@@ -1,0 +1,6 @@
+// 0 / 5 is 0 and 0 % 5 is 0.
+fn main() -> List<Int>
+  ensures result == [0, 0]
+  when true => [0 / 5, 0 % 5]
+
+example main() == [0, 0]

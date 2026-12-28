@@ -1,0 +1,4 @@
+// The divisors are a min and a max.
+fn main(a: Int, b: Int) -> Int
+  when b * b == 1522756 => a / min(-1, b) + a % max(-3, -2)
+  when b * b != 1522756 => 0

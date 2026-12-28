@@ -1,0 +1,6 @@
+// The type of the elements allows zero.
+type D = Int where self >= 0
+
+fn main(a: Int, ds: List<D>) -> Int
+  requires len(ds) > 1
+  when true => a / ds[1]

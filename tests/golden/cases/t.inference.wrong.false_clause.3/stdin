@@ -1,0 +1,11 @@
+// Wrong: rest claims a list shorter by one and gives the list back. The measure is proposed
+// from the claim. The claim is an obligation of rest and fails there.
+fn rest(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) == len(xs) - 1
+  when true => xs
+
+fn main(xs: List<Int>) -> Int
+  ensures result == len(xs)
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + main(rest(xs))

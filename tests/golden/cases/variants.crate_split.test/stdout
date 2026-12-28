@@ -1,0 +1,4 @@
+checked: examples: 6 passed
+checked: cases main: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases fits_shipment: 480 tried, 480 admitted. 480 admitted inputs passed out of 480 generated
+checked: cases loadable: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

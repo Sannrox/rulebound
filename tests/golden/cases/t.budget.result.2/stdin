@@ -1,0 +1,10 @@
+// The list doubles in the result, which no call reads. Every level stays known until the
+// run ends, so this chain holds the most memory the step budget pays for.
+fn grow(n: Int, xs: List<Int>) -> List<Int>
+  requires n >= 0
+  when n == 0 => xs
+  when n > 0 => grow(n - 1, xs) + grow(n - 1, xs)
+
+fn main(n: Int, xs: List<Int>) -> Int
+  requires n >= 0
+  when true => len(grow(n, xs))

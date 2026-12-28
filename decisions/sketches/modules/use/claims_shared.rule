@@ -1,0 +1,25 @@
+// Health insurance: who pays what for one covered bill?
+// The member pays the open deductible, then a percentage of the rest, never more than the yearly maximum.
+type Cents = Int where self >= 0
+type Percent = Int where 0 <= self and self <= 100
+type Plan = { deductible: Cents, coinsurance: Percent, out_max: Cents }
+type Year = { met: Cents, spent: Cents }
+type Split = { member: Cents, insurer: Cents, year: Year }
+
+// met is what counted toward the deductible, spent is all the member paid this year.
+// Coinsurance starts only after the deductible, so before that both are equal.
+fn sound(plan: Plan, year: Year) -> Bool
+  when true => plan.deductible <= plan.out_max
+    and year.met <= plan.deductible and year.met <= year.spent and year.spent <= plan.out_max
+    and (year.met < plan.deductible implies year.spent == year.met)
+
+fn open_deductible(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(bill, plan.deductible - year.met)
+
+// A broken cent goes to the insurer.
+fn owed(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => open_deductible(plan, year, bill)
+    + (bill - open_deductible(plan, year, bill)) * plan.coinsurance / 100
+
+fn member_share(plan: Plan, year: Year, bill: Cents) -> Int
+  when true => min(owed(plan, year, bill), plan.out_max - year.spent)

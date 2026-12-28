@@ -1,0 +1,4 @@
+type Bit = Int where self >= 0 and self <= 1 and self != 0
+fn main(xs: List<Bit>) -> Int
+  when true => 0
+example main([]) == 0

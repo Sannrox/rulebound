@@ -1,0 +1,4 @@
+fn main(x: Int) -> Int
+  ensures result == x + 1
+  when true => x + 1
+example main(1) == 2

@@ -1,0 +1,5 @@
+run
+examples/variants/02_circuit_breaker.rule
+Config { threshold = 2, cooldown = 30 }
+Closed(0)
+[]

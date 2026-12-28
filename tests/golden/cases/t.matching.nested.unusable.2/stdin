@@ -1,0 +1,11 @@
+// The range test stands in a guard of the body under the first row.
+fn main(n: Int, m: Int) -> Bool
+  when n >= 0 =>
+    when all(i in 0..n, i < m) => true
+    when not all(i in 0..n, i < m) =>
+      match n
+        k => any(j in 0..k, j >= m)
+  when n < 0 => false
+
+example main(3, 3)
+example main(3, 2)

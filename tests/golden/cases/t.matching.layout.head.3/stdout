@@ -1,0 +1,22 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#1*/  ghost function f_main(v_a: int, v_b: int): (v_result: int)
+{
+  var g0 := ((v_a > 0) && (v_b > 0)); /*#2*/
+  var g1 := ((v_a <= 0) || (v_b <= 0)); /*#7*/
+  assert g0 || g1; /*#8*/
+  assert !(g0 && g1); /*#9*/
+  if g0 then (
+    var g0_0 := (v_a >= v_b); /*#3*/
+    var g0_1 := (v_a < v_b); /*#4*/
+    assert g0_0 || g0_1; /*#5*/
+    assert !(g0_0 && g0_1); /*#6*/
+    if g0_0 then (v_a - v_b) else
+    (v_b - v_a)
+  ) else
+  0
+}

@@ -1,0 +1,3 @@
+// Two slashes start a comment, so this returns a. Nothing warns about it.
+fn main(a: Int, b: Int) -> Int
+  when true => a // b

@@ -1,0 +1,8 @@
+// The second element is positive by its type.
+type D = Int where self > 0
+
+fn main(a: Int, ds: List<D>) -> Int
+  requires len(ds) > 1
+  when true => a / ds[1]
+
+example main(7, [1, 2]) == 3

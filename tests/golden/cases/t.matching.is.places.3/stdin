@@ -1,0 +1,28 @@
+type Tok = Open(Int) | Close(Int) | Text
+// A refinement stated with a test.
+type Opening = Tok where self is Open(_)
+
+// One row is enough, since the type rules the other variants out.
+fn kind(t: Opening) -> Int
+  match t
+    Open(k) => k
+
+// The same with a clause in place of the type.
+fn opened(t: Tok) -> Int
+  requires t is Open(_)
+  ensures result == kind(t)
+  match t
+    Open(k) => k
+
+// Whether some token opens. The test stands in a binder, in a guard and in a body under a row.
+fn main(ts: List<Tok>) -> Bool
+  ensures result == any(t in ts, t is Open(_))
+  when len(ts) == 0 => false
+  when len(ts) > 0 =>
+    when ts[0] is Open(_) => true
+    when ts[0] is not Open(_) => main(ts[1:])
+
+example main([Close(1), Open(2)])
+example not main([Close(1), Text])
+example kind(Open(4)) == 4
+example opened(Open(5)) == 5

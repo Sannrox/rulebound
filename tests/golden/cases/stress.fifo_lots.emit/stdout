@@ -1,0 +1,158 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Lot = C_Lot(d_id: int, d_qty: int)
+datatype T_Pick = C_Pick(d_id: int, d_qty: int)
+datatype T_Taken = C_Taken(d_picks: seq<T_Pick>, d_rest: seq<T_Lot>)
+datatype T_Result = C_Picked(a_Picked_0: T_Taken) | C_Short(a_Short_0: int)
+/*@Qty*/ /*#1*/ ghost predicate V_Qty(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Lot*/ /*#2*/ ghost predicate V_Lot(v: T_Lot)
+{
+  V_Qty(v.d_qty)
+}
+/*@Pick*/ /*#3*/ ghost predicate V_Pick(v: T_Pick)
+{
+  V_Qty(v.d_qty)
+}
+/*@Taken*/ /*#4*/ ghost predicate V_Taken(v: T_Taken)
+{
+  (forall i1: int :: 0 <= i1 < |v.d_picks| ==> V_Pick(v.d_picks[i1])) && (forall i2: int :: 0 <= i2 < |v.d_rest| ==> V_Lot(v.d_rest[i2]))
+}
+/*@Result*/ /*#5*/ ghost predicate V_Result(v: T_Result)
+{
+  (v.C_Picked? ==> V_Taken(v.a_Picked_0)) && (v.C_Short? ==> V_Qty(v.a_Short_0))
+}
+/*@main*/ /*#6*/  ghost function f_main(v_lots: seq<T_Lot>, v_want: int): (v_result: T_Result)
+  /*#7*/ requires (forall i3: int :: 0 <= i3 < |v_lots| ==> V_Lot(v_lots[i3]))
+  /*#8*/ requires V_Qty(v_want)
+  /*#9*/ ensures V_Result(v_result)
+  /*#10*/ ensures f_settles(v_lots, v_want, v_result)
+{
+  assert |v_lots| > 0 ==> V_Lot(v_lots[0]); /*#15*/
+  var g0 := (f_total(v_lots) < v_want); /*#11*/
+  var g1 := (f_total(v_lots) >= v_want); /*#13*/
+  assert g0 || g1; /*#16*/
+  assert !(g0 && g1); /*#17*/
+  if g0 then (var c4 := C_Short((v_want - f_total(v_lots))); assert V_Result(c4); /*#12*/ c4) else
+  (var c5 := C_Picked(f_take(v_lots, v_want)); assert V_Result(c5); /*#14*/ c5)
+}
+/*@settles*/ /*#18*/  ghost function f_settles(v_lots: seq<T_Lot>, v_want: int, v_r: T_Result): (v_result: bool)
+  /*#19*/ requires (forall i6: int :: 0 <= i6 < |v_lots| ==> V_Lot(v_lots[i6]))
+  /*#20*/ requires V_Result(v_r)
+{
+  assert |v_lots| > 0 ==> V_Lot(v_lots[0]); /*#24*/
+  var s0 := v_r; /*#21*/
+  var g0 := s0.C_Short?; /*#22*/
+  var g1 := s0.C_Picked?; /*#23*/
+  assert g0 || g1; /*#25*/
+  assert !(g0 && g1); /*#26*/
+  if g0 then (var v_n := s0.a_Short_0; ((f_total(v_lots) < v_want) && ((v_n + f_total(v_lots)) == v_want))) else
+  (var v_t := s0.a_Picked_0; ((((f_total(v_lots) >= v_want) && (f_picked(v_t.d_picks) == v_want)) && ((f_total(v_t.d_rest) + v_want) == f_total(v_lots))) && f_fifo(v_lots, v_t.d_picks, v_t.d_rest)))
+}
+/*@take*/ /*#28*/  ghost function f_take(v_lots: seq<T_Lot>, v_want: int): (v_result: T_Taken)
+  /*#29*/ requires (forall i7: int :: 0 <= i7 < |v_lots| ==> V_Lot(v_lots[i7]))
+  /*#30*/ requires (v_want > 0)
+  /*#31*/ requires (v_want <= f_total(v_lots))
+  /*#32*/ ensures V_Taken(v_result)
+  /*#33*/ ensures (f_picked(v_result.d_picks) == v_want)
+  /*#34*/ ensures ((f_total(v_result.d_rest) + v_want) == f_total(v_lots))
+  /*#35*/ ensures f_fifo(v_lots, v_result.d_picks, v_result.d_rest)
+  /*#27*/ decreases |v_lots|
+{
+  assert |v_lots| > 0 ==> V_Lot(v_lots[0]); /*#45*/
+  var g0 := (v_lots[0].d_qty > v_want); /*#36*/
+  var g1 := (v_lots[0].d_qty == v_want); /*#40*/
+  var g2 := (v_lots[0].d_qty < v_want); /*#43*/
+  assert g0 || g1 || g2; /*#46*/
+  assert !(g0 && g1); /*#47*/
+  assert !(g0 && g2); /*#48*/
+  assert !(g1 && g2); /*#49*/
+  assert |v_lots| > 0 ==> v_lots == [v_lots[0]] + v_lots[1..]; /*#50*/
+  if g0 then (var c10 := C_Taken([(var c8 := C_Pick(v_lots[0].d_id, v_want); assert V_Pick(c8); /*#37*/ c8)], ([(var c9 := v_lots[0].(d_qty := (v_lots[0].d_qty - v_want)); assert V_Lot(c9); /*#38*/ c9)] + v_lots[1..])); assert V_Taken(c10); /*#39*/ c10) else
+  if g1 then (var c12 := C_Taken([(var c11 := C_Pick(v_lots[0].d_id, v_want); assert V_Pick(c11); /*#41*/ c11)], v_lots[1..]); assert V_Taken(c12); /*#42*/ c12) else
+  f_front((var c13 := C_Pick(v_lots[0].d_id, v_lots[0].d_qty); assert V_Pick(c13); /*#44*/ c13), f_take(v_lots[1..], (v_want - v_lots[0].d_qty)))
+}
+/*@front*/ /*#51*/  ghost function f_front(v_p: T_Pick, v_t: T_Taken): (v_result: T_Taken)
+  /*#52*/ requires V_Pick(v_p)
+  /*#53*/ requires V_Taken(v_t)
+  /*#54*/ ensures V_Taken(v_result)
+{
+  var g0 := true; /*#55*/
+  assert g0; /*#57*/
+  (var c14 := v_t.(d_picks := ([v_p] + v_t.d_picks)); assert V_Taken(c14); /*#56*/ c14)
+}
+/*@fifo*/ /*#59*/  ghost function f_fifo(v_lots: seq<T_Lot>, v_picks: seq<T_Pick>, v_rest: seq<T_Lot>): (v_result: bool)
+  /*#60*/ requires (forall i15: int :: 0 <= i15 < |v_lots| ==> V_Lot(v_lots[i15]))
+  /*#61*/ requires (forall i16: int :: 0 <= i16 < |v_picks| ==> V_Pick(v_picks[i16]))
+  /*#62*/ requires (forall i17: int :: 0 <= i17 < |v_rest| ==> V_Lot(v_rest[i17]))
+  /*#58*/ decreases |v_lots|
+{
+  assert |v_lots| > 0 ==> V_Lot(v_lots[0]); /*#67*/
+  assert |v_picks| > 0 ==> V_Pick(v_picks[0]); /*#68*/
+  assert |v_rest| > 0 ==> V_Lot(v_rest[0]); /*#69*/
+  var g0 := (|v_picks| == 0); /*#63*/
+  var g1 := ((|v_picks| > 0) && (|v_lots| == 0)); /*#64*/
+  var g2 := ((|v_picks| == 1) && (|v_lots| > 0)); /*#65*/
+  var g3 := ((|v_picks| > 1) && (|v_lots| > 0)); /*#66*/
+  assert g0 || g1 || g2 || g3; /*#70*/
+  assert !(g0 && g1); /*#71*/
+  assert !(g0 && g2); /*#72*/
+  assert !(g1 && g2); /*#73*/
+  assert !(g0 && g3); /*#74*/
+  assert !(g1 && g3); /*#75*/
+  assert !(g2 && g3); /*#76*/
+  assert |v_lots| > 0 ==> v_lots == [v_lots[0]] + v_lots[1..]; /*#77*/
+  assert |v_picks| > 0 ==> v_picks == [v_picks[0]] + v_picks[1..]; /*#78*/
+  if g0 then (v_rest == v_lots) else
+  if g1 then false else
+  if g2 then (((v_picks[0].d_id == v_lots[0].d_id) && (v_picks[0].d_qty <= v_lots[0].d_qty)) && (f_leftover(v_lots[0], v_picks[0].d_qty, v_lots[1..]) == v_rest)) else
+  (((v_picks[0].d_id == v_lots[0].d_id) && (v_picks[0].d_qty == v_lots[0].d_qty)) && f_fifo(v_lots[1..], v_picks[1..], v_rest))
+}
+/*@leftover*/ /*#79*/  ghost function f_leftover(v_l: T_Lot, v_q: int, v_tail: seq<T_Lot>): (v_result: seq<T_Lot>)
+  /*#80*/ requires V_Lot(v_l)
+  /*#81*/ requires (forall i18: int :: 0 <= i18 < |v_tail| ==> V_Lot(v_tail[i18]))
+  /*#82*/ requires (v_q <= v_l.d_qty)
+  /*#83*/ ensures (forall i19: int :: 0 <= i19 < |v_result| ==> V_Lot(v_result[i19]))
+{
+  assert |v_tail| > 0 ==> V_Lot(v_tail[0]); /*#87*/
+  var g0 := (v_q == v_l.d_qty); /*#84*/
+  var g1 := (v_q < v_l.d_qty); /*#85*/
+  assert g0 || g1; /*#88*/
+  assert !(g0 && g1); /*#89*/
+  if g0 then v_tail else
+  ([(var c20 := v_l.(d_qty := (v_l.d_qty - v_q)); assert V_Lot(c20); /*#86*/ c20)] + v_tail)
+}
+/*@total*/ /*#91*/  ghost function f_total(v_lots: seq<T_Lot>): (v_result: int)
+  /*#92*/ requires (forall i21: int :: 0 <= i21 < |v_lots| ==> V_Lot(v_lots[i21]))
+  /*#93*/ ensures (v_result >= 0)
+  /*#90*/ decreases |v_lots|
+{
+  assert |v_lots| > 0 ==> V_Lot(v_lots[0]); /*#96*/
+  var g0 := (|v_lots| == 0); /*#94*/
+  var g1 := (|v_lots| > 0); /*#95*/
+  assert g0 || g1; /*#97*/
+  assert !(g0 && g1); /*#98*/
+  assert |v_lots| > 0 ==> v_lots == [v_lots[0]] + v_lots[1..]; /*#99*/
+  if g0 then 0 else
+  (v_lots[0].d_qty + f_total(v_lots[1..]))
+}
+/*@picked*/ /*#101*/  ghost function f_picked(v_ps: seq<T_Pick>): (v_result: int)
+  /*#102*/ requires (forall i22: int :: 0 <= i22 < |v_ps| ==> V_Pick(v_ps[i22]))
+  /*#103*/ ensures (v_result >= 0)
+  /*#100*/ decreases |v_ps|
+{
+  assert |v_ps| > 0 ==> V_Pick(v_ps[0]); /*#106*/
+  var g0 := (|v_ps| == 0); /*#104*/
+  var g1 := (|v_ps| > 0); /*#105*/
+  assert g0 || g1; /*#107*/
+  assert !(g0 && g1); /*#108*/
+  assert |v_ps| > 0 ==> v_ps == [v_ps[0]] + v_ps[1..]; /*#109*/
+  if g0 then 0 else
+  (v_ps[0].d_qty + f_picked(v_ps[1..]))
+}

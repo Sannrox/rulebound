@@ -1,0 +1,1 @@
+<stdin>:51:3: run post: nearest([7, 9], Up, 5): ensures clause 3 failed for result 9: `no_closer(calls, d, at, result)` with calls = [7, 9], d = Up, at = 5, called from main(Car { at = 5, dir = Up }, [7, 9]) at line 12

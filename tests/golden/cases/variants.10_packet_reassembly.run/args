@@ -1,0 +1,4 @@
+run
+examples/variants/10_packet_reassembly.rule
+Raw { next = 0, held = [] }
+0

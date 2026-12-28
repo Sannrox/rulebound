@@ -1,0 +1,4 @@
+// Control: -7 / 2 is not -3, the answer of rounding toward zero.
+fn main() -> Int
+  ensures result == -3
+  when true => -7 / 2

@@ -1,0 +1,10 @@
+// min and max of refined values are plain integers, and narrowing the result is an
+// obligation. The smaller of two floors is a floor. The larger of a floor and any number
+// need not be one.
+type Floor = Int where self >= 0 and self <= 40
+
+fn main(a: Floor, b: Floor) -> Floor
+  when true => min(a, b)
+
+fn above(a: Floor, b: Int) -> Floor
+  when true => max(a, b)

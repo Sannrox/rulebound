@@ -1,0 +1,6 @@
+fn min(a: Int, b: Int) -> Int
+  when a <= b => a
+  when a > b => b
+
+fn main(a: Int) -> Int
+  when true => min(a, 0)

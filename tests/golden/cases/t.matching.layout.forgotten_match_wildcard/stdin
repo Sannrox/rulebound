@@ -1,0 +1,7 @@
+type Tok = Open(Int) | Close(Int) | Text
+fn main(a: Tok, b: Tok) -> Int
+  match a
+    Text => 0
+    Close(_) => 1
+    Open(x) =>
+      _ => x

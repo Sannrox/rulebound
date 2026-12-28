@@ -1,0 +1,162 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Order = C_Order(d_drug: int, d_dose: int, d_times: int, d_start: int, d_days: int)
+datatype T_Severity = C_Caution | C_Forbidden
+datatype T_Rule = C_Rule(d_a: int, d_b: int, d_severity: T_Severity)
+datatype T_Decision = C_Clear | C_Warn(a_Warn_0: seq<int>) | C_Block(a_Block_0: seq<int>)
+/*@Positive*/ /*#1*/ ghost predicate V_Positive(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Order*/ /*#2*/ ghost predicate V_Order(v: T_Order)
+{
+  V_Positive(v.d_dose) && V_Positive(v.d_times) && V_Positive(v.d_days)
+}
+/*@overlaps*/ /*#3*/  ghost function f_overlaps(v_a: T_Order, v_b: T_Order): (v_result: bool)
+  /*#4*/ requires V_Order(v_a)
+  /*#5*/ requires V_Order(v_b)
+{
+  var g0 := true; /*#6*/
+  assert g0; /*#7*/
+  ((v_a.d_start < (v_b.d_start + v_b.d_days)) && (v_b.d_start < (v_a.d_start + v_a.d_days)))
+}
+/*@pair_rule*/ /*#8*/  ghost function f_pair_rule(v_rules: seq<T_Rule>, v_x: int, v_y: int, v_s: T_Severity): (v_result: bool)
+{
+  var g0 := true; /*#9*/
+  assert g0; /*#10*/
+  ((exists k1: int :: 0 <= k1 < |v_rules| && ((v_rules[k1].d_severity == v_s) && (((v_rules[k1].d_a == v_x) && (v_rules[k1].d_b == v_y)) || ((v_rules[k1].d_a == v_y) && (v_rules[k1].d_b == v_x))))) || (exists v_r: T_Rule :: v_r in v_rules && ((v_r.d_severity == v_s) && (((v_r.d_a == v_x) && (v_r.d_b == v_y)) || ((v_r.d_a == v_y) && (v_r.d_b == v_x))))))
+}
+/*@clash*/ /*#11*/  ghost function f_clash(v_rules: seq<T_Rule>, v_o: T_Order, v_new: T_Order, v_s: T_Severity): (v_result: bool)
+  /*#12*/ requires V_Order(v_o)
+  /*#13*/ requires V_Order(v_new)
+{
+  var g0 := true; /*#14*/
+  assert g0; /*#15*/
+  (f_overlaps(v_o, v_new) && f_pair_rule(v_rules, v_o.d_drug, v_new.d_drug, v_s))
+}
+/*@exactly*/ /*#16*/  ghost function f_exactly(v_rules: seq<T_Rule>, v_orders: seq<T_Order>, v_new: T_Order, v_s: T_Severity, v_ds: seq<int>): (v_result: bool)
+  /*#17*/ requires (forall i2: int :: 0 <= i2 < |v_orders| ==> V_Order(v_orders[i2]))
+  /*#18*/ requires V_Order(v_new)
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#23*/
+  var g0 := true; /*#19*/
+  assert g0; /*#24*/
+  ((forall k3: int :: 0 <= k3 < |v_orders| ==> (assert V_Order(v_orders[k3]); /*#20*/ (f_clash(v_rules, v_orders[k3], v_new, v_s) ==> (v_orders[k3].d_drug in v_ds)))) && (forall k4: int :: 0 <= k4 < |v_ds| ==> ((exists k5: int :: 0 <= k5 < |v_orders| && (assert V_Order(v_orders[k5]); /*#21*/ ((v_orders[k5].d_drug == v_ds[k4]) && f_clash(v_rules, v_orders[k5], v_new, v_s)))) || (exists v_o: T_Order :: v_o in v_orders && (assert V_Order(v_o); /*#22*/ ((v_o.d_drug == v_ds[k4]) && f_clash(v_rules, v_o, v_new, v_s)))))))
+}
+/*@no_clash*/ /*#25*/  ghost function f_no_clash(v_rules: seq<T_Rule>, v_orders: seq<T_Order>, v_new: T_Order, v_s: T_Severity): (v_result: bool)
+  /*#26*/ requires (forall i6: int :: 0 <= i6 < |v_orders| ==> V_Order(v_orders[i6]))
+  /*#27*/ requires V_Order(v_new)
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#30*/
+  var g0 := true; /*#28*/
+  assert g0; /*#31*/
+  (forall k7: int :: 0 <= k7 < |v_orders| ==> (assert V_Order(v_orders[k7]); /*#29*/ (!f_clash(v_rules, v_orders[k7], v_new, v_s))))
+}
+/*@right*/ /*#32*/  ghost function f_right(v_rules: seq<T_Rule>, v_orders: seq<T_Order>, v_new: T_Order, v_d: T_Decision): (v_result: bool)
+  /*#33*/ requires (forall i8: int :: 0 <= i8 < |v_orders| ==> V_Order(v_orders[i8]))
+  /*#34*/ requires V_Order(v_new)
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#39*/
+  var s0 := v_d; /*#35*/
+  var g0 := s0.C_Clear?; /*#36*/
+  var g1 := s0.C_Warn?; /*#37*/
+  var g2 := s0.C_Block?; /*#38*/
+  assert g0 || g1 || g2; /*#40*/
+  assert !(g0 && g1); /*#41*/
+  assert !(g0 && g2); /*#42*/
+  assert !(g1 && g2); /*#43*/
+  if g0 then (f_no_clash(v_rules, v_orders, v_new, C_Forbidden) && f_no_clash(v_rules, v_orders, v_new, C_Caution)) else
+  if g1 then (var v_ds := s0.a_Warn_0; (((|v_ds| > 0) && f_no_clash(v_rules, v_orders, v_new, C_Forbidden)) && f_exactly(v_rules, v_orders, v_new, C_Caution, v_ds))) else
+  (var v_ds := s0.a_Block_0; ((|v_ds| > 0) && f_exactly(v_rules, v_orders, v_new, C_Forbidden, v_ds)))
+}
+/*@main*/ /*#44*/  ghost function f_main(v_rules: seq<T_Rule>, v_orders: seq<T_Order>, v_new: T_Order): (v_result: T_Decision)
+  /*#45*/ requires (forall i14: int :: 0 <= i14 < |v_orders| ==> V_Order(v_orders[i14]))
+  /*#46*/ requires V_Order(v_new)
+  /*#47*/ ensures f_right(v_rules, v_orders, v_new, v_result)
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#58*/
+  var s0 := f_clashes(v_rules, v_orders, v_new, C_Forbidden); /*#48*/
+  var s1 := f_clashes(v_rules, v_orders, v_new, C_Caution); /*#49*/
+  var g0 := true; /*#50*/
+  assert g0; /*#59*/
+  (var v_forbidden := s0; var v_caution := s1;
+    var g0_0 := (|v_forbidden| > 0); /*#51*/
+    var g0_1 := ((|v_forbidden| == 0) && (|v_caution| > 0)); /*#52*/
+    var g0_2 := ((|v_forbidden| == 0) && (|v_caution| == 0)); /*#53*/
+    assert g0_0 || g0_1 || g0_2; /*#54*/
+    assert !(g0_0 && g0_1); /*#55*/
+    assert !(g0_0 && g0_2); /*#56*/
+    assert !(g0_1 && g0_2); /*#57*/
+    if g0_0 then C_Block(v_forbidden) else
+    if g0_1 then C_Warn(v_caution) else
+    C_Clear
+  )
+}
+/*@clashes*/ /*#61*/  ghost function f_clashes(v_rules: seq<T_Rule>, v_orders: seq<T_Order>, v_new: T_Order, v_s: T_Severity): (v_result: seq<int>)
+  /*#62*/ requires (forall i20: int :: 0 <= i20 < |v_orders| ==> V_Order(v_orders[i20]))
+  /*#63*/ requires V_Order(v_new)
+  /*#64*/ ensures f_exactly(v_rules, v_orders, v_new, v_s, v_result)
+  /*#65*/ ensures ((|v_result| == 0) ==> f_no_clash(v_rules, v_orders, v_new, v_s))
+  /*#60*/ decreases |v_orders|
+{
+  assert |v_orders| > 0 ==> V_Order(v_orders[0]); /*#72*/
+  var g0 := (|v_orders| == 0); /*#66*/
+  var g1 := (|v_orders| > 0); /*#67*/
+  assert g0 || g1; /*#73*/
+  assert !(g0 && g1); /*#74*/
+  assert |v_orders| > 0 ==> v_orders == [v_orders[0]] + v_orders[1..]; /*#75*/
+  if g0 then (var nil21: seq<int> := []; nil21) else
+  (
+    var g1_0 := f_clash(v_rules, v_orders[0], v_new, v_s); /*#68*/
+    var g1_1 := (!f_clash(v_rules, v_orders[0], v_new, v_s)); /*#69*/
+    assert g1_0 || g1_1; /*#70*/
+    assert !(g1_0 && g1_1); /*#71*/
+    if g1_0 then ([v_orders[0].d_drug] + f_clashes(v_rules, v_orders[1..], v_new, v_s)) else
+    f_clashes(v_rules, v_orders[1..], v_new, v_s)
+  )
+}
+/*@symmetric*/ /*#76*/  ghost function f_symmetric(v_rules: seq<T_Rule>, v_x: T_Order, v_y: T_Order): (v_result: bool)
+  /*#77*/ requires V_Order(v_x)
+  /*#78*/ requires V_Order(v_y)
+  /*#79*/ ensures v_result
+{
+  var g0 := (((((f_one_order(v_rules, v_x, v_y, C_Forbidden) && f_one_order(v_rules, v_y, v_x, C_Forbidden)) && f_one_order(v_rules, v_x, v_y, C_Caution)) && f_one_order(v_rules, v_y, v_x, C_Caution)) && f_clash_symmetric(v_rules, v_x, v_y, C_Forbidden)) && f_clash_symmetric(v_rules, v_x, v_y, C_Caution)); /*#80*/
+  assert g0; /*#81*/
+  fact_symmetric(v_rules, v_x, v_y);
+  ((f_main(v_rules, [v_x], v_y).C_Block? == f_main(v_rules, [v_y], v_x).C_Block?) && ((f_main(v_rules, [v_x], v_y) == C_Clear) == (f_main(v_rules, [v_y], v_x) == C_Clear)))
+}
+/*@symmetric*/ lemma fact_symmetric(v_rules: seq<T_Rule>, v_x: T_Order, v_y: T_Order)
+  requires V_Order(v_x)
+  requires V_Order(v_y)
+  /*#79*/ ensures ((((((f_one_order(v_rules, v_x, v_y, C_Forbidden) && f_one_order(v_rules, v_y, v_x, C_Forbidden)) && f_one_order(v_rules, v_x, v_y, C_Caution)) && f_one_order(v_rules, v_y, v_x, C_Caution)) && f_clash_symmetric(v_rules, v_x, v_y, C_Forbidden)) && f_clash_symmetric(v_rules, v_x, v_y, C_Caution)) ==> ((f_main(v_rules, [v_x], v_y).C_Block? == f_main(v_rules, [v_y], v_x).C_Block?) && ((f_main(v_rules, [v_x], v_y) == C_Clear) == (f_main(v_rules, [v_y], v_x) == C_Clear))))
+{
+}
+/*@clash_symmetric*/ /*#82*/  ghost function f_clash_symmetric(v_rules: seq<T_Rule>, v_x: T_Order, v_y: T_Order, v_s: T_Severity): (v_result: bool)
+  /*#83*/ requires V_Order(v_x)
+  /*#84*/ requires V_Order(v_y)
+  /*#85*/ ensures v_result
+{
+  var g0 := true; /*#86*/
+  assert g0; /*#87*/
+  (f_clash(v_rules, v_x, v_y, v_s) == f_clash(v_rules, v_y, v_x, v_s))
+}
+/*@one_order*/ /*#88*/  ghost function f_one_order(v_rules: seq<T_Rule>, v_x: T_Order, v_y: T_Order, v_s: T_Severity): (v_result: bool)
+  /*#89*/ requires V_Order(v_x)
+  /*#90*/ requires V_Order(v_y)
+  /*#91*/ ensures v_result
+{
+  var g0 := true; /*#92*/
+  assert g0; /*#93*/
+  fact_one_order(v_rules, v_x, v_y, v_s);
+  ((f_clashes(v_rules, [v_x][1..], v_y, v_s) == (var nil30: seq<int> := []; nil30)) && ((|f_clashes(v_rules, [v_x], v_y, v_s)| > 0) == f_clash(v_rules, v_x, v_y, v_s)))
+}
+/*@one_order*/ lemma fact_one_order(v_rules: seq<T_Rule>, v_x: T_Order, v_y: T_Order, v_s: T_Severity)
+  requires V_Order(v_x)
+  requires V_Order(v_y)
+  /*#91*/ ensures (true ==> ((f_clashes(v_rules, [v_x][1..], v_y, v_s) == (var nil30: seq<int> := []; nil30)) && ((|f_clashes(v_rules, [v_x], v_y, v_s)| > 0) == f_clash(v_rules, v_x, v_y, v_s))))
+{
+}

@@ -1,0 +1,4 @@
+// Knowing that the divisor is not zero is not enough.
+fn main(a: Int, b: Int) -> Int
+  requires b != 0
+  when true => a / b

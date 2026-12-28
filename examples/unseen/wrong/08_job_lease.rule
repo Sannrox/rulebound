@@ -1,0 +1,164 @@
+// WRONG: finish accepted without comparing the token
+// A nightly export job is one stored record. Workers on several machines claim it, renew their claim and report the end.
+// A worker may stall, lose its claim to another worker and wake up later. Clocks of the workers may differ.
+type Natural = Int where self >= 0
+type Phase = Waiting | Running(Int, Int) | Done(Int, Int) | Dead
+// Running holds worker and the time its claim ends. Done holds the token that finished and the result.
+// token counts claims. The latest claim owns the job, every older token is stale.
+type Job = { version: Natural, token: Natural, max_claims: Natural, phase: Phase }
+// Claim carries the worker. Renew, Fail and Finish carry a token, Finish also the result.
+type Command = Claim(Int) | Renew(Int) | Fail(Int) | Finish(Int, Int)
+type Answer = Own(Int, Int) | Busy(Int) | Accepted | Stale | Over
+type Step = { job: Job, answer: Answer }
+
+fn claim_time() -> Int
+  when true => 60
+
+fn running(p: Phase) -> Bool
+  when true => p is Running(_, _)
+
+fn finished(p: Phase) -> Bool
+  when true => p is Done(_, _)
+
+// Nobody else may take the job now.
+fn held(p: Phase, now: Int) -> Bool
+  match p
+    Running(_, ends) => now < ends
+    Waiting => false
+    Done(_, _) => false
+    Dead => false
+
+fn sound(j: Job) -> Bool
+  when true => j.token <= j.max_claims and token_fits(j)
+
+fn token_fits(j: Job) -> Bool
+  match j.phase
+    Running(_, _) => j.token > 0
+    Done(t, _) => j.token > 0 and t == j.token
+    Waiting => true
+    Dead => true
+
+// Only the worker with the latest token may end the job.
+fn may_end(j: Job, c: Command) -> Bool
+  match c
+    Finish(t, _) => t == j.token and running(j.phase)
+    Fail(t) => t == j.token and running(j.phase)
+    Claim(_) => false
+    Renew(_) => false
+
+fn stored_result(j: Job, c: Command) -> Bool
+  match c
+    Finish(t, r) => j.phase == Done(t, r)
+    Fail(_) => false
+    Claim(_) => false
+    Renew(_) => false
+
+fn owner_kept(before: Phase, after: Phase) -> Bool
+  match before, after
+    Running(w, ends), Running(v, later) => w == v and ends <= later
+    Waiting, _ => false
+    Done(_, _), _ => false
+    Dead, _ => false
+    Running(_, _), Waiting => false
+    Running(_, _), Done(_, _) => false
+    Running(_, _), Dead => false
+
+fn right(j: Job, c: Command, now: Int, s: Step) -> Bool
+  match s.answer
+    // A new claim gets a token nobody had before. A renewal keeps token and worker and never shortens the claim.
+    Own(t, ends) => t == s.job.token and ends >= now + claim_time() and running(s.job.phase)
+      and (c is Claim(_) implies t == j.token + 1 and not held(j.phase, now) and s.job.phase == Running(claimer(c), ends))
+      and (c is not Claim(_) implies c == Renew(t) and t == j.token and owner_kept(j.phase, s.job.phase))
+    Busy(ends) => s.job == j and c is Claim(_) and now < ends and held(j.phase, now)
+    Accepted => may_end(j, c) and s.job.token == j.token and not running(s.job.phase)
+        and (c is Finish(_, _) implies stored_result(s.job, c))
+        and (c is Fail(_) implies not finished(s.job.phase))
+      or s.job == j and stored_result(j, c)
+    Stale => s.job == j and c is not Claim(_) and not may_end(j, c) and not stored_result(j, c)
+    Over => c is Claim(_) and not held(j.phase, now)
+      and (s.job.phase is Done(_, _) or s.job.phase == Dead and (j.phase == Dead or j.token >= j.max_claims))
+
+fn claimer(c: Command) -> Int
+  match c
+    Claim(w) => w
+    Renew(_) => 0
+    Fail(_) => 0
+    Finish(_, _) => 0
+
+fn main(j: Job, c: Command, now: Int) -> Step
+  requires sound(j)
+  ensures sound(result.job)
+  ensures right(j, c, now, result)
+  ensures result.job.token >= j.token and result.job.max_claims == j.max_claims
+  ensures result.job.version == j.version + if_changed(j, result.job)
+  ensures j.phase is Done(_, _) or j.phase == Dead implies result.job == j
+  match c
+    Claim(w) => claim(j, w, now)
+    Renew(t) =>
+      match j.phase
+        Running(w, ends) =>
+          when t == j.token => Step { job = moved(j, j.token, Running(w, max(ends, now + claim_time()))), answer = Own(t, max(ends, now + claim_time())) }
+          when t != j.token => Step { job = j, answer = Stale }
+        Waiting => Step { job = j, answer = Stale }
+        Done(_, _) => Step { job = j, answer = Stale }
+        Dead => Step { job = j, answer = Stale }
+    Fail(t) =>
+      when t == j.token and running(j.phase) and j.token < j.max_claims => Step { job = moved(j, j.token, Waiting), answer = Accepted }
+      when t == j.token and running(j.phase) and j.token >= j.max_claims => Step { job = moved(j, j.token, Dead), answer = Accepted }
+      when not (t == j.token and running(j.phase)) => Step { job = j, answer = Stale }
+    Finish(t, r) =>
+      when j.phase == Done(t, r) => Step { job = j, answer = Accepted }
+      when j.phase != Done(t, r) and running(j.phase) => Step { job = moved(j, j.token, Done(t, r)), answer = Accepted }
+      when j.phase != Done(t, r) and not running(j.phase) => Step { job = j, answer = Stale }
+
+fn claim(j: Job, w: Int, now: Int) -> Step
+  match j.phase
+    Done(_, _) => Step { job = j, answer = Over }
+    Dead => Step { job = j, answer = Over }
+    Waiting => take(j, w, now)
+    Running(_, ends) =>
+      when now < ends => Step { job = j, answer = Busy(ends) }
+      when now >= ends => take(j, w, now)
+
+// A job that made its workers crash too often is not handed out again.
+fn take(j: Job, w: Int, now: Int) -> Step
+  when j.token >= j.max_claims => Step { job = moved(j, j.token, Dead), answer = Over }
+  when j.token < j.max_claims => Step { job = moved(j, j.token + 1, Running(w, now + claim_time())), answer = Own(j.token + 1, now + claim_time()) }
+
+fn moved(j: Job, token: Natural, p: Phase) -> Job
+  when p == j.phase and token == j.token => j
+  when not (p == j.phase and token == j.token) => Job { version = j.version + 1, token = token, max_claims = j.max_claims, phase = p }
+
+fn if_changed(before: Job, after: Job) -> Int
+  when before == after => 0
+  when before != after => 1
+
+type Event = { command: Command, now: Int }
+
+fn history(j: Job, events: List<Event>) -> Job
+  requires sound(j)
+  ensures sound(result)
+  ensures result.token >= j.token
+  ensures j.phase is Done(_, _) implies result == j
+  when len(events) == 0 => j
+  when len(events) > 0 => history(main(j, events[0].command, events[0].now).job, events[1:])
+
+// Once another worker has claimed the job, the old worker can never change it again.
+fn old_worker_is_fenced(j: Job, worker: Int, now: Int, events: List<Event>, late: Int, r: Int) -> Bool
+  requires sound(j)
+  ensures result
+  when true => main(j, Claim(worker), now).answer is Own(_, _) implies
+    main(history(main(j, Claim(worker), now).job, events), Finish(j.token, r), late).answer == Stale
+      and main(history(main(j, Claim(worker), now).job, events), Fail(j.token), late).answer == Stale
+      and main(history(main(j, Claim(worker), now).job, events), Renew(j.token), late).answer == Stale
+
+// A worker that never heard the answer may report the same end again, however late.
+fn finish_twice(j: Job, t: Int, r: Int, now: Int, events: List<Event>, late: Int) -> Bool
+  requires sound(j)
+  ensures result
+  when true => main(j, Finish(t, r), now).answer == Accepted implies main(history(main(j, Finish(t, r), now).job, events), Finish(t, r), late)
+    == Step { job = main(j, Finish(t, r), now).job, answer = Accepted }
+
+// UNSTATED: The host replaces the job only if the stored version equals the version read, in one atomic step, and runs main again after a conflict.
+// UNSTATED: The place that receives the export must refuse a token lower than the highest it has seen, since a stalled worker can still write there.
+// UNSTATED: A job that is never finished is claimed again some day. That needs workers that keep asking.

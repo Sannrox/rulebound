@@ -1,0 +1,4 @@
+fn all(xs: List<Int>) -> Bool
+  when true => true
+fn main(xs: List<Int>) -> Int
+  when true => len(xs)

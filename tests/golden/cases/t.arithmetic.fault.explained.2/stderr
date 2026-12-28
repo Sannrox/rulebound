@@ -1,0 +1,1 @@
+<stdin>:4:3: run post: main(-3, 4): ensures clause 1 failed for result -11: `result == a * b` with a * b = -12, a = -3, b = 4

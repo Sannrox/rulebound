@@ -1,0 +1,11 @@
+// *, / and % bind stronger than + and -, weaker than a unary minus, and go left to right.
+fn main(a: Int, b: Int, c: Int) -> List<Int>
+  requires b > 0 and c > 0
+  when true => [a + b * c, a * b + c, a - b * c, a - b - c, a / b / c, a / b * c, a * c / b,
+    a % b * c, a * b % c, -a / b, -a % b, -(a / b), a - -b * c, a*b+c, a/b-c, a%b]
+
+example 2 + 3 * 4 == 14 and (2 + 3) * 4 == 20
+example 100 / 10 / 5 == 2 and 100 / (10 / 5) == 50
+example 7 - 2 * 3 == 1 and 7 * 2 - 3 == 11
+example 17 % 5 * 3 == 6 and 17 * 3 % 5 == 1
+example 2 * 3 == 6 and 6 == 2 * 3 and 2 * 3 < 3 * 3 and 7 / 2 in [3] and 7 % 2 in 1..2

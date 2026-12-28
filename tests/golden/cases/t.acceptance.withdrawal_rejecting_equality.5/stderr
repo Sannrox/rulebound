@@ -1,0 +1,1 @@
+<stdin>:7:3: run post: main(Account { id = 42, balance = 100 }, 100): ensures clause 1 failed for result Insufficient: `(result == Insufficient) == (n > a.balance)` with (result == Insufficient) = true, (n > a.balance) = false, n = 100, a = Account { id = 42, balance = 100 }, called from example 1 at line 12

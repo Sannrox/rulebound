@@ -1,0 +1,18 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#2*/  ghost function f_main(v_xs: seq<int>): (v_result: bool)
+  /*#3*/ ensures v_result
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#4*/
+  var g1 := (|v_xs| > 0); /*#5*/
+  assert g0 || g1; /*#6*/
+  assert !(g0 && g1); /*#7*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#8*/
+  if g0 then true else
+  ((v_xs[0] == v_xs[0]) && f_main(v_xs[1..]))
+}

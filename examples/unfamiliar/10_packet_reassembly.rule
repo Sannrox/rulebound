@@ -1,0 +1,77 @@
+// Receive side of a reliable transport: in-order delivery from out-of-order packets.
+// `next` is the lowest sequence number not yet delivered (the cumulative acknowledgement).
+// `held` are the packets that arrived early and wait for the gap before them to fill.
+type Raw = { next: Int, held: List<Int> }
+type Window = Raw where sound(self)
+
+fn unique(xs: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] not in xs[1:] and unique(xs[1:])
+
+fn all_above(xs: List<Int>, bound: Int) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] > bound and all_above(xs[1:], bound)
+
+// Nothing is held twice and nothing held is already deliverable.
+fn sound(w: Raw) -> Bool
+  when true => unique(w.held) and all_above(w.held, w.next)
+
+// Reference definition: every sequence number from lo up to hi - 1 is in xs.
+fn all_present(xs: List<Int>, lo: Int, hi: Int) -> Bool
+  requires lo <= hi
+  when lo == hi => true
+  when lo < hi => hi - 1 in xs and all_present(xs, lo, hi - 1)
+
+// Every element of xs at or above bound is in ys.
+fn kept(xs: List<Int>, bound: Int, ys: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => (xs[0] < bound or xs[0] in ys) and kept(xs[1:], bound, ys)
+
+fn subset(xs: List<Int>, ys: List<Int>) -> Bool
+  when len(xs) == 0 => true
+  when len(xs) > 0 => xs[0] in ys and subset(xs[1:], ys)
+
+// Removes the first occurrence of x.
+fn remove(xs: List<Int>, x: Int) -> List<Int>
+  requires x in xs
+  ensures len(result) == len(xs) - 1
+  ensures multiset(result + [x]) == multiset(xs)
+  when xs[0] == x => xs[1:]
+  when xs[0] != x => [xs[0]] + remove(xs[1:], x)
+
+// Accepts one packet. The acknowledgement only moves forward, moves only across packets
+// that have arrived, and stops at the first gap. Packets beyond the gap stay held.
+fn main(w: Window, seq: Int) -> Window
+  ensures result.next >= w.next
+  ensures (seq < w.next or seq in w.held) implies result == w
+  ensures all_present(w.held + [seq], w.next, result.next)
+  ensures result.next not in w.held + [seq]
+  ensures kept(w.held + [seq], result.next, result.held)
+  ensures subset(result.held, w.held + [seq])
+  when seq < w.next or seq in w.held => w
+  when seq >= w.next and seq not in w.held => drain(w.next, w.held + [seq])
+
+// Delivers held packets for as long as the next expected one is there.
+fn drain(next: Int, held: List<Int>) -> Window
+  requires unique(held)
+  requires all_above(held, next - 1)
+  ensures result.next >= next
+  ensures all_present(held, next, result.next)
+  ensures result.next not in held
+  ensures kept(held, result.next, result.held)
+  ensures subset(result.held, held)
+  when next in held => drain(next + 1, remove(held, next))
+  when next not in held => Raw { next = next, held = held }
+
+example main(Raw { next = 0, held = [] }, 0) == Raw { next = 1, held = [] }
+example main(Raw { next = 0, held = [] }, 2) == Raw { next = 0, held = [2] }
+example main(Raw { next = 0, held = [2] }, 1) == Raw { next = 0, held = [2, 1] }
+example main(Raw { next = 0, held = [2, 1] }, 0) == Raw { next = 3, held = [] }
+example main(Raw { next = 0, held = [2, 1, 4] }, 0) == Raw { next = 3, held = [4] }
+example main(Raw { next = 5, held = [7] }, 3) == Raw { next = 5, held = [7] }
+example main(Raw { next = 5, held = [7] }, 7) == Raw { next = 5, held = [7] }
+example main(Raw { next = 5, held = [7, 9] }, 6) == Raw { next = 5, held = [7, 9, 6] }
+example main(Raw { next = 5, held = [7, 9, 6] }, 5) == Raw { next = 8, held = [9] }
+example not sound(Raw { next = 5, held = [5] })
+example not sound(Raw { next = 5, held = [7, 7] })
+example remove([4, 2, 4], 4) == [2, 4]

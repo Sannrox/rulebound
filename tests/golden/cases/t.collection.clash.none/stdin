@@ -1,0 +1,11 @@
+type Found = Some(Int) | None
+fn x(n: Int) -> Int
+  when true => n
+fn main(found: Found, xs: List<Int>) -> Bool
+  match found
+    Some(x) => x > 0
+    None => all(x in xs, x > 0) and any(x in xs, x > 1)
+
+example main(None, [1, 2])
+example not main(None, [1])
+example x(3) == 3

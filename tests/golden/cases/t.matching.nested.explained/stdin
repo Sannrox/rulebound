@@ -1,0 +1,9 @@
+fn f(x: Int) -> Int
+  when x > 0 =>
+    when x > 5 => 1
+    when x <= 5 => 2
+  when x <= 0 => 3
+
+fn main(x: Int, y: Int) -> Int
+  when f(x) + y > 3 => 1
+  when f(x) + y < 3 => 2

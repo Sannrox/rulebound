@@ -1,0 +1,105 @@
+// A coupon campaign gives out a limited number of discounts, one per customer.
+// The campaign is one stored record. Several shop servers change it, and a server may crash and ask again.
+type Natural = Int where self >= 0
+type Use = { request: Int, customer: Int }
+type Campaign = { version: Natural, limit: Natural, open: Bool, uses: List<Use> }
+type Reason = SoldOut | AlreadyUsed | Closed | RequestReused
+// Commit asks the host to replace the campaign whose version was read. Only then may the customer see the discount.
+// Granted repeats an answer already stored and writes nothing.
+type Decision = Commit(Campaign) | Granted | Refuse(Reason)
+
+fn request_known(uses: List<Use>, request: Int) -> Bool
+  when true => any(u in uses, u.request == request)
+
+fn customer_known(uses: List<Use>, customer: Int) -> Bool
+  when true => any(u in uses, u.customer == customer)
+
+fn sound(c: Campaign) -> Bool
+  when true => len(c.uses) <= c.limit
+    and all(i in 0..len(c.uses), all(j in 0..i,
+      c.uses[i].customer != c.uses[j].customer and c.uses[i].request != c.uses[j].request))
+
+fn grantable(c: Campaign, u: Use) -> Bool
+  when true => c.open and len(c.uses) < c.limit
+    and not request_known(c.uses, u.request) and not customer_known(c.uses, u.customer)
+
+fn justified(c: Campaign, u: Use, r: Reason) -> Bool
+  match r
+    SoldOut => len(c.uses) >= c.limit
+    AlreadyUsed => customer_known(c.uses, u.customer)
+    Closed => not c.open
+    RequestReused => request_known(c.uses, u.request)
+
+fn right(c: Campaign, u: Use, d: Decision) -> Bool
+  match d
+    Commit(after) => grantable(c, u) and sound(after)
+      and after == ((c with uses = c.uses + [u]) with version = c.version + 1)
+    Granted => u in c.uses
+    Refuse(r) => u not in c.uses and justified(c, u, r)
+
+fn main(c: Campaign, u: Use) -> Decision
+  requires sound(c)
+  ensures right(c, u, result)
+  ensures grantable(c, u) implies result is Commit(_)
+  ensures u in c.uses implies result == Granted
+  when u in c.uses => Granted
+  when u not in c.uses =>
+    when request_known(c.uses, u.request) => Refuse(RequestReused)
+    when not request_known(c.uses, u.request) and customer_known(c.uses, u.customer) => Refuse(AlreadyUsed)
+    when not request_known(c.uses, u.request) and not customer_known(c.uses, u.customer) =>
+      when not c.open => Refuse(Closed)
+      when c.open and len(c.uses) >= c.limit => Refuse(SoldOut)
+      when c.open and len(c.uses) < c.limit => Commit((c with uses = c.uses + [u]) with version = c.version + 1)
+
+// The store as the host must run it: a write made from an old version changes nothing.
+fn store(now: Campaign, read: Campaign, d: Decision) -> Campaign
+  match d
+    Commit(after) =>
+      when now.version == read.version => after
+      when now.version != read.version => now
+    Granted => now
+    Refuse(_) => now
+
+// One attempt that reads and writes without anybody in between.
+fn attempt(c: Campaign, u: Use) -> Campaign
+  requires sound(c)
+  ensures sound(result)
+  ensures all(x in c.uses, x in result.uses)
+  ensures result.version >= c.version
+  when true => store(c, c, main(c, u))
+
+fn others(c: Campaign, us: List<Use>) -> Campaign
+  requires sound(c)
+  ensures sound(result)
+  ensures all(x in c.uses, x in result.uses)
+  ensures result.version >= c.version
+  when len(us) == 0 => c
+  when len(us) > 0 => others(attempt(c, us[0]), us[1:])
+
+// Asking again after a lost answer gives the same discount, whatever others did since, and stores nothing new.
+fn retry_is_granted(c: Campaign, u: Use, between: List<Use>) -> Bool
+  requires sound(c)
+  ensures result
+  when true => main(c, u) is Commit(_) implies
+    u in attempt(c, u).uses and u in others(attempt(c, u), between).uses
+      and main(others(attempt(c, u), between), u) == Granted
+
+// Two servers that read the same campaign: the later write is lost and the campaign stays within its limit.
+fn race_is_safe(c: Campaign, first: Use, second: Use) -> Bool
+  requires sound(c)
+  ensures result
+  when true => sound(store(attempt(c, first), c, main(c, second)))
+    and (main(c, first) is Commit(_) implies store(attempt(c, first), c, main(c, second)) == attempt(c, first))
+
+// UNSTATED: The host writes a Commit only if the stored version still equals the version read, in one atomic step, and runs main again after a conflict.
+// UNSTATED: The customer sees the discount only after the write is durable.
+// UNSTATED: A server that asks again after a crash uses the same request number as before.
+
+example main(Campaign { version = 3, limit = 2, open = true, uses = [Use { request = 1, customer = 7 }] }, Use { request = 2, customer = 8 }) == Commit(Campaign { version = 4, limit = 2, open = true, uses = [Use { request = 1, customer = 7 }, Use { request = 2, customer = 8 }] })
+example main(Campaign { version = 3, limit = 1, open = true, uses = [Use { request = 1, customer = 7 }] }, Use { request = 1, customer = 7 }) == Granted
+example main(Campaign { version = 3, limit = 1, open = false, uses = [Use { request = 1, customer = 7 }] }, Use { request = 1, customer = 7 }) == Granted
+example main(Campaign { version = 3, limit = 1, open = true, uses = [Use { request = 1, customer = 7 }] }, Use { request = 2, customer = 8 }) == Refuse(SoldOut)
+example main(Campaign { version = 3, limit = 5, open = true, uses = [Use { request = 1, customer = 7 }] }, Use { request = 2, customer = 7 }) == Refuse(AlreadyUsed)
+example main(Campaign { version = 3, limit = 5, open = true, uses = [Use { request = 1, customer = 7 }] }, Use { request = 1, customer = 8 }) == Refuse(RequestReused)
+example main(Campaign { version = 0, limit = 5, open = false, uses = [] }, Use { request = 1, customer = 8 }) == Refuse(Closed)
+example race_is_safe(Campaign { version = 0, limit = 1, open = true, uses = [] }, Use { request = 1, customer = 7 }, Use { request = 2, customer = 8 })

@@ -1,0 +1,43 @@
+type Pair = { a: Int, items: List<Int> }
+
+fn pick(c: Int, ok: Bool) -> Int
+  ensures result == c
+  when true => c
+
+fn pair(c: Int, d: Int) -> Int
+  ensures result == c
+  when true => c
+
+fn inside(xs: List<Int>, i: Int) -> Bool
+  when true => i in xs
+
+// The same kinds of term with nothing in them that spoils them, so the backend is asked
+// and proves the program.
+fn call(xs: List<Int>, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, pick(i, inside(xs, m)) >= 0)
+
+fn second(n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, pair(i, m) >= 0 and pick(i, m > 0) >= 0)
+
+fn read(xs: List<Int>, n: Int) -> Bool
+  requires n in 0..len(xs)
+  when true => all(i in 0..n, xs[1:][i] > 0 or xs[i] <= 0 or i == n)
+
+fn slice(xs: List<Int>, ys: List<Int>, m: Int) -> Bool
+  requires m in 0..len(xs)
+  when true => all(i in 0..m, xs[i:m] != ys or len(ys) == m - i)
+
+fn member(xs: List<Int>, ys: List<Int>, n: Int) -> Bool
+  when true => all(i in 0..n, i in xs + ys or i not in xs)
+
+fn built(xs: List<Int>, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, [i, m * 2] != xs or len(xs) == 2)
+
+fn record(p: Pair, n: Int, m: Int) -> Bool
+  when true => all(i in 0..n, Pair { a = i, items = [m] } != p or p.a == i)
+
+fn main(n: Int) -> Bool
+  ensures result
+  when true => all(i in 0..n, pair(i, n) == i)
+
+example main(3)

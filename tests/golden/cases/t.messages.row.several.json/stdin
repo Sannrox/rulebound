@@ -1,0 +1,13 @@
+// Only the third of four rows breaks the guarantee.
+fn grade(n: Int) -> Int
+  ensures result in 0..4
+  when n < 0 => 0
+  when n in 0..50 => 1
+  when n in 50..90 => 4
+  when n >= 90 => 3
+
+fn main(n: Int) -> Int
+  ensures result >= 0
+  when true => grade(n)
+
+example main(10) == 1

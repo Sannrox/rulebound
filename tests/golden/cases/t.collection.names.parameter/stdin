@@ -1,0 +1,6 @@
+type Flags = { all: Bool, any: List<Int> }
+fn main(all: Int, any: List<Int>) -> Flags
+  when true => Flags { all = all in any, any = any + [all] }
+
+example main(1, [2]).all == false
+example main(1, [2]).any == [2, 1]

@@ -1,0 +1,23 @@
+checked: examples: 0 passed
+unresolved: call reads, slices and calls are defined (line 13): `when true => all(i in 0..n, pick(i, m > 0) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: read reads, slices and calls are defined (line 17): `when true => all(i in 0..n, xs[m + 1:][i] > 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: slice reads, slices and calls are defined (line 21): `when true => all(i in 0..m, xs[i:m + 1] != ys)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: member reads, slices and calls are defined (line 25): `when true => all(i in 0..n, i in xs[m + 1:])`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: built reads, slices and calls are defined (line 28): `when true => all(i in 0..n, [i, m + 1] != xs)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: record reads, slices and calls are defined (line 31): `when true => all(i in 0..n, Pair { a = i, items = [m - 1] } != p)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: checked reads, slices and calls are defined (line 35): `when true => all(i in 0..len(lines[n]), lines[n][i] > 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: inner reads, slices and calls are defined (line 38): `when true => all(i in 0..n, all(j in 0..n, pair(i, j) >= i))`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: clause requires clause 2 (line 42): `requires all(i in 0..n, pair(i, m - 1) >= 0)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+unresolved: clause ensures clause 1 (line 43): `ensures any(i in 0..n + 1, pick(i, not (m > 0)) == result)`: the backend cannot use this range test. It needs i as an index, an argument or a factor in a term with no +, -, comparison or checked value in it
+checked: witness pick: 12 tried, 12 admitted. 12 admitted inputs passed out of 12 generated
+checked: witness pair: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness call: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+checked: witness read: 500 tried, 219 admitted. 219 admitted inputs passed out of 500 generated
+checked: witness slice: 500 tried, 172 admitted. 172 admitted inputs passed out of 500 generated
+checked: witness member: 500 tried, 176 admitted. 176 admitted inputs passed out of 500 generated
+checked: witness built: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness record: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness checked: 180 tried, 66 admitted. 66 admitted inputs passed out of 180 generated
+checked: witness inner: 6 tried, 6 admitted. 6 admitted inputs passed out of 6 generated
+checked: witness clause: 24 tried, 24 admitted. 24 admitted inputs passed out of 24 generated
+checked: witness main: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated

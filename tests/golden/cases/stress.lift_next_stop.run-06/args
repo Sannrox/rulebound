@@ -1,0 +1,4 @@
+run
+examples/stress/lift_next_stop.rule
+Car { at = 40, dir = Up }
+[40]

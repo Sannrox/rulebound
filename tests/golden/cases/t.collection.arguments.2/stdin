@@ -1,0 +1,3 @@
+fn main(ok: Bool, xs: List<Int>) -> List<Int>
+  requires ok
+  when true => xs

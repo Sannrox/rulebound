@@ -1,0 +1,4 @@
+type X = Int where R { x = self }.x == self
+type R = { x: X }
+fn main(x: Int) -> Int
+  when true => x

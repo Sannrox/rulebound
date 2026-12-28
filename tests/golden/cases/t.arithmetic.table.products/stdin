@@ -1,0 +1,6 @@
+// 0 * -3 is 0, -2 * 3 is -6 and -2 * -3 is 6.
+fn main() -> List<Int>
+  ensures result == [0, -6, 6]
+  when true => [0 * -3, -2 * 3, -2 * -3]
+
+example main() == [0, -6, 6]

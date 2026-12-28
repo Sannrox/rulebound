@@ -1,0 +1,32 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#1*/  ghost function f_main(v_a: int, v_b: int): (v_result: bool)
+  /*#2*/ requires (v_b > 0)
+  /*#3*/ ensures v_result
+{
+  var g0 := true; /*#4*/
+  assert g0; /*#5*/
+  (v_a == (((var d1 := v_b; assert {:error "divisor might not be positive"} d1 > 0; (v_a / d1)) * v_b) + (var d2 := v_b; assert {:error "divisor might not be positive"} d2 > 0; (v_a % d2))))
+}
+/*@bounded*/ /*#6*/  ghost function f_bounded(v_a: int, v_b: int): (v_result: int)
+  /*#7*/ requires (v_b > 0)
+  /*#8*/ ensures ((0 <= v_result) && (v_result < v_b))
+  /*#9*/ ensures (v_result == (v_a - ((var d3 := v_b; assert {:error "divisor might not be positive"} d3 > 0; (v_a / d3)) * v_b)))
+{
+  var g0 := true; /*#10*/
+  assert g0; /*#11*/
+  (var d4 := v_b; assert {:error "divisor might not be positive"} d4 > 0; (v_a % d4))
+}
+/*@up*/ /*#12*/  ghost function f_up(v_a: int, v_b: int): (v_result: int)
+  /*#13*/ requires (v_b > 0)
+  /*#14*/ ensures ((v_result * v_b) >= v_a)
+  /*#15*/ ensures (((v_result - 1) * v_b) < v_a)
+{
+  var g0 := true; /*#16*/
+  assert g0; /*#17*/
+  (var d5 := v_b; assert {:error "divisor might not be positive"} d5 > 0; (((v_a + v_b) - 1) / d5))
+}

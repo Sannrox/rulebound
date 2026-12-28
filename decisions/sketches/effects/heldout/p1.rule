@@ -1,0 +1,51 @@
+// A cold room reports its temperature. Too warm starts the backup chiller,
+// and a room that stays warm for half an hour needs a technician.
+type Count = Int where self >= 0
+type Cooling = Normal | Backup(Int)
+type Visit = NotCalled | CalledAt(Int)
+type Room = { version: Count, seen: Count, cooling: Cooling, visit: Visit }
+type Event = Measured(Int) | SensorSilent | Serviced
+type Report = { number: Count, minute: Int, event: Event }
+type Chiller = StartBackup | LeaveChiller
+type Pager = PageTechnician(Int) | NoPage
+type Step = { room: Room, chiller: Chiller, pager: Pager }
+
+fn warmest() -> Int
+  when true => 7
+
+fn quiet(room: Room) -> Step
+  when true => Step { room = room, chiller = LeaveChiller, pager = NoPage }
+
+fn page(room: Room, minute: Int) -> Step
+  when true => Step { room = room with visit = CalledAt(minute), chiller = LeaveChiller, pager = PageTechnician(minute) }
+
+fn judge(room: Room, minute: Int, event: Event) -> Step
+  ensures result.room.version == room.version and result.room.seen == room.seen
+  match event, room.cooling, room.visit
+    Serviced, _, _ => quiet((room with cooling = Normal) with visit = NotCalled)
+    SensorSilent, _, NotCalled => page(room, minute)
+    SensorSilent, _, CalledAt(_) => quiet(room)
+    Measured(d), Normal, _ =>
+      when d <= warmest() => quiet(room)
+      when d > warmest() => Step { room = room with cooling = Backup(minute), chiller = StartBackup, pager = NoPage }
+    Measured(d), Backup(since), NotCalled =>
+      when d > warmest() and minute >= since + 30 => page(room, minute)
+      when d <= warmest() or minute < since + 30 => quiet(room)
+    Measured(_), Backup(_), CalledAt(_) => quiet(room)
+
+fn main(room: Room, report: Report) -> Step
+  ensures report.number <= room.seen implies result.room == room
+  ensures report.number > room.seen implies result.room.version == room.version + 1
+  ensures result.chiller == StartBackup implies result.room.cooling == Backup(report.minute)
+  ensures result.pager is PageTechnician(_) implies room.visit == NotCalled and result.room.visit == CalledAt(report.minute)
+  when report.number <= room.seen => quiet(room)
+  when report.number > room.seen => judge((room with version = room.version + 1) with seen = report.number, report.minute, report.event)
+
+fn repeat_is_ignored(room: Room, report: Report) -> Bool
+  ensures result
+  when true => main(main(room, report).room, report) == quiet(main(room, report).room)
+
+example main(Room { version = 4, seen = 9, cooling = Normal, visit = NotCalled }, Report { number = 10, minute = 100, event = Measured(8) }) == Step { room = Room { version = 5, seen = 10, cooling = Backup(100), visit = NotCalled }, chiller = StartBackup, pager = NoPage }
+example main(Room { version = 5, seen = 10, cooling = Backup(100), visit = NotCalled }, Report { number = 11, minute = 130, event = Measured(8) }).pager == PageTechnician(130)
+example main(Room { version = 5, seen = 10, cooling = Backup(100), visit = NotCalled }, Report { number = 11, minute = 129, event = Measured(8) }).pager == NoPage
+example repeat_is_ignored(Room { version = 0, seen = 0, cooling = Normal, visit = NotCalled }, Report { number = 1, minute = 5, event = SensorSilent })

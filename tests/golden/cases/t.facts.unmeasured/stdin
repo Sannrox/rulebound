@@ -1,0 +1,14 @@
+// up ends, but only by the distance n - i, which is no measure the translation proposes.
+// The fact is true. Nothing may be reported proved while up is not shown to end.
+fn up(i: Int, n: Int) -> Int
+  requires i <= n
+  ensures result >= 0
+  when i == n => 0
+  when i < n => 1 + up(i + 1, n)
+
+fn main(i: Int, n: Int) -> Bool
+  requires i <= n
+  ensures result
+  when true => up(i, n) == n - i
+
+example main(2, 5)

@@ -1,0 +1,5 @@
+type Found = Some(Int) | None
+fn main(found: Found, xs: List<Int>) -> Bool
+  match found
+    Some(x) => any(x in xs, x > 0)
+    None => false

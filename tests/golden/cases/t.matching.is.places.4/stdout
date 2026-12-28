@@ -1,0 +1,4 @@
+checked: examples: 4 passed
+checked: cases kind: 19 tried, 9 admitted. 9 admitted inputs passed out of 19 generated
+checked: cases opened: 19 tried, 9 admitted. 9 admitted inputs passed out of 19 generated
+checked: cases main: 466 tried, 466 admitted. 466 admitted inputs passed out of 466 generated

@@ -1,0 +1,4 @@
+checked: examples: 3 passed
+checked: cases main: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases bounded: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases up: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated

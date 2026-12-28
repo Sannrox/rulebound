@@ -1,0 +1,8 @@
+fn pair(a: Int, b: Int) -> Int
+  when true => a
+
+// The only term that reads i also reads j, which the inner test binds.
+fn main(n: Int) -> Bool
+  when true => all(i in 0..n, all(j in 0..n, pair(i, j) >= i))
+
+example main(2)

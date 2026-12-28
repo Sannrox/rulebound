@@ -1,0 +1,16 @@
+// A list of lists whose elements are all one long inner list. Building it costs steps by
+// the outer list alone. Reading it counts every level, so the call that takes it ends in
+// the step budget before anything walks the 12 million numbers inside.
+fn grow(n: Int, xs: List<Int>) -> List<Int>
+  requires n >= 0
+  when n == 0 => xs
+  when n > 0 => grow(n - 1, xs) + grow(n - 1, xs)
+
+fn wide(n: Int, xss: List<List<Int>>) -> List<List<Int>>
+  requires n >= 0
+  when n == 0 => xss
+  when n > 0 => wide(n - 1, xss) + wide(n - 1, xss)
+
+fn main(xss: List<List<Int>>, read: Bool) -> Int
+  when read => len(xss)
+  when not read => 0

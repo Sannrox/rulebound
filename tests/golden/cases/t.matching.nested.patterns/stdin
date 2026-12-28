@@ -1,0 +1,8 @@
+type Tok = Open(Int) | Close(Int) | Text
+fn main(a: Tok, b: Tok, n: Int) -> Int
+  when n > 0 =>
+    match a, b
+      Open(x), Close(y) => x + y
+      Text => 0
+      _, _ => 1
+  when n <= 0 => 0

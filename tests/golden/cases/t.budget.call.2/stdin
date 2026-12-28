@@ -1,0 +1,10 @@
+// A call reads each argument to look itself up, and each argument is counted on its own.
+// Two lists of 15 elements cost nothing more, one of 16 costs one step a call.
+fn spin(k: Int, xs: List<Int>, ys: List<Int>) -> Int
+  requires k >= 0
+  when k == 0 => len(xs) + len(ys)
+  when k > 0 => spin(k - 1, xs, ys)
+
+fn main(k: Int, xs: List<Int>, ys: List<Int>) -> Int
+  requires k >= 0
+  when true => spin(k, xs, ys)

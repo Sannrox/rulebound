@@ -1,0 +1,4 @@
+run
+examples/transfer.rule
+Pair { debit = 100, credit = 0 }
+80

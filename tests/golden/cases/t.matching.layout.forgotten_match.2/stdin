@@ -1,0 +1,10 @@
+type Choice = Chosen(Int) | NoMatch
+fn pick(n: Int) -> Choice
+  when n > 0 => Chosen(n)
+  when n <= 0 => NoMatch
+
+fn main(n: Int, m: Int) -> Int
+  when n > m =>
+    NoMatch => m
+    Chosen(w) => w
+  when n <= m => m

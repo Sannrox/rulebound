@@ -1,0 +1,1 @@
+<stdin>:2:3: run post: main(0): ensures clause 1 failed for result 0: `result > a` with a = 0

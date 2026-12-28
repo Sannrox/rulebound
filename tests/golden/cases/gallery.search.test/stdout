@@ -1,0 +1,4 @@
+checked: examples: 3 passed
+checked: cases valid: 500 tried, 279 admitted. 279 admitted inputs passed out of 500 generated
+checked: cases main: 502 tried, 502 admitted. 502 admitted inputs passed out of 502 generated
+checked: cases scan: 850 tried, 551 admitted. 551 admitted inputs passed out of 850 generated

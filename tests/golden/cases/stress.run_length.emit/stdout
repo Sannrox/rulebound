@@ -1,0 +1,89 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Run = C_Run(d_value: int, d_count: int)
+/*@Count*/ /*#1*/ ghost predicate V_Count(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Run*/ /*#2*/ ghost predicate V_Run(v: T_Run)
+{
+  V_Count(v.d_count)
+}
+/*@main*/ /*#4*/  ghost function f_main(v_xs: seq<int>): (v_result: seq<T_Run>)
+  /*#5*/ ensures (forall i1: int :: 0 <= i1 < |v_result| ==> V_Run(v_result[i1]))
+  /*#6*/ ensures (f_expand(v_result) == v_xs)
+  /*#7*/ ensures f_canonical(v_result)
+  /*#8*/ ensures (|v_result| <= |v_xs|)
+  /*#3*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#9*/
+  var g1 := (|v_xs| > 0); /*#10*/
+  assert g0 || g1; /*#11*/
+  assert !(g0 && g1); /*#12*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#13*/
+  if g0 then (var nil2: seq<T_Run> := []; nil2) else
+  f_push(v_xs[0], f_main(v_xs[1..]))
+}
+/*@push*/ /*#14*/  ghost function f_push(v_x: int, v_runs: seq<T_Run>): (v_result: seq<T_Run>)
+  /*#15*/ requires (forall i3: int :: 0 <= i3 < |v_runs| ==> V_Run(v_runs[i3]))
+  /*#16*/ requires f_canonical(v_runs)
+  /*#17*/ ensures (forall i4: int :: 0 <= i4 < |v_result| ==> V_Run(v_result[i4]))
+  /*#18*/ ensures (f_expand(v_result) == ([v_x] + f_expand(v_runs)))
+  /*#19*/ ensures f_canonical(v_result)
+  /*#20*/ ensures (|v_result| <= (|v_runs| + 1))
+{
+  assert |v_runs| > 0 ==> V_Run(v_runs[0]); /*#27*/
+  var g0 := (|v_runs| == 0); /*#21*/
+  var g1 := ((|v_runs| > 0) && (v_runs[0].d_value == v_x)); /*#23*/
+  var g2 := ((|v_runs| > 0) && (v_runs[0].d_value != v_x)); /*#25*/
+  assert g0 || g1 || g2; /*#28*/
+  assert !(g0 && g1); /*#29*/
+  assert !(g0 && g2); /*#30*/
+  assert !(g1 && g2); /*#31*/
+  assert |v_runs| > 0 ==> v_runs == [v_runs[0]] + v_runs[1..]; /*#32*/
+  if g0 then [(var c5 := C_Run(v_x, 1); assert V_Run(c5); /*#22*/ c5)] else
+  if g1 then ([(var c6 := v_runs[0].(d_count := (v_runs[0].d_count + 1)); assert V_Run(c6); /*#24*/ c6)] + v_runs[1..]) else
+  ([(var c7 := C_Run(v_x, 1); assert V_Run(c7); /*#26*/ c7)] + v_runs)
+}
+/*@expand*/ /*#34*/  ghost function f_expand(v_runs: seq<T_Run>): (v_result: seq<int>)
+  /*#35*/ requires (forall i8: int :: 0 <= i8 < |v_runs| ==> V_Run(v_runs[i8]))
+  /*#33*/ decreases |v_runs|
+{
+  assert |v_runs| > 0 ==> V_Run(v_runs[0]); /*#38*/
+  var g0 := (|v_runs| == 0); /*#36*/
+  var g1 := (|v_runs| > 0); /*#37*/
+  assert g0 || g1; /*#39*/
+  assert !(g0 && g1); /*#40*/
+  assert |v_runs| > 0 ==> v_runs == [v_runs[0]] + v_runs[1..]; /*#41*/
+  if g0 then (var nil9: seq<int> := []; nil9) else
+  (f_repeat(v_runs[0].d_value, v_runs[0].d_count) + f_expand(v_runs[1..]))
+}
+/*@repeat*/ /*#43*/  ghost function f_repeat(v_v: int, v_n: int): (v_result: seq<int>)
+  /*#44*/ requires (v_n >= 0)
+  /*#45*/ ensures (|v_result| == v_n)
+  /*#42*/ decreases v_n
+{
+  var g0 := (v_n == 0); /*#46*/
+  var g1 := (v_n > 0); /*#47*/
+  assert g0 || g1; /*#48*/
+  assert !(g0 && g1); /*#49*/
+  if g0 then (var nil10: seq<int> := []; nil10) else
+  ([v_v] + f_repeat(v_v, (v_n - 1)))
+}
+/*@canonical*/ /*#51*/  ghost function f_canonical(v_runs: seq<T_Run>): (v_result: bool)
+  /*#52*/ requires (forall i11: int :: 0 <= i11 < |v_runs| ==> V_Run(v_runs[i11]))
+  /*#50*/ decreases |v_runs|
+{
+  assert |v_runs| > 0 ==> V_Run(v_runs[0]); /*#55*/
+  var g0 := (|v_runs| < 2); /*#53*/
+  var g1 := (|v_runs| >= 2); /*#54*/
+  assert g0 || g1; /*#56*/
+  assert !(g0 && g1); /*#57*/
+  assert |v_runs| > 0 ==> v_runs == [v_runs[0]] + v_runs[1..]; /*#58*/
+  if g0 then true else
+  ((v_runs[0].d_value != v_runs[1].d_value) && f_canonical(v_runs[1..]))
+}

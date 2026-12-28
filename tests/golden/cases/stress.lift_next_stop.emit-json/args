@@ -1,0 +1,3 @@
+emit
+examples/stress/lift_next_stop.rule
+--json

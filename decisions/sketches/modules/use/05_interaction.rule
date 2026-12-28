@@ -1,0 +1,71 @@
+use "pharmacy_shared.rule"
+
+type Severity = Caution | Forbidden
+// A rule names two drugs. The order of the two has no meaning.
+type Rule = { a: Int, b: Int, severity: Severity }
+// Both lists name the drugs already ordered that clash, one entry per order.
+type Decision = Clear | Warn(List<Int>) | Block(List<Int>)
+
+fn pair_rule(rules: List<Rule>, x: Int, y: Int, s: Severity) -> Bool
+  when true => any(r in rules, r.severity == s and (r.a == x and r.b == y or r.a == y and r.b == x))
+
+fn clash(rules: List<Rule>, o: Order, new: Order, s: Severity) -> Bool
+  when true => overlaps(o, new) and pair_rule(rules, o.drug, new.drug, s)
+
+// ds names exactly the clashing drugs of this severity: none missing, none invented.
+fn exactly(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity, ds: List<Int>) -> Bool
+  when true => all(o in orders, clash(rules, o, new, s) implies o.drug in ds)
+    and all(d in ds, any(o in orders, o.drug == d and clash(rules, o, new, s)))
+
+fn no_clash(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity) -> Bool
+  when true => all(o in orders, not clash(rules, o, new, s))
+
+fn right(rules: List<Rule>, orders: List<Order>, new: Order, d: Decision) -> Bool
+  match d
+    Clear => no_clash(rules, orders, new, Forbidden) and no_clash(rules, orders, new, Caution)
+    Warn(ds) => len(ds) > 0 and no_clash(rules, orders, new, Forbidden) and exactly(rules, orders, new, Caution, ds)
+    Block(ds) => len(ds) > 0 and exactly(rules, orders, new, Forbidden, ds)
+
+fn main(rules: List<Rule>, orders: List<Order>, new: Order) -> Decision
+  ensures right(rules, orders, new, result)
+  match clashes(rules, orders, new, Forbidden), clashes(rules, orders, new, Caution)
+    forbidden, caution =>
+      when len(forbidden) > 0 => Block(forbidden)
+      when len(forbidden) == 0 and len(caution) > 0 => Warn(caution)
+      when len(forbidden) == 0 and len(caution) == 0 => Clear
+
+fn clashes(rules: List<Rule>, orders: List<Order>, new: Order, s: Severity) -> List<Int>
+  ensures exactly(rules, orders, new, s, result)
+  ensures len(result) == 0 implies no_clash(rules, orders, new, s)
+  when len(orders) == 0 => []
+  when len(orders) > 0 =>
+    when clash(rules, orders[0], new, s) => [orders[0].drug] + clashes(rules, orders[1:], new, s)
+    when not clash(rules, orders[0], new, s) => clashes(rules, orders[1:], new, s)
+
+// It does not matter which of two drugs is prescribed first.
+fn symmetric(rules: List<Rule>, x: Order, y: Order) -> Bool
+  ensures result
+  when one_order(rules, x, y, Forbidden) and one_order(rules, y, x, Forbidden)
+    and one_order(rules, x, y, Caution) and one_order(rules, y, x, Caution)
+    and clash_symmetric(rules, x, y, Forbidden) and clash_symmetric(rules, x, y, Caution) =>
+    (main(rules, [x], y) is Block(_)) == (main(rules, [y], x) is Block(_))
+      and (main(rules, [x], y) == Clear) == (main(rules, [y], x) == Clear)
+
+fn clash_symmetric(rules: List<Rule>, x: Order, y: Order, s: Severity) -> Bool
+  ensures result
+  when true => clash(rules, x, y, s) == clash(rules, y, x, s)
+
+fn one_order(rules: List<Rule>, x: Order, y: Order, s: Severity) -> Bool
+  ensures result
+  when true => clashes(rules, [x][1:], y, s) == []
+    and (len(clashes(rules, [x], y, s)) > 0) == clash(rules, x, y, s)
+
+// UNSTATED: The rule table is complete and current. A missing rule reads as Clear.
+
+example main([Rule { a = 1, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 9, days = 3 }) == Block([1])
+example main([Rule { a = 2, b = 1, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 9, days = 3 }) == Block([1])
+example main([Rule { a = 1, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 10, days = 3 }) == Clear
+example main([Rule { a = 1, b = 2, severity = Caution }, Rule { a = 3, b = 2, severity = Caution }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }, Order { drug = 3, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Warn([1, 3])
+example main([Rule { a = 1, b = 2, severity = Caution }, Rule { a = 3, b = 2, severity = Forbidden }], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }, Order { drug = 3, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Block([3])
+example main([], [Order { drug = 1, dose = 5, times = 1, start = 0, days = 10 }], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Clear
+example main([Rule { a = 1, b = 2, severity = Forbidden }], [], Order { drug = 2, dose = 5, times = 1, start = 1, days = 3 }) == Clear

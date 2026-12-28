@@ -1,0 +1,16 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: rest reads, slices and calls are defined (line 3): `fn rest(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: rest callers establish requires clause 1 (line 4): `requires len(xs) > 0`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: rest ensures clause 1 (line 5): `ensures len(result) == len(xs) - 1`: a postcondition could not be proved for row 1 (line 6)
+unresolved: rest guard of row 1 is defined (line 6): `when true => xs`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: rest every valid input hits a row (line 3): `fn rest(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main termination (line 8): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main reads, slices and calls are defined (line 8): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main ensures clause 1 (line 9): `ensures result == len(xs)`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main guard of row 1 is defined (line 10): `when len(xs) == 0 => 0`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main guard of row 2 is defined (line 11): `when len(xs) > 0 => 1 + main(rest(xs))`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main every valid input hits a row (line 8): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+unresolved: main rows 1 and 2 never both hit (line 11): `when len(xs) > 0 => 1 + main(rest(xs))`: the program is not proved. Failed: rest ensures clause 1 (line 5)
+counterexample: witness rest: 2 tried, 1 admitted. failure replayed at line 5 [post]: rest([0]): ensures clause 1 failed for result [0]: `len(result) == len(xs) - 1` with len(result) = 1, len(xs) - 1 = 0, xs = [0]
+counterexample: witness main: 2 tried, 2 admitted. failure replayed at line 5 [post]: rest([0]): ensures clause 1 failed for result [0]: `len(result) == len(xs) - 1` with len(result) = 1, len(xs) - 1 = 0, xs = [0], called from main([0]) at line 11

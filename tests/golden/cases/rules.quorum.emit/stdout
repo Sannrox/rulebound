@@ -1,0 +1,200 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Rule = C_Rule(d_needed: int, d_groups: seq<int>, d_exclude_requester: bool)
+datatype T_Approval = C_Approval(d_key: int, d_person: int, d_groups: seq<int>, d_automatic: bool)
+datatype T_Requester = C_Unknown | C_Known(a_Known_0: int)
+datatype T_Tally = C_Tally(d_counted: seq<T_Approval>, d_missing: int)
+/*@Needed*/ /*#1*/ ghost predicate V_Needed(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Rule*/ /*#2*/ ghost predicate V_Rule(v: T_Rule)
+{
+  V_Needed(v.d_needed)
+}
+/*@is_requester*/ /*#3*/  ghost function f_is_requester(v_q: T_Requester, v_person: int): (v_result: bool)
+{
+  var s0 := v_q; /*#4*/
+  var g0 := s0.C_Unknown?; /*#5*/
+  var g1 := s0.C_Known?; /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  if g0 then false else
+  (var v_p := s0.a_Known_0; (v_p == v_person))
+}
+/*@in_groups*/ /*#9*/  ghost function f_in_groups(v_r: T_Rule, v_a: T_Approval): (v_result: bool)
+  /*#10*/ requires V_Rule(v_r)
+{
+  var g0 := true; /*#11*/
+  assert g0; /*#12*/
+  ((|v_r.d_groups| == 0) || (var list1 := v_a.d_groups; (exists k2: int :: 0 <= k2 < |list1| && (list1[k2] in v_r.d_groups)) || (exists v_g: int :: v_g in list1 && (v_g in v_r.d_groups))))
+}
+/*@eligible*/ /*#13*/  ghost function f_eligible(v_r: T_Rule, v_a: T_Approval, v_q: T_Requester): (v_result: bool)
+  /*#14*/ requires V_Rule(v_r)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  (((!((v_r.d_needed > 1) && v_a.d_automatic)) && (!(v_r.d_exclude_requester && f_is_requester(v_q, v_a.d_person)))) && f_in_groups(v_r, v_a))
+}
+/*@taken*/ /*#17*/  ghost function f_taken(v_counted: seq<T_Approval>, v_a: T_Approval): (v_result: bool)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  ((exists k3: int :: 0 <= k3 < |v_counted| && ((v_counted[k3].d_key == v_a.d_key) || (v_counted[k3].d_person == v_a.d_person))) || (exists v_c: T_Approval :: v_c in v_counted && ((v_c.d_key == v_a.d_key) || (v_c.d_person == v_a.d_person))))
+}
+/*@all_different*/ /*#20*/  ghost function f_all_different(v_xs: seq<T_Approval>): (v_result: bool)
+{
+  var g0 := true; /*#21*/
+  assert g0; /*#22*/
+  (forall v_i: int :: 0 <= v_i < |v_xs| ==> (forall v_j: int :: 0 <= v_j < v_i ==> ((v_xs[v_i].d_key != v_xs[v_j].d_key) && (v_xs[v_i].d_person != v_xs[v_j].d_person))))
+}
+/*@main*/ /*#23*/  ghost function f_main(v_r: T_Rule, v_approvals: seq<T_Approval>, v_q: T_Requester): (v_result: T_Tally)
+  /*#24*/ requires V_Rule(v_r)
+  /*#25*/ ensures (var list4 := v_result.d_counted; forall k5: int :: 0 <= k5 < |list4| ==> ((list4[k5] in v_approvals) && f_eligible(v_r, list4[k5], v_q)))
+  /*#26*/ ensures f_all_different(v_result.d_counted)
+  /*#27*/ ensures ((v_r.d_needed > 1) ==> (var list6 := v_result.d_counted; forall k7: int :: 0 <= k7 < |list6| ==> (!list6[k7].d_automatic)))
+  /*#28*/ ensures (v_r.d_exclude_requester ==> (var list8 := v_result.d_counted; forall k9: int :: 0 <= k9 < |list8| ==> (v_q != C_Known(list8[k9].d_person))))
+  /*#29*/ ensures ((|v_r.d_groups| > 0) ==> (var list11 := v_result.d_counted; forall k12: int :: 0 <= k12 < |list11| ==> (var list13 := list11[k12].d_groups; (exists k14: int :: 0 <= k14 < |list13| && (list13[k14] in v_r.d_groups)) || (exists v_g: int :: v_g in list13 && (v_g in v_r.d_groups)))))
+  /*#30*/ ensures ((v_result.d_missing == (v_r.d_needed - |v_result.d_counted|)) && (v_result.d_missing >= 0))
+  /*#31*/ ensures ((v_result.d_missing > 0) ==> (forall k15: int :: 0 <= k15 < |v_approvals| ==> (f_eligible(v_r, v_approvals[k15], v_q) ==> f_taken(v_result.d_counted, v_approvals[k15]))))
+{
+  var s0 := f_collect(v_r, v_approvals, v_q, (var nil16: seq<T_Approval> := []; nil16)); /*#32*/
+  var g0 := true; /*#33*/
+  assert g0; /*#34*/
+  (var v_counted := s0; C_Tally(v_counted, (v_r.d_needed - |v_counted|)))
+}
+/*@add*/ /*#35*/  ghost function f_add(v_counted: seq<T_Approval>, v_a: T_Approval): (v_result: seq<T_Approval>)
+  /*#36*/ requires (f_all_different(v_counted) && (!f_taken(v_counted, v_a)))
+  /*#37*/ ensures (f_all_different(v_result) && (|v_result| == (|v_counted| + 1)))
+  /*#38*/ ensures (forall k18: int :: 0 <= k18 < |v_result| ==> ((v_result[k18] in v_counted) || (v_result[k18] == v_a)))
+  /*#39*/ ensures ((forall k19: int :: 0 <= k19 < |v_counted| ==> (v_counted[k19] in v_result)) && (v_a in v_result))
+{
+  var g0 := true; /*#40*/
+  assert g0; /*#41*/
+  (v_counted + [v_a])
+}
+/*@collect*/ /*#43*/  ghost function f_collect(v_r: T_Rule, v_left: seq<T_Approval>, v_q: T_Requester, v_counted: seq<T_Approval>): (v_result: seq<T_Approval>)
+  /*#44*/ requires V_Rule(v_r)
+  /*#45*/ requires ((|v_counted| <= v_r.d_needed) && f_all_different(v_counted))
+  /*#46*/ requires (forall k20: int :: 0 <= k20 < |v_counted| ==> f_eligible(v_r, v_counted[k20], v_q))
+  /*#47*/ ensures ((|v_result| <= v_r.d_needed) && f_all_different(v_result))
+  /*#48*/ ensures (forall k21: int :: 0 <= k21 < |v_result| ==> (f_eligible(v_r, v_result[k21], v_q) && ((v_result[k21] in v_counted) || (v_result[k21] in v_left))))
+  /*#49*/ ensures (forall k22: int :: 0 <= k22 < |v_counted| ==> (v_counted[k22] in v_result))
+  /*#50*/ ensures ((|v_result| < v_r.d_needed) ==> (forall k23: int :: 0 <= k23 < |v_left| ==> (f_eligible(v_r, v_left[k23], v_q) ==> f_taken(v_result, v_left[k23]))))
+  /*#42*/ decreases |v_left|
+{
+  var g0 := ((|v_left| == 0) || (|v_counted| == v_r.d_needed)); /*#51*/
+  var g1 := ((|v_left| > 0) && (|v_counted| < v_r.d_needed)); /*#52*/
+  assert g0 || g1; /*#57*/
+  assert !(g0 && g1); /*#58*/
+  assert |v_left| > 0 ==> v_left == [v_left[0]] + v_left[1..]; /*#59*/
+  if g0 then v_counted else
+  (
+    var g1_0 := (f_eligible(v_r, v_left[0], v_q) && (!f_taken(v_counted, v_left[0]))); /*#53*/
+    var g1_1 := ((!f_eligible(v_r, v_left[0], v_q)) || f_taken(v_counted, v_left[0])); /*#54*/
+    assert g1_0 || g1_1; /*#55*/
+    assert !(g1_0 && g1_1); /*#56*/
+    if g1_0 then f_collect(v_r, v_left[1..], v_q, f_add(v_counted, v_left[0])) else
+    f_collect(v_r, v_left[1..], v_q, v_counted)
+  )
+}
+/*@one_person_a_key*/ /*#60*/  ghost function f_one_person_a_key(v_xs: seq<T_Approval>): (v_result: bool)
+{
+  var g0 := true; /*#61*/
+  assert g0; /*#62*/
+  (forall k24: int :: 0 <= k24 < |v_xs| ==> (forall k25: int :: 0 <= k25 < |v_xs| ==> ((v_xs[k24].d_key == v_xs[k25].d_key) ==> (v_xs[k24].d_person == v_xs[k25].d_person))))
+}
+/*@no_repeats*/ /*#63*/  ghost function f_no_repeats(v_ps: seq<int>): (v_result: bool)
+{
+  var g0 := true; /*#64*/
+  assert g0; /*#65*/
+  (forall v_i: int :: 0 <= v_i < |v_ps| ==> (forall v_j: int :: 0 <= v_j < v_i ==> (v_ps[v_i] != v_ps[v_j])))
+}
+/*@people*/ /*#67*/  ghost function f_people(v_xs: seq<T_Approval>): (v_result: seq<int>)
+  /*#68*/ ensures ((|v_result| == |v_xs|) && (forall v_i: int :: 0 <= v_i < |v_xs| ==> (v_result[v_i] == v_xs[v_i].d_person)))
+  /*#66*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#69*/
+  var g1 := (|v_xs| > 0); /*#70*/
+  assert g0 || g1; /*#71*/
+  assert !(g0 && g1); /*#72*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#73*/
+  if g0 then (var nil26: seq<int> := []; nil26) else
+  ([v_xs[0].d_person] + f_people(v_xs[1..]))
+}
+/*@without*/ /*#75*/  ghost function f_without(v_ps: seq<int>, v_p: int): (v_result: seq<int>)
+  /*#76*/ ensures (forall k27: int :: 0 <= k27 < |v_ps| ==> ((v_ps[k27] == v_p) || (v_ps[k27] in v_result)))
+  /*#77*/ ensures ((|v_result| <= |v_ps|) && ((v_p in v_ps) ==> (|v_result| < |v_ps|)))
+  /*#74*/ decreases |v_ps|
+{
+  var g0 := (|v_ps| == 0); /*#78*/
+  var g1 := ((|v_ps| > 0) && (v_ps[0] == v_p)); /*#79*/
+  var g2 := ((|v_ps| > 0) && (v_ps[0] != v_p)); /*#80*/
+  assert g0 || g1 || g2; /*#81*/
+  assert !(g0 && g1); /*#82*/
+  assert !(g0 && g2); /*#83*/
+  assert !(g1 && g2); /*#84*/
+  assert |v_ps| > 0 ==> v_ps == [v_ps[0]] + v_ps[1..]; /*#85*/
+  if g0 then (var nil28: seq<int> := []; nil28) else
+  if g1 then f_without(v_ps[1..], v_p) else
+  ([v_ps[0]] + f_without(v_ps[1..], v_p))
+}
+/*@no_more*/ /*#87*/  ghost function f_no_more(v_group: seq<int>, v_ps: seq<int>): (v_result: bool)
+  /*#88*/ requires (f_no_repeats(v_group) && (forall k29: int :: 0 <= k29 < |v_group| ==> (v_group[k29] in v_ps)))
+  /*#89*/ ensures v_result
+  /*#90*/ ensures (|v_group| <= |v_ps|)
+  /*#86*/ decreases |v_group|
+{
+  var g0 := (|v_group| == 0); /*#91*/
+  var g1 := (|v_group| > 0); /*#92*/
+  assert g0 || g1; /*#93*/
+  assert !(g0 && g1); /*#94*/
+  assert |v_group| > 0 ==> v_group == [v_group[0]] + v_group[1..]; /*#95*/
+  if g0 then true else
+  f_no_more(v_group[1..], f_without(v_ps, v_group[0]))
+}
+/*@enough_is_enough*/ /*#96*/  ghost function f_enough_is_enough(v_r: T_Rule, v_approvals: seq<T_Approval>, v_q: T_Requester, v_group: seq<T_Approval>): (v_result: bool)
+  /*#97*/ requires V_Rule(v_r)
+  /*#98*/ requires ((f_one_person_a_key(v_approvals) && f_all_different(v_group)) && (|v_group| >= v_r.d_needed))
+  /*#99*/ requires (forall k30: int :: 0 <= k30 < |v_group| ==> ((v_group[k30] in v_approvals) && f_eligible(v_r, v_group[k30], v_q)))
+  /*#100*/ ensures v_result
+  /*#101*/ ensures (f_main(v_r, v_approvals, v_q).d_missing == 0)
+{
+  var g0 := (f_main(v_r, v_approvals, v_q).d_missing == 0); /*#102*/
+  var g1 := (f_main(v_r, v_approvals, v_q).d_missing > 0); /*#103*/
+  assert g0 || g1; /*#104*/
+  assert !(g0 && g1); /*#105*/
+  fact_enough_is_enough(v_r, v_approvals, v_q, v_group);
+  if g0 then true else
+  f_no_more(f_people(v_group), f_people(f_main(v_r, v_approvals, v_q).d_counted))
+}
+/*@enough_is_enough*/ lemma fact_enough_is_enough(v_r: T_Rule, v_approvals: seq<T_Approval>, v_q: T_Requester, v_group: seq<T_Approval>)
+  requires V_Rule(v_r)
+  requires ((f_one_person_a_key(v_approvals) && f_all_different(v_group)) && (|v_group| >= v_r.d_needed))
+  requires (forall k30: int :: 0 <= k30 < |v_group| ==> ((v_group[k30] in v_approvals) && f_eligible(v_r, v_group[k30], v_q)))
+  /*#100*/ ensures ((f_main(v_r, v_approvals, v_q).d_missing == 0) ==> true)
+  /*#100*/ ensures ((f_main(v_r, v_approvals, v_q).d_missing > 0) ==> f_no_more(f_people(v_group), f_people(f_main(v_r, v_approvals, v_q).d_counted)))
+{
+}
+/*@more_never_hurts*/ /*#106*/  ghost function f_more_never_hurts(v_r: T_Rule, v_before: seq<T_Approval>, v_after: seq<T_Approval>, v_q: T_Requester): (v_result: bool)
+  /*#107*/ requires V_Rule(v_r)
+  /*#108*/ requires (f_one_person_a_key(v_after) && (forall k31: int :: 0 <= k31 < |v_before| ==> (v_before[k31] in v_after)))
+  /*#109*/ requires (f_main(v_r, v_before, v_q).d_missing == 0)
+  /*#110*/ ensures v_result
+{
+  var g0 := true; /*#111*/
+  assert g0; /*#112*/
+  fact_more_never_hurts(v_r, v_before, v_after, v_q);
+  (f_enough_is_enough(v_r, v_after, v_q, f_main(v_r, v_before, v_q).d_counted) && (f_main(v_r, v_after, v_q).d_missing == 0))
+}
+/*@more_never_hurts*/ lemma fact_more_never_hurts(v_r: T_Rule, v_before: seq<T_Approval>, v_after: seq<T_Approval>, v_q: T_Requester)
+  requires V_Rule(v_r)
+  requires (f_one_person_a_key(v_after) && (forall k31: int :: 0 <= k31 < |v_before| ==> (v_before[k31] in v_after)))
+  requires (f_main(v_r, v_before, v_q).d_missing == 0)
+  /*#110*/ ensures (true ==> (f_enough_is_enough(v_r, v_after, v_q, f_main(v_r, v_before, v_q).d_counted) && (f_main(v_r, v_after, v_q).d_missing == 0)))
+{
+}

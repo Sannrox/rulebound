@@ -1,0 +1,105 @@
+use "pharmacy_shared.rule"
+
+type Patient = { weight: Positive, kidney: Natural }
+// single and daily are micrograms per kilogram, daily_cap is micrograms, tablet is the smallest dose that can be made.
+type Limits = { drug: Int, single: Positive, daily: Positive, daily_cap: Positive, min_kidney: Natural, tablet: Positive }
+type Reason = KidneyFunction | NoSafeDose
+type Decision = Approve | Reduce(Positive) | Refuse(Reason)
+
+// Daily amount of the same drug from orders that overlap the new one.
+fn load(orders: List<Order>, new: Order) -> Natural
+  when len(orders) == 0 => 0
+  when len(orders) > 0 =>
+    when orders[0].drug == new.drug and overlaps(orders[0], new) => orders[0].dose * orders[0].times + load(orders[1:], new)
+    when not (orders[0].drug == new.drug and overlaps(orders[0], new)) => load(orders[1:], new)
+
+fn safe(pt: Patient, lim: Limits, taken: Int, times: Int, dose: Int) -> Bool
+  when true => dose * 1000 <= lim.single * pt.weight
+    and (taken + dose * times) * 1000 <= lim.daily * pt.weight
+    and taken + dose * times <= lim.daily_cap
+
+// Whole doses that fit into the room left for a day.
+fn per_dose(room: Int, times: Positive) -> Int
+  ensures result * times <= room and room < result * times + times
+  when true => room / times
+
+fn times_grows(a: Int, b: Int, times: Positive) -> Bool
+  requires a <= b
+  ensures result
+  when true => a * times <= b * times
+
+fn daily_room(pt: Patient, lim: Limits, taken: Int) -> Int
+  when true => min(lim.daily * pt.weight / 1000, lim.daily_cap) - taken
+
+// The largest dose within every limit, before rounding to tablets. Not positive when there is no room.
+fn ceiling(pt: Patient, lim: Limits, taken: Int, times: Positive) -> Int
+  ensures safe(pt, lim, taken, times, result)
+  ensures not safe(pt, lim, taken, times, result + 1)
+  match min(lim.single * pt.weight / 1000, per_dose(daily_room(pt, lim, taken), times))
+    best =>
+      when times_grows(best, per_dose(daily_room(pt, lim, taken), times), times) => best
+
+// Every smaller dose of a safe dose is safe, so the suggested dose is the largest one.
+fn smaller_is_safe(pt: Patient, lim: Limits, taken: Int, times: Positive, small: Int, large: Int) -> Bool
+  requires small <= large
+  ensures result
+  when times_grows(small, large, times) => safe(pt, lim, taken, times, large) implies safe(pt, lim, taken, times, small)
+
+fn one_quotient(a: Int, b: Positive, q: Int) -> Bool
+  requires q * b <= a and a < q * b + b
+  ensures result
+  when a / b < q => (a / b + 1) * b == a / b * b + b and a < a / b * b + b and times_grows(a / b + 1, q, b) and a / b == q
+  when a / b > q => (q + 1) * b == q * b + b and a / b * b <= a and times_grows(q + 1, a / b, b) and a / b == q
+  when a / b == q => true
+
+fn round_down(dose: Int, tablet: Positive) -> Int
+  ensures result % tablet == 0
+  ensures result <= dose and dose < result + tablet
+  match per_dose(dose, tablet)
+    n =>
+      when one_quotient(n * tablet, tablet, n) => n * tablet
+
+fn best_dose(pt: Patient, lim: Limits, taken: Int, o: Order) -> Int
+  ensures result <= o.dose and result % lim.tablet == 0
+  ensures safe(pt, lim, taken, o.times, result)
+  ensures not (result + lim.tablet <= o.dose and safe(pt, lim, taken, o.times, result + lim.tablet))
+  match ceiling(pt, lim, taken, o.times)
+    top =>
+      match round_down(min(o.dose, top), lim.tablet)
+        best =>
+          when smaller_is_safe(pt, lim, taken, o.times, best, top)
+            and (top + 1 <= best + lim.tablet implies smaller_is_safe(pt, lim, taken, o.times, top + 1, best + lim.tablet)) => best
+
+// A dose that may leave the pharmacy.
+fn dispensable(pt: Patient, lim: Limits, taken: Int, o: Order, dose: Int) -> Bool
+  when true => dose > 0 and dose <= o.dose and dose % lim.tablet == 0 and pt.kidney >= lim.min_kidney
+    and safe(pt, lim, taken, o.times, dose)
+
+fn right(pt: Patient, lim: Limits, taken: Int, o: Order, d: Decision) -> Bool
+  match d
+    Approve => dispensable(pt, lim, taken, o, o.dose)
+    Reduce(n) => n < o.dose and dispensable(pt, lim, taken, o, n)
+      and not dispensable(pt, lim, taken, o, n + lim.tablet)
+    Refuse(KidneyFunction) => pt.kidney < lim.min_kidney
+    Refuse(NoSafeDose) => pt.kidney >= lim.min_kidney and not dispensable(pt, lim, taken, o, lim.tablet)
+
+fn main(pt: Patient, lim: Limits, orders: List<Order>, o: Order) -> Decision
+  requires lim.drug == o.drug
+  ensures right(pt, lim, load(orders, o), o, result)
+  when pt.kidney < lim.min_kidney => Refuse(KidneyFunction)
+  when pt.kidney >= lim.min_kidney =>
+    match best_dose(pt, lim, load(orders, o), o)
+      best =>
+        when best <= 0 => Refuse(NoSafeDose)
+        when best > 0 and best < o.dose => Reduce(best)
+        when best >= o.dose => Approve
+
+// UNSTATED: The list of orders holds everything the patient takes, also what another prescriber ordered.
+
+example main(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Approve
+example main(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 500000, times = 4, start = 10, days = 5 }) == Reduce(300000)
+example main(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 100000, times = 4, start = 12, days = 1 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Reduce(200000)
+example main(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 300000, times = 4, start = 5, days = 5 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Approve
+example main(Patient { weight = 20000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [Order { drug = 1, dose = 300000, times = 4, start = 9, days = 5 }], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Refuse(NoSafeDose)
+example main(Patient { weight = 20000, kidney = 29 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 50000 }, [], Order { drug = 1, dose = 300000, times = 4, start = 10, days = 5 }) == Refuse(KidneyFunction)
+example main(Patient { weight = 90000, kidney = 90 }, Limits { drug = 1, single = 15000, daily = 60000, daily_cap = 4000000, min_kidney = 30, tablet = 500000 }, [], Order { drug = 1, dose = 1250000, times = 4, start = 10, days = 5 }) == Reduce(1000000)

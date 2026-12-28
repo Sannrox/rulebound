@@ -1,0 +1,63 @@
+checked: examples: 10 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Positive refinement predicate is defined (line 3): verified for admitted inputs
+proved: Config refinement predicate is defined (line 4): verified for admitted inputs
+proved: too_cold reads, slices and calls are defined (line 8): verified for admitted inputs
+proved: too_cold callers pass a valid cfg (line 8): verified for admitted inputs
+proved: too_cold guard of row 1 is defined (line 9): verified for admitted inputs
+proved: too_cold every valid input hits a row (line 8): verified for admitted inputs
+proved: too_hot reads, slices and calls are defined (line 11): verified for admitted inputs
+proved: too_hot callers pass a valid cfg (line 11): verified for admitted inputs
+proved: too_hot guard of row 1 is defined (line 12): verified for admitted inputs
+proved: too_hot every valid input hits a row (line 11): verified for admitted inputs
+proved: rested reads, slices and calls are defined (line 15): verified for admitted inputs
+proved: rested callers pass a valid cfg (line 15): verified for admitted inputs
+proved: rested guard of row 1 is defined (line 16): verified for admitted inputs
+proved: rested every valid input hits a row (line 15): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 20): verified for admitted inputs
+proved: main callers pass a valid cfg (line 20): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 21): verified for admitted inputs
+proved: main ensures clause 1 (line 22): verified for admitted inputs
+proved: main ensures clause 2 (line 23): verified for admitted inputs
+proved: main ensures clause 3 (line 24): verified for admitted inputs
+proved: main ensures clause 4 (line 25): verified for admitted inputs
+proved: main ensures clause 5 (line 26): verified for admitted inputs
+proved: main ensures clause 6 (line 27): verified for admitted inputs
+proved: main ensures clause 7 (line 28): verified for admitted inputs
+proved: main ensures clause 8 (line 29): verified for admitted inputs
+proved: main ensures clause 9 (line 30): verified for admitted inputs
+proved: main ensures clause 10 (line 31): verified for admitted inputs
+proved: main ensures clause 11 (line 32): verified for admitted inputs
+proved: main match subject 1 is defined (line 33): verified for admitted inputs
+proved: main patterns of row 1 are defined (line 34): verified for admitted inputs
+proved: main patterns of row 2 are defined (line 35): verified for admitted inputs
+proved: main patterns of row 3 are defined (line 36): verified for admitted inputs
+proved: main every valid input hits a row (line 20): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 35): verified for admitted inputs
+proved: main rows 1 and 3 never both hit (line 36): verified for admitted inputs
+proved: main rows 2 and 3 never both hit (line 36): verified for admitted inputs
+proved: from_idle reads, slices and calls are defined (line 38): verified for admitted inputs
+proved: from_idle callers pass a valid cfg (line 38): verified for admitted inputs
+proved: from_idle callers establish requires clause 1 (line 39): verified for admitted inputs
+proved: from_idle callers establish requires clause 2 (line 40): verified for admitted inputs
+proved: from_idle guard of row 1 is defined (line 41): verified for admitted inputs
+proved: from_idle guard of row 2 is defined (line 42): verified for admitted inputs
+proved: from_idle guard of row 3 is defined (line 43): verified for admitted inputs
+proved: from_idle every valid input hits a row (line 38): verified for admitted inputs
+proved: from_idle rows 1 and 2 never both hit (line 42): verified for admitted inputs
+proved: from_idle rows 1 and 3 never both hit (line 43): verified for admitted inputs
+proved: from_idle rows 2 and 3 never both hit (line 43): verified for admitted inputs
+proved: keep_or_stop reads, slices and calls are defined (line 46): verified for admitted inputs
+proved: keep_or_stop callers establish requires clause 1 (line 47): verified for admitted inputs
+proved: keep_or_stop ensures clause 1 (line 48): verified for admitted inputs
+proved: keep_or_stop ensures clause 2 (line 49): verified for admitted inputs
+proved: keep_or_stop guard of row 1 is defined (line 50): verified for admitted inputs
+proved: keep_or_stop guard of row 2 is defined (line 51): verified for admitted inputs
+proved: keep_or_stop every valid input hits a row (line 46): verified for admitted inputs
+proved: keep_or_stop rows 1 and 2 never both hit (line 51): verified for admitted inputs
+checked: witness too_cold: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness too_hot: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: witness rested: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: witness main: 500 tried, 365 admitted. 365 admitted inputs passed out of 500 generated
+checked: witness from_idle: 500 tried, 261 admitted. 261 admitted inputs passed out of 500 generated
+checked: witness keep_or_stop: 500 tried, 312 admitted. 312 admitted inputs passed out of 500 generated

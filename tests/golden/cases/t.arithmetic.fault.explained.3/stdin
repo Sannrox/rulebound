@@ -1,0 +1,7 @@
+// A failed clause shows the values of the products and quotients it read.
+fn main(a: Int, b: Int) -> Int
+  requires b > 0
+  ensures result == a * b
+  ensures result / b == a and result % b == 0
+  when a >= 0 => a * b
+  when a < 0 => a * b + 1

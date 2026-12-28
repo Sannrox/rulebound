@@ -1,0 +1,3 @@
+type R = { n: Int }
+fn main(a: Int, xs: List<Int>, r: R) -> Int
+  when true => a * true

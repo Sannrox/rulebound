@@ -1,0 +1,3 @@
+// A division inside the test of all faults for the element that is not positive.
+fn main(xs: List<Int>) -> Bool
+  when true => all(x in xs, 100 / x >= 0)

@@ -1,0 +1,65 @@
+// Sketch in the syntax proposed by decisions/collection-operations.md. Not runnable today.
+// Access decisions for a document store.
+// Rules are combined with deny-overrides and default-deny.
+// A rule written for a role also covers every more senior role.
+type Role = Viewer | Editor | Admin
+type Action = Read | Write | Delete
+type Effect = Allow | Deny
+type Rule = { role: Role, action: Action, effect: Effect }
+type Request = { role: Role, action: Action }
+type Reason = ExplicitDeny | NoMatchingRule
+type Decision = Granted | Refused(Reason)
+
+fn rank(r: Role) -> Int
+  ensures 0 <= result and result <= 2
+  match r
+    Viewer => 0
+    Editor => 1
+    Admin => 2
+
+fn applies(rule: Rule, req: Request) -> Bool
+  when true => rank(req.role) >= rank(rule.role) and rule.action == req.action
+
+// Reference definition: some applicable rule carries this effect.
+fn any_match(rules: List<Rule>, req: Request, effect: Effect) -> Bool
+  when true => any(rule in rules, applies(rule, req) and rule.effect == effect)
+
+fn main(rules: List<Rule>, req: Request) -> Decision
+  ensures any_match(rules, req, Deny) implies result == Refused(ExplicitDeny)
+  ensures (not any_match(rules, req, Deny) and any_match(rules, req, Allow)) implies result == Granted
+  ensures (not any_match(rules, req, Deny) and not any_match(rules, req, Allow)) implies result == Refused(NoMatchingRule)
+  when true => decide(rules, req, false)
+
+// One pass over the rules. `allowed` records whether an applicable allow rule was already seen.
+fn decide(rules: List<Rule>, req: Request, allowed: Bool) -> Decision
+  ensures any_match(rules, req, Deny) implies result == Refused(ExplicitDeny)
+  ensures (not any_match(rules, req, Deny) and (allowed or any_match(rules, req, Allow))) implies result == Granted
+  ensures (not any_match(rules, req, Deny) and not (allowed or any_match(rules, req, Allow))) implies result == Refused(NoMatchingRule)
+  when len(rules) == 0 and allowed => Granted
+  when len(rules) == 0 and not allowed => Refused(NoMatchingRule)
+  when len(rules) > 0 and applies(rules[0], req) and rules[0].effect == Deny => Refused(ExplicitDeny)
+  when len(rules) > 0 and applies(rules[0], req) and rules[0].effect == Allow => decide(rules[1:], req, true)
+  when len(rules) > 0 and not applies(rules[0], req) => decide(rules[1:], req, allowed)
+
+// Adding a deny rule never grants a request that was refused before.
+// This relates two calls of main, so it is written as a function that must return true.
+fn deny_only_removes(rules: List<Rule>, extra: Rule, req: Request) -> Bool
+  requires extra.effect == Deny
+  ensures result
+  when true => main(rules + [extra], req) == Granted implies main(rules, req) == Granted
+
+// The order of two rule sets does not change the decision.
+fn order_free(a: List<Rule>, b: List<Rule>, req: Request) -> Bool
+  ensures result
+  when true => main(a + b, req) == main(b + a, req)
+
+example main([], Request { role = Admin, action = Read }) == Refused(NoMatchingRule)
+example main([Rule { role = Viewer, action = Read, effect = Allow }], Request { role = Viewer, action = Read }) == Granted
+example main([Rule { role = Viewer, action = Read, effect = Allow }], Request { role = Admin, action = Read }) == Granted
+example main([Rule { role = Editor, action = Write, effect = Allow }], Request { role = Viewer, action = Write }) == Refused(NoMatchingRule)
+example main([Rule { role = Editor, action = Write, effect = Allow }], Request { role = Editor, action = Delete }) == Refused(NoMatchingRule)
+example main([Rule { role = Viewer, action = Delete, effect = Deny }, Rule { role = Admin, action = Delete, effect = Allow }], Request { role = Admin, action = Delete }) == Refused(ExplicitDeny)
+example main([Rule { role = Admin, action = Delete, effect = Allow }, Rule { role = Viewer, action = Delete, effect = Deny }], Request { role = Admin, action = Delete }) == Refused(ExplicitDeny)
+example main([Rule { role = Admin, action = Delete, effect = Deny }, Rule { role = Editor, action = Delete, effect = Allow }], Request { role = Editor, action = Delete }) == Granted
+example deny_only_removes([Rule { role = Viewer, action = Read, effect = Allow }], Rule { role = Editor, action = Read, effect = Deny }, Request { role = Editor, action = Read })
+example order_free([Rule { role = Viewer, action = Read, effect = Allow }], [Rule { role = Editor, action = Read, effect = Deny }], Request { role = Admin, action = Read })

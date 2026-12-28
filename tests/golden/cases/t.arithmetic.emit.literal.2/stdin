@@ -1,0 +1,3 @@
+// A divisor that is a positive literal gets no assertion.
+fn main(a: Int) -> Int
+  when true => a / 60 + a % 7 + a / (2) + a % 1000000000000000000000

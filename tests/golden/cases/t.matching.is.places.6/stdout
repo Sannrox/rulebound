@@ -1,0 +1,47 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Tok = C_Open(a_Open_0: int) | C_Close(a_Close_0: int) | C_Text
+/*@Opening*/ /*#1*/ ghost predicate V_Opening(v_self: T_Tok)
+{
+  v_self.C_Open?
+}
+/*@kind*/ /*#2*/  ghost function f_kind(v_t: T_Tok): (v_result: int)
+  /*#3*/ requires V_Opening(v_t)
+{
+  var s0 := v_t; /*#4*/
+  var g0 := s0.C_Open?; /*#5*/
+  assert g0; /*#6*/
+  (var v_k := s0.a_Open_0; v_k)
+}
+/*@opened*/ /*#7*/  ghost function f_opened(v_t: T_Tok): (v_result: int)
+  /*#8*/ requires v_t.C_Open?
+  /*#9*/ ensures (v_result == f_kind(v_t))
+{
+  var s0 := v_t; /*#10*/
+  var g0 := s0.C_Open?; /*#11*/
+  assert g0; /*#12*/
+  (var v_k := s0.a_Open_0; v_k)
+}
+/*@main*/ /*#14*/  ghost function f_main(v_ts: seq<T_Tok>): (v_result: bool)
+  /*#15*/ ensures (v_result == ((exists k1: int :: 0 <= k1 < |v_ts| && v_ts[k1].C_Open?) || (exists v_t: T_Tok :: v_t in v_ts && v_t.C_Open?)))
+  /*#13*/ decreases |v_ts|
+{
+  var g0 := (|v_ts| == 0); /*#16*/
+  var g1 := (|v_ts| > 0); /*#17*/
+  assert g0 || g1; /*#22*/
+  assert !(g0 && g1); /*#23*/
+  assert |v_ts| > 0 ==> v_ts == [v_ts[0]] + v_ts[1..]; /*#24*/
+  if g0 then false else
+  (
+    var g1_0 := v_ts[0].C_Open?; /*#18*/
+    var g1_1 := (!v_ts[0].C_Open?); /*#19*/
+    assert g1_0 || g1_1; /*#20*/
+    assert !(g1_0 && g1_1); /*#21*/
+    if g1_0 then true else
+    f_main(v_ts[1..])
+  )
+}

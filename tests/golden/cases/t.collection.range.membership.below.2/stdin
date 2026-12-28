@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, x: Int) -> Bool
+  when true => x in 0..xs[x]

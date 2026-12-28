@@ -1,0 +1,1 @@
+Commit(Campaign { version = 4, limit = 2, open = true, uses = [Use { request = 1, customer = 7 }, Use { request = 2, customer = 8 }] })

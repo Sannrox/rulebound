@@ -1,0 +1,17 @@
+checked: examples: 1 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: tri termination (line 3): verified for admitted inputs
+proved: tri reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: tri callers establish requires clause 1 (line 4): verified for admitted inputs
+proved: tri ensures clause 1 (line 5): verified for admitted inputs
+proved: tri guard of row 1 is defined (line 6): verified for admitted inputs
+proved: tri guard of row 2 is defined (line 7): verified for admitted inputs
+proved: tri every valid input hits a row (line 3): verified for admitted inputs
+proved: tri rows 1 and 2 never both hit (line 7): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 9): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 10): verified for admitted inputs
+proved: main ensures clause 1 (line 11): verified for admitted inputs
+proved: main guard of row 1 is defined (line 12): verified for admitted inputs
+proved: main every valid input hits a row (line 9): verified for admitted inputs
+checked: witness tri: 7 tried, 7 admitted. 7 admitted inputs passed out of 7 generated
+checked: witness main: 63 tried, 28 admitted. 28 admitted inputs passed out of 63 generated

@@ -1,0 +1,17 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up termination (line 3): `fn up(i: Int, n: Int) -> Int`: termination is not shown. No measure was found
+unresolved: up reads, slices and calls are defined (line 3): `fn up(i: Int, n: Int) -> Int`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up callers establish requires clause 1 (line 4): `requires i <= n`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up ensures clause 1 (line 5): `ensures result >= 0`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up guard of row 1 is defined (line 6): `when i == n => 0`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up guard of row 2 is defined (line 7): `when i < n => 1 + up(i + 1, n)`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up every valid input hits a row (line 3): `fn up(i: Int, n: Int) -> Int`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: up rows 1 and 2 never both hit (line 7): `when i < n => 1 + up(i + 1, n)`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: main reads, slices and calls are defined (line 9): `fn main(i: Int, n: Int) -> Bool`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: main callers establish requires clause 1 (line 10): `requires i <= n`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: main ensures clause 1 (line 11): `ensures result`: a postcondition could not be proved for row 1 (line 12)
+unresolved: main guard of row 1 is defined (line 12): `when true => up(i, n) == n - i`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+unresolved: main every valid input hits a row (line 9): `fn main(i: Int, n: Int) -> Bool`: the program is not proved. Failed: up termination (line 3), main ensures clause 1 (line 11)
+checked: witness up: 81 tried, 45 admitted. 45 admitted inputs passed out of 81 generated
+checked: witness main: 81 tried, 45 admitted. 45 admitted inputs passed out of 81 generated

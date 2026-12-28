@@ -1,0 +1,4 @@
+checked: examples: 8 passed
+checked: cases main: 235 tried, 235 admitted. 235 admitted inputs passed out of 235 generated
+checked: cases width: 21 tried, 21 admitted. 21 admitted inputs passed out of 21 generated
+checked: cases lead: 307 tried, 307 admitted. 307 admitted inputs passed out of 307 generated

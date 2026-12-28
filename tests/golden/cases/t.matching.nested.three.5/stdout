@@ -1,0 +1,57 @@
+checked: examples: 8 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 8): verified for admitted inputs
+proved: main ensures clause 1 (line 9): verified for admitted inputs
+proved: main ensures clause 2 (line 10): verified for admitted inputs
+proved: main guard of row 1 is defined (line 11): verified for admitted inputs
+proved: main guard of row 2 is defined (line 12): verified for admitted inputs
+proved: main match subject 1 in the body at line 13 is defined (line 13): verified for admitted inputs
+proved: main patterns of row 1 in the body at line 13 are defined (line 14): verified for admitted inputs
+proved: main patterns of row 2 in the body at line 13 are defined (line 15): verified for admitted inputs
+proved: main guard of row 1 in the body at line 16 is defined (line 16): verified for admitted inputs
+proved: main guard of row 2 in the body at line 16 is defined (line 17): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 16 (line 16): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 16 never both hit (line 17): verified for admitted inputs
+proved: main patterns of row 3 in the body at line 13 are defined (line 18): verified for admitted inputs
+proved: main guard of row 1 in the body at line 19 is defined (line 19): verified for admitted inputs
+proved: main guard of row 2 in the body at line 19 is defined (line 20): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 19 (line 19): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 19 never both hit (line 20): verified for admitted inputs
+proved: main every valid input hits a row in the body at line 13 (line 13): verified for admitted inputs
+proved: main rows 1 and 2 in the body at line 13 never both hit (line 15): verified for admitted inputs
+proved: main rows 1 and 3 in the body at line 13 never both hit (line 18): verified for admitted inputs
+proved: main rows 2 and 3 in the body at line 13 never both hit (line 18): verified for admitted inputs
+proved: main every valid input hits a row (line 8): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 12): verified for admitted inputs
+proved: width reads, slices and calls are defined (line 22): verified for admitted inputs
+proved: width match subject 1 is defined (line 23): verified for admitted inputs
+proved: width patterns of row 1 are defined (line 24): verified for admitted inputs
+proved: width patterns of row 2 are defined (line 25): verified for admitted inputs
+proved: width patterns of row 3 are defined (line 26): verified for admitted inputs
+proved: width every valid input hits a row (line 22): verified for admitted inputs
+proved: width rows 1 and 2 never both hit (line 25): verified for admitted inputs
+proved: width rows 1 and 3 never both hit (line 26): verified for admitted inputs
+proved: width rows 2 and 3 never both hit (line 26): verified for admitted inputs
+proved: lead reads, slices and calls are defined (line 31): verified for admitted inputs
+proved: lead ensures clause 1 (line 32): verified for admitted inputs
+proved: lead ensures clause 2 (line 33): verified for admitted inputs
+proved: lead match subject 1 is defined (line 34): verified for admitted inputs
+proved: lead patterns of row 1 are defined (line 35): verified for admitted inputs
+proved: lead patterns of row 2 are defined (line 36): verified for admitted inputs
+proved: lead guard of row 1 in the body at line 37 is defined (line 37): verified for admitted inputs
+proved: lead guard of row 2 in the body at line 37 is defined (line 38): verified for admitted inputs
+proved: lead match subject 1 in the body at line 39 is defined (line 39): verified for admitted inputs
+proved: lead patterns of row 1 in the body at line 39 are defined (line 40): verified for admitted inputs
+proved: lead patterns of row 2 in the body at line 39 are defined (line 41): verified for admitted inputs
+proved: lead patterns of row 3 in the body at line 39 are defined (line 42): verified for admitted inputs
+proved: lead every valid input hits a row in the body at line 39 (line 39): verified for admitted inputs
+proved: lead rows 1 and 2 in the body at line 39 never both hit (line 41): verified for admitted inputs
+proved: lead rows 1 and 3 in the body at line 39 never both hit (line 42): verified for admitted inputs
+proved: lead rows 2 and 3 in the body at line 39 never both hit (line 42): verified for admitted inputs
+proved: lead every valid input hits a row in the body at line 37 (line 37): verified for admitted inputs
+proved: lead rows 1 and 2 in the body at line 37 never both hit (line 38): verified for admitted inputs
+proved: lead every valid input hits a row (line 31): verified for admitted inputs
+proved: lead rows 1 and 2 never both hit (line 36): verified for admitted inputs
+checked: witness main: 210 tried, 210 admitted. 210 admitted inputs passed out of 210 generated
+checked: witness width: 21 tried, 21 admitted. 21 admitted inputs passed out of 21 generated
+checked: witness lead: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated

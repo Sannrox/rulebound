@@ -1,0 +1,12 @@
+type Tok = Open(Int) | Close(Int) | Text
+
+// The match under the first row has no row for Text.
+fn main(t: Tok, n: Int) -> Int
+  when n > 0 =>
+    match t
+      Open(k) => k
+      Close(k) => 0 - k
+  when n <= 0 => 0
+
+example main(Open(2), 1) == 2
+example main(Text, 0) == 0

@@ -1,0 +1,2 @@
+checked: examples: 1 passed
+counterexample: cases main: 3 tried, 1 admitted. failure replayed at line 4 [post]: main([0], 0): ensures clause 1 failed for result false: `result == all(i in 0..n, xs[i] > 0)` with all(i in 0..n, xs[i] > 0) = true, n = 0

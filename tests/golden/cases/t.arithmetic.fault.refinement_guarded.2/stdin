@@ -1,0 +1,7 @@
+// The refinement establishes the sign before it divides, and the function relies on it.
+type Ratio = { num: Int, den: Int }
+type Whole = Ratio where self.den > 0 and self.num % self.den == 0
+
+fn main(r: Whole) -> Int
+  ensures result * r.den == r.num
+  when true => r.num / r.den

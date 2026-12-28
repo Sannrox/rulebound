@@ -1,0 +1,5 @@
+// The divisor is a negated name.
+fn main(a: Int, b: Int, c: Int) -> Int
+  requires c > 0
+  when b * b == 1522756 => a / -c
+  when b * b != 1522756 => 0

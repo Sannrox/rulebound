@@ -1,0 +1,30 @@
+// A divisor that may not be positive in every place an expression stands.
+type T = Int where 10 / self > 0
+
+fn before(a: Int, b: Int, xs: List<Int>) -> Int
+  requires a / b > 0
+  when true => a
+
+fn after(a: Int, b: Int, xs: List<Int>) -> Int
+  ensures result > 0 or a / b > 0
+  when true => a
+
+fn guard(a: Int, b: Int, xs: List<Int>) -> Int
+  when a / b > 0 => 1
+  when not (a / b > 0) => 0
+
+fn value(a: Int, b: Int, xs: List<Int>) -> Int
+  when true => a / b
+
+fn subject(a: Int, b: Int, xs: List<Int>) -> Int
+  match a / b
+    q => q
+
+fn under(a: Int, b: Int, xs: List<Int>) -> Int
+  when a > 0 =>
+    when a / b > 0 => 1
+    when not (a / b > 0) => 2
+  when a <= 0 => 0
+
+fn main() -> Int
+  when true => 0

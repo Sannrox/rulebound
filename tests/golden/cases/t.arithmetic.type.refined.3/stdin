@@ -1,0 +1,8 @@
+// A product, a quotient and a remainder are plain integers, also of refined operands. The
+// product of two positive numbers is positive. Half of one is not.
+type Pos = Int where self > 0
+fn main(a: Pos, b: Pos) -> Pos
+  when true => a * b
+
+fn half(a: Pos) -> Pos
+  when true => a / 2

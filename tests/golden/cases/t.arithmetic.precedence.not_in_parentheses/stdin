@@ -1,0 +1,2 @@
+fn main(a: Int) -> Bool
+  when true => not (a % 2 == 0)

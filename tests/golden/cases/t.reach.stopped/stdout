@@ -1,0 +1,4 @@
+checked: examples: 1 passed
+counterexample: cases main: 3 tried, 3 admitted. failure replayed at line 7 [post]: main(-1): ensures clause 1 failed for result -1: `result >= 0`
+unresolved: cases deep: 8 tried, 8 admitted. execution limit reached on 3 of 8 generated inputs
+unresolved: cases wide: 500 tried, 500 admitted. execution limit reached on 128 of 500 generated inputs

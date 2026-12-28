@@ -1,0 +1,3 @@
+run
+examples/unfamiliar/05_calendar_date.rule
+Date { year = 1900, month = 2, day = 28 }

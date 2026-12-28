@@ -1,0 +1,3 @@
+type Items = List<Int> where true
+fn main(x: Int) -> Items
+  when true => [] + []

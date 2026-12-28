@@ -1,0 +1,2 @@
+fn main(x: Int, xs: List<Int>) -> Bool
+  when true => not x in xs

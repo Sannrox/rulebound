@@ -1,0 +1,13 @@
+// Adds the number of positive elements to a running total, from the back.
+fn count(total: Int, xs: List<Int>) -> Int
+  ensures total <= result and result <= total + len(xs)
+  when len(xs) == 0 => total
+  when len(xs) > 0 and xs[len(xs) - 1] > 0 => count(total + 1, xs[:len(xs) - 1])
+  when len(xs) > 0 and xs[len(xs) - 1] <= 0 => count(total, xs[:len(xs) - 1])
+
+fn main(xs: List<Int>) -> Int
+  ensures 0 <= result and result <= len(xs)
+  when true => count(0, xs)
+
+example main([3, -1, 4]) == 2
+example main([]) == 0

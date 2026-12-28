@@ -1,0 +1,12 @@
+checked: examples: 12 passed
+checked: cases count: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases beats_rest: 711 tried, 711 admitted. 711 admitted inputs passed out of 711 generated
+checked: cases decided: 781 tried, 781 admitted. 781 admitted inputs passed out of 781 generated
+checked: cases zeros: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated
+checked: cases bump: 270 tried, 66 admitted. 66 admitted inputs passed out of 270 generated
+checked: cases tally: 386 tried, 147 admitted. 147 admitted inputs passed out of 386 generated
+checked: cases top: 500 tried, 223 admitted. 223 admitted inputs passed out of 500 generated
+checked: cases lead: 1000 tried, 77 admitted. 77 admitted inputs passed out of 1000 generated
+checked: cases verdict: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases from_counts: 341 tried, 340 admitted. 340 admitted inputs passed out of 341 generated
+checked: cases main: 526 tried, 162 admitted. 162 admitted inputs passed out of 526 generated

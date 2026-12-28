@@ -1,0 +1,14 @@
+// rest ensures a list shorter by one, and main passes rest(xs) for xs. So len(xs) is the
+// measure of main, which no slice shows.
+fn rest(xs: List<Int>) -> List<Int>
+  requires len(xs) > 0
+  ensures len(result) == len(xs) - 1
+  when len(xs) == 1 => []
+  when len(xs) > 1 => [xs[0]] + rest(xs[1:])
+
+fn main(xs: List<Int>) -> Int
+  ensures result == len(xs)
+  when len(xs) == 0 => 0
+  when len(xs) > 0 => 1 + main(rest(xs))
+
+example main([4, 5, 6]) == 3

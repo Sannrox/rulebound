@@ -1,0 +1,9 @@
+// A product, a quotient or a remainder that holds the bound name is a term the backend can
+// use, so these tests reach it.
+fn main(n: Int) -> Bool
+  requires n >= 0
+  ensures result
+  when true => all(i in 0..n, i % 2 == 0 or i % 2 == 1) and all(i in 0..n, i * 2 >= i)
+    and all(i in 1..n, n % i < i)
+
+example main(0) and main(9)

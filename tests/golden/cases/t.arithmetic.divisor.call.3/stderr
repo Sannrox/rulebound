@@ -1,0 +1,1 @@
+<stdin>:7:16: run bounds: main(7, 1234): divisor -1 is not positive at `a / k(b)` with a = 7, k(b) = -1, b = 1234

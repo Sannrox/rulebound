@@ -1,0 +1,6 @@
+fn main(x: Int) -> Int
+  when true => x
+fn helper(x: Int) -> Int
+  when true => x
+fn helper(x: Int) -> Int
+  when true => x

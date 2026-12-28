@@ -1,0 +1,441 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Reply = C_Quote(a_Quote_0: int, a_Quote_1: int) | C_Failed | C_TimedOut
+datatype T_Answer = C_Answer(d_provider: int, d_reply: T_Reply)
+datatype T_Saved = C_NoRate | C_Good(a_Good_0: int, a_Good_1: int)
+datatype T_Decision = C_Live(a_Live_0: int) | C_Old(a_Old_0: int, a_Old_1: int) | C_Unavailable
+datatype T_Keep = C_Save(a_Save_0: int, a_Save_1: int) | C_KeepAsIs
+datatype T_Step = C_Step(d_decision: T_Decision, d_keep: T_Keep)
+/*@Rate*/ /*#1*/ ghost predicate V_Rate(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Reply*/ /*#2*/ ghost predicate V_Reply(v: T_Reply)
+{
+  (v.C_Quote? ==> V_Rate(v.a_Quote_0))
+}
+/*@Answer*/ /*#3*/ ghost predicate V_Answer(v: T_Answer)
+{
+  V_Reply(v.d_reply)
+}
+/*@Saved*/ /*#4*/ ghost predicate V_Saved(v: T_Saved)
+{
+  (v.C_Good? ==> V_Rate(v.a_Good_0))
+}
+/*@Decision*/ /*#5*/ ghost predicate V_Decision(v: T_Decision)
+{
+  (v.C_Live? ==> V_Rate(v.a_Live_0)) && (v.C_Old? ==> V_Rate(v.a_Old_0))
+}
+/*@Keep*/ /*#6*/ ghost predicate V_Keep(v: T_Keep)
+{
+  (v.C_Save? ==> V_Rate(v.a_Save_0))
+}
+/*@Step*/ /*#7*/ ghost predicate V_Step(v: T_Step)
+{
+  V_Decision(v.d_decision) && V_Keep(v.d_keep)
+}
+/*@quorum*/ /*#8*/  ghost function f_quorum(): (v_result: int)
+{
+  var g0 := true; /*#9*/
+  assert g0; /*#10*/
+  3
+}
+/*@quote_age*/ /*#11*/  ghost function f_quote_age(): (v_result: int)
+{
+  var g0 := true; /*#12*/
+  assert g0; /*#13*/
+  60
+}
+/*@saved_age*/ /*#14*/  ghost function f_saved_age(): (v_result: int)
+{
+  var g0 := true; /*#15*/
+  assert g0; /*#16*/
+  900
+}
+/*@fresh*/ /*#17*/  ghost function f_fresh(v_at: int, v_now: int, v_age: int): (v_result: bool)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  ((v_at <= v_now) && ((v_now - v_at) <= v_age))
+}
+/*@one_vote_each*/ /*#20*/  ghost function f_one_vote_each(v_answers: seq<T_Answer>): (v_result: bool)
+  /*#21*/ requires (forall i1: int :: 0 <= i1 < |v_answers| ==> V_Answer(v_answers[i1]))
+{
+  assert |v_answers| > 0 ==> V_Answer(v_answers[0]); /*#25*/
+  var g0 := true; /*#22*/
+  assert g0; /*#26*/
+  (forall v_i: int :: 0 <= v_i < |v_answers| ==> (forall v_j: int :: 0 <= v_j < v_i ==> ((var c2 := v_answers[v_i]; assert V_Answer(c2); /*#23*/ c2).d_provider != (var c3 := v_answers[v_j]; assert V_Answer(c3); /*#24*/ c3).d_provider)))
+}
+/*@usable*/ /*#28*/  ghost function f_usable(v_answers: seq<T_Answer>, v_now: int): (v_result: seq<int>)
+  /*#29*/ requires (forall i4: int :: 0 <= i4 < |v_answers| ==> V_Answer(v_answers[i4]))
+  /*#30*/ ensures (forall i5: int :: 0 <= i5 < |v_result| ==> V_Rate(v_result[i5]))
+  /*#27*/ decreases |v_answers|
+{
+  assert |v_answers| > 0 ==> V_Answer(v_answers[0]); /*#33*/
+  var g0 := (|v_answers| == 0); /*#31*/
+  var g1 := (|v_answers| > 0); /*#32*/
+  assert g0 || g1; /*#34*/
+  assert !(g0 && g1); /*#35*/
+  assert |v_answers| > 0 ==> v_answers == [v_answers[0]] + v_answers[1..]; /*#36*/
+  if g0 then (var nil6: seq<int> := []; nil6) else
+  (f_quote_of(v_answers[0].d_reply, v_now) + f_usable(v_answers[1..], v_now))
+}
+/*@quote_of*/ /*#37*/  ghost function f_quote_of(v_a: T_Reply, v_now: int): (v_result: seq<int>)
+  /*#38*/ requires V_Reply(v_a)
+  /*#39*/ ensures (forall i7: int :: 0 <= i7 < |v_result| ==> V_Rate(v_result[i7]))
+{
+  var s0 := v_a; /*#40*/
+  var g0 := s0.C_Failed?; /*#41*/
+  var g1 := s0.C_TimedOut?; /*#42*/
+  var g2 := s0.C_Quote?; /*#43*/
+  assert g0 || g1 || g2; /*#48*/
+  assert !(g0 && g1); /*#49*/
+  assert !(g0 && g2); /*#50*/
+  assert !(g1 && g2); /*#51*/
+  if g0 then (var nil8: seq<int> := []; nil8) else
+  if g1 then (var nil9: seq<int> := []; nil9) else
+  (var v_r := s0.a_Quote_0; var v_at := s0.a_Quote_1;
+    var g2_0 := f_fresh(v_at, v_now, f_quote_age()); /*#44*/
+    var g2_1 := (!f_fresh(v_at, v_now, f_quote_age())); /*#45*/
+    assert g2_0 || g2_1; /*#46*/
+    assert !(g2_0 && g2_1); /*#47*/
+    if g2_0 then [v_r] else
+    (var nil10: seq<int> := []; nil10)
+  )
+}
+/*@at_most*/ /*#53*/  ghost function f_at_most(v_xs: seq<int>, v_r: int): (v_result: int)
+  /*#54*/ requires (forall i11: int :: 0 <= i11 < |v_xs| ==> V_Rate(v_xs[i11]))
+  /*#55*/ ensures (v_result >= 0)
+  /*#52*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#59*/
+  var g0 := (|v_xs| == 0); /*#56*/
+  var g1 := ((|v_xs| > 0) && (v_xs[0] <= v_r)); /*#57*/
+  var g2 := ((|v_xs| > 0) && (v_xs[0] > v_r)); /*#58*/
+  assert g0 || g1 || g2; /*#60*/
+  assert !(g0 && g1); /*#61*/
+  assert !(g0 && g2); /*#62*/
+  assert !(g1 && g2); /*#63*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#64*/
+  if g0 then 0 else
+  if g1 then (1 + f_at_most(v_xs[1..], v_r)) else
+  f_at_most(v_xs[1..], v_r)
+}
+/*@at_least*/ /*#66*/  ghost function f_at_least(v_xs: seq<int>, v_r: int): (v_result: int)
+  /*#67*/ requires (forall i12: int :: 0 <= i12 < |v_xs| ==> V_Rate(v_xs[i12]))
+  /*#68*/ ensures (v_result >= 0)
+  /*#65*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#72*/
+  var g0 := (|v_xs| == 0); /*#69*/
+  var g1 := ((|v_xs| > 0) && (v_xs[0] >= v_r)); /*#70*/
+  var g2 := ((|v_xs| > 0) && (v_xs[0] < v_r)); /*#71*/
+  assert g0 || g1 || g2; /*#73*/
+  assert !(g0 && g1); /*#74*/
+  assert !(g0 && g2); /*#75*/
+  assert !(g1 && g2); /*#76*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#77*/
+  if g0 then 0 else
+  if g1 then (1 + f_at_least(v_xs[1..], v_r)) else
+  f_at_least(v_xs[1..], v_r)
+}
+/*@middle*/ /*#78*/  ghost function f_middle(v_xs: seq<int>, v_r: int): (v_result: bool)
+  /*#79*/ requires (forall i13: int :: 0 <= i13 < |v_xs| ==> V_Rate(v_xs[i13]))
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#81*/
+  var g0 := true; /*#80*/
+  assert g0; /*#82*/
+  (((v_r in v_xs) && ((2 * f_at_most(v_xs, v_r)) >= |v_xs|)) && ((2 * f_at_least(v_xs, v_r)) >= |v_xs|))
+}
+/*@saved_usable*/ /*#83*/  ghost function f_saved_usable(v_s: T_Saved, v_now: int): (v_result: bool)
+  /*#84*/ requires V_Saved(v_s)
+{
+  var s0 := v_s; /*#85*/
+  var g0 := s0.C_NoRate?; /*#86*/
+  var g1 := s0.C_Good?; /*#87*/
+  assert g0 || g1; /*#88*/
+  assert !(g0 && g1); /*#89*/
+  if g0 then false else
+  (var v_at := s0.a_Good_1; f_fresh(v_at, v_now, f_saved_age()))
+}
+/*@right*/ /*#90*/  ghost function f_right(v_xs: seq<int>, v_s: T_Saved, v_now: int, v_d: T_Decision): (v_result: bool)
+  /*#91*/ requires (forall i14: int :: 0 <= i14 < |v_xs| ==> V_Rate(v_xs[i14]))
+  /*#92*/ requires V_Saved(v_s)
+  /*#93*/ requires V_Decision(v_d)
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#99*/
+  var s0 := v_d; /*#94*/
+  var g0 := s0.C_Live?; /*#95*/
+  var g1 := s0.C_Old?; /*#96*/
+  var g2 := s0.C_Unavailable?; /*#98*/
+  assert g0 || g1 || g2; /*#100*/
+  assert !(g0 && g1); /*#101*/
+  assert !(g0 && g2); /*#102*/
+  assert !(g1 && g2); /*#103*/
+  if g0 then (var v_r := s0.a_Live_0; ((|v_xs| >= f_quorum()) && f_middle(v_xs, v_r))) else
+  if g1 then (var v_r := s0.a_Old_0; var v_at := s0.a_Old_1; (((|v_xs| < f_quorum()) && (v_s == (var c15 := C_Good(v_r, v_at); assert V_Saved(c15); /*#97*/ c15))) && f_saved_usable(v_s, v_now))) else
+  ((|v_xs| < f_quorum()) && (!f_saved_usable(v_s, v_now)))
+}
+/*@main*/ /*#104*/  ghost function f_main(v_answers: seq<T_Answer>, v_saved: T_Saved, v_now: int): (v_result: T_Step)
+  /*#105*/ requires (forall i16: int :: 0 <= i16 < |v_answers| ==> V_Answer(v_answers[i16]))
+  /*#106*/ requires V_Saved(v_saved)
+  /*#107*/ requires f_one_vote_each(v_answers)
+  /*#108*/ ensures V_Step(v_result)
+  /*#109*/ ensures f_right(f_usable(v_answers, v_now), v_saved, v_now, v_result.d_decision)
+  /*#110*/ ensures f_right_keep(v_result.d_decision, v_now, v_result.d_keep)
+{
+  assert |v_answers| > 0 ==> V_Answer(v_answers[0]); /*#114*/
+  var s0 := f_decide(v_answers, v_saved, v_now); /*#111*/
+  var g0 := true; /*#112*/
+  assert g0; /*#115*/
+  (var v_d := s0; (var c17 := C_Step(v_d, f_to_keep(v_d, v_now)); assert V_Step(c17); /*#113*/ c17))
+}
+/*@right_keep*/ /*#116*/  ghost function f_right_keep(v_d: T_Decision, v_now: int, v_k: T_Keep): (v_result: bool)
+  /*#117*/ requires V_Decision(v_d)
+  /*#118*/ requires V_Keep(v_k)
+{
+  var s0 := v_k; /*#119*/
+  var g0 := s0.C_Save?; /*#120*/
+  var g1 := s0.C_KeepAsIs?; /*#122*/
+  assert g0 || g1; /*#123*/
+  assert !(g0 && g1); /*#124*/
+  if g0 then (var v_r := s0.a_Save_0; var v_at := s0.a_Save_1; ((v_d == (var c18 := C_Live(v_r); assert V_Decision(c18); /*#121*/ c18)) && (v_at == v_now))) else
+  (!v_d.C_Live?)
+}
+/*@to_keep*/ /*#125*/  ghost function f_to_keep(v_d: T_Decision, v_now: int): (v_result: T_Keep)
+  /*#126*/ requires V_Decision(v_d)
+  /*#127*/ ensures V_Keep(v_result)
+  /*#128*/ ensures f_right_keep(v_d, v_now, v_result)
+{
+  var s0 := v_d; /*#129*/
+  var g0 := s0.C_Live?; /*#130*/
+  var g1 := s0.C_Old?; /*#132*/
+  var g2 := s0.C_Unavailable?; /*#134*/
+  assert g0 || g1 || g2; /*#136*/
+  assert !(g0 && g1); /*#137*/
+  assert !(g0 && g2); /*#138*/
+  assert !(g1 && g2); /*#139*/
+  if g0 then (var v_r := s0.a_Live_0; (var c19 := C_Save(v_r, v_now); assert V_Keep(c19); /*#131*/ c19)) else
+  if g1 then (var c20 := C_KeepAsIs; assert V_Keep(c20); /*#133*/ c20) else
+  (var c21 := C_KeepAsIs; assert V_Keep(c21); /*#135*/ c21)
+}
+/*@decide*/ /*#140*/  ghost function f_decide(v_answers: seq<T_Answer>, v_saved: T_Saved, v_now: int): (v_result: T_Decision)
+  /*#141*/ requires (forall i22: int :: 0 <= i22 < |v_answers| ==> V_Answer(v_answers[i22]))
+  /*#142*/ requires V_Saved(v_saved)
+  /*#143*/ requires f_one_vote_each(v_answers)
+  /*#144*/ ensures V_Decision(v_result)
+  /*#145*/ ensures f_right(f_usable(v_answers, v_now), v_saved, v_now, v_result)
+{
+  assert |v_answers| > 0 ==> V_Answer(v_answers[0]); /*#161*/
+  var g0 := (|f_usable(v_answers, v_now)| >= f_quorum()); /*#146*/
+  var g1 := (|f_usable(v_answers, v_now)| < f_quorum()); /*#148*/
+  assert g0 || g1; /*#162*/
+  assert !(g0 && g1); /*#163*/
+  if g0 then (var c23 := C_Live(f_median(f_usable(v_answers, v_now))); assert V_Decision(c23); /*#147*/ c23) else
+  (
+    var s1_0 := v_saved; /*#149*/
+    var g1_0 := s1_0.C_NoRate?; /*#150*/
+    var g1_1 := s1_0.C_Good?; /*#152*/
+    assert g1_0 || g1_1; /*#159*/
+    assert !(g1_0 && g1_1); /*#160*/
+    if g1_0 then (var c24 := C_Unavailable; assert V_Decision(c24); /*#151*/ c24) else
+    (var v_r := s1_0.a_Good_0; var v_at := s1_0.a_Good_1;
+      var g1_1_0 := f_fresh(v_at, v_now, f_saved_age()); /*#153*/
+      var g1_1_1 := (!f_fresh(v_at, v_now, f_saved_age())); /*#155*/
+      assert g1_1_0 || g1_1_1; /*#157*/
+      assert !(g1_1_0 && g1_1_1); /*#158*/
+      if g1_1_0 then (var c25 := C_Old(v_r, v_at); assert V_Decision(c25); /*#154*/ c25) else
+      (var c26 := C_Unavailable; assert V_Decision(c26); /*#156*/ c26)
+    )
+  )
+}
+/*@median*/ /*#164*/  ghost function f_median(v_xs: seq<int>): (v_result: int)
+  /*#165*/ requires (forall i27: int :: 0 <= i27 < |v_xs| ==> V_Rate(v_xs[i27]))
+  /*#166*/ requires (|v_xs| > 0)
+  /*#167*/ ensures V_Rate(v_result)
+  /*#168*/ ensures f_middle(v_xs, v_result)
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#173*/
+  var s0 := f_sort(v_xs); /*#169*/
+  var g0 := true; /*#170*/
+  assert g0; /*#174*/
+  (var v_s := s0;
+    var g0_0 := (f_sorted_counts(v_s, (|v_s| / 2)) && f_same_counts(v_xs, v_s[(|v_s| / 2)])); /*#171*/
+    assert g0_0; /*#172*/
+    v_s[(|v_s| / 2)]
+  )
+}
+/*@sort*/ /*#176*/  ghost function f_sort(v_xs: seq<int>): (v_result: seq<int>)
+  /*#177*/ requires (forall i28: int :: 0 <= i28 < |v_xs| ==> V_Rate(v_xs[i28]))
+  /*#178*/ ensures (forall i29: int :: 0 <= i29 < |v_result| ==> V_Rate(v_result[i29]))
+  /*#179*/ ensures ordered(v_result)
+  /*#180*/ ensures (multiset(v_result) == multiset(v_xs))
+  /*#181*/ ensures (|v_result| == |v_xs|)
+  /*#182*/ ensures (forall k30: int :: 0 <= k30 < |v_result| ==> (assert V_Rate(v_result[k30]); /*#183*/ (v_result[k30] in v_xs)))
+  /*#175*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#186*/
+  var g0 := (|v_xs| == 0); /*#184*/
+  var g1 := (|v_xs| > 0); /*#185*/
+  assert g0 || g1; /*#187*/
+  assert !(g0 && g1); /*#188*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#189*/
+  if g0 then (var nil31: seq<int> := []; nil31) else
+  f_insert(v_xs[0], f_sort(v_xs[1..]))
+}
+/*@insert*/ /*#191*/  ghost function f_insert(v_x: int, v_xs: seq<int>): (v_result: seq<int>)
+  /*#192*/ requires V_Rate(v_x)
+  /*#193*/ requires (forall i32: int :: 0 <= i32 < |v_xs| ==> V_Rate(v_xs[i32]))
+  /*#194*/ requires ordered(v_xs)
+  /*#195*/ ensures (forall i33: int :: 0 <= i33 < |v_result| ==> V_Rate(v_result[i33]))
+  /*#196*/ ensures ordered(v_result)
+  /*#197*/ ensures (multiset(v_result) == multiset(([v_x] + v_xs)))
+  /*#198*/ ensures (|v_result| == (|v_xs| + 1))
+  /*#199*/ ensures (forall k34: int :: 0 <= k34 < |v_result| ==> (assert V_Rate(v_result[k34]); /*#200*/ ((v_result[k34] == v_x) || (v_result[k34] in v_xs))))
+  /*#201*/ ensures ((v_result[0] == v_x) || ((|v_xs| > 0) && (v_result[0] == v_xs[0])))
+  /*#190*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#205*/
+  var g0 := (|v_xs| == 0); /*#202*/
+  var g1 := ((|v_xs| > 0) && (v_x <= v_xs[0])); /*#203*/
+  var g2 := ((|v_xs| > 0) && (v_x > v_xs[0])); /*#204*/
+  assert g0 || g1 || g2; /*#206*/
+  assert !(g0 && g1); /*#207*/
+  assert !(g0 && g2); /*#208*/
+  assert !(g1 && g2); /*#209*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#210*/
+  if g0 then [v_x] else
+  if g1 then ([v_x] + v_xs) else
+  ([v_xs[0]] + f_insert(v_x, v_xs[1..]))
+}
+/*@sorted_counts*/ /*#212*/  ghost function f_sorted_counts(v_s: seq<int>, v_i: int): (v_result: bool)
+  /*#213*/ requires (forall i35: int :: 0 <= i35 < |v_s| ==> V_Rate(v_s[i35]))
+  /*#214*/ requires ((ordered(v_s) && (0 <= v_i)) && (v_i < |v_s|))
+  /*#215*/ ensures v_result
+  /*#211*/ decreases |v_s|
+{
+  assert |v_s| > 0 ==> V_Rate(v_s[0]); /*#218*/
+  var g0 := (v_i == 0); /*#216*/
+  var g1 := (v_i > 0); /*#217*/
+  assert g0 || g1; /*#219*/
+  assert !(g0 && g1); /*#220*/
+  assert |v_s| > 0 ==> v_s == [v_s[0]] + v_s[1..]; /*#221*/
+  if g0 then ((f_all_at_least(v_s, v_s[0]) && (f_at_most(v_s, v_s[0]) >= 1)) && (f_at_least(v_s, v_s[0]) >= |v_s|)) else
+  ((((f_sorted_counts(v_s[1..], (v_i - 1)) && (v_s[1..][(v_i - 1)] == v_s[v_i])) && (v_s[0] <= v_s[v_i])) && (f_at_most(v_s, v_s[v_i]) >= (v_i + 1))) && (f_at_least(v_s, v_s[v_i]) >= (|v_s| - v_i)))
+}
+/*@all_at_least*/ /*#223*/  ghost function f_all_at_least(v_s: seq<int>, v_r: int): (v_result: bool)
+  /*#224*/ requires (forall i36: int :: 0 <= i36 < |v_s| ==> V_Rate(v_s[i36]))
+  /*#225*/ requires (ordered(v_s) && ((|v_s| > 0) ==> (v_r <= v_s[0])))
+  /*#226*/ ensures v_result
+  /*#222*/ decreases |v_s|
+{
+  assert |v_s| > 0 ==> V_Rate(v_s[0]); /*#230*/
+  var g0 := (|v_s| == 0); /*#227*/
+  var g1 := (|v_s| == 1); /*#228*/
+  var g2 := (|v_s| > 1); /*#229*/
+  assert g0 || g1 || g2; /*#231*/
+  assert !(g0 && g1); /*#232*/
+  assert !(g0 && g2); /*#233*/
+  assert !(g1 && g2); /*#234*/
+  assert |v_s| > 0 ==> v_s == [v_s[0]] + v_s[1..]; /*#235*/
+  if g0 then (f_at_least(v_s, v_r) == |v_s|) else
+  if g1 then (f_all_at_least(v_s[1..], v_r) && (f_at_least(v_s, v_r) == |v_s|)) else
+  ((((v_s[0] <= v_s[1]) && (v_s[1..][0] == v_s[1])) && f_all_at_least(v_s[1..], v_r)) && (f_at_least(v_s, v_r) == |v_s|))
+}
+/*@same_counts*/ /*#237*/  ghost function f_same_counts(v_xs: seq<int>, v_r: int): (v_result: bool)
+  /*#238*/ requires (forall i37: int :: 0 <= i37 < |v_xs| ==> V_Rate(v_xs[i37]))
+  /*#239*/ ensures v_result
+  /*#236*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#242*/
+  var g0 := (|v_xs| == 0); /*#240*/
+  var g1 := (|v_xs| > 0); /*#241*/
+  assert g0 || g1; /*#243*/
+  assert !(g0 && g1); /*#244*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#245*/
+  if g0 then (f_sort(v_xs) == v_xs) else
+  (((((f_sort(v_xs) == f_insert(v_xs[0], f_sort(v_xs[1..]))) && f_same_counts(v_xs[1..], v_r)) && f_insert_counts(v_xs[0], f_sort(v_xs[1..]), v_r)) && (f_at_most(f_sort(v_xs), v_r) == f_at_most(v_xs, v_r))) && (f_at_least(f_sort(v_xs), v_r) == f_at_least(v_xs, v_r)))
+}
+/*@one_if*/ /*#246*/  ghost function f_one_if(v_b: bool): (v_result: int)
+{
+  var g0 := v_b; /*#247*/
+  var g1 := (!v_b); /*#248*/
+  assert g0 || g1; /*#249*/
+  assert !(g0 && g1); /*#250*/
+  if g0 then 1 else
+  0
+}
+/*@front_counts*/ /*#251*/  ghost function f_front_counts(v_x: int, v_xs: seq<int>, v_r: int): (v_result: bool)
+  /*#252*/ requires V_Rate(v_x)
+  /*#253*/ requires (forall i38: int :: 0 <= i38 < |v_xs| ==> V_Rate(v_xs[i38]))
+  /*#254*/ ensures v_result
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#256*/
+  var g0 := true; /*#255*/
+  assert g0; /*#257*/
+  fact_front_counts(v_x, v_xs, v_r);
+  ((((([v_x] + v_xs)[0] == v_x) && (([v_x] + v_xs)[1..] == v_xs)) && (f_at_most(([v_x] + v_xs), v_r) == (f_one_if((v_x <= v_r)) + f_at_most(v_xs, v_r)))) && (f_at_least(([v_x] + v_xs), v_r) == (f_one_if((v_x >= v_r)) + f_at_least(v_xs, v_r))))
+}
+/*@front_counts*/ lemma fact_front_counts(v_x: int, v_xs: seq<int>, v_r: int)
+  requires V_Rate(v_x)
+  requires (forall i38: int :: 0 <= i38 < |v_xs| ==> V_Rate(v_xs[i38]))
+  /*#254*/ ensures (true ==> ((((([v_x] + v_xs)[0] == v_x) && (([v_x] + v_xs)[1..] == v_xs)) && (f_at_most(([v_x] + v_xs), v_r) == (f_one_if((v_x <= v_r)) + f_at_most(v_xs, v_r)))) && (f_at_least(([v_x] + v_xs), v_r) == (f_one_if((v_x >= v_r)) + f_at_least(v_xs, v_r)))))
+{
+}
+/*@insert_counts*/ /*#259*/  ghost function f_insert_counts(v_x: int, v_xs: seq<int>, v_r: int): (v_result: bool)
+  /*#260*/ requires V_Rate(v_x)
+  /*#261*/ requires (forall i39: int :: 0 <= i39 < |v_xs| ==> V_Rate(v_xs[i39]))
+  /*#262*/ requires ordered(v_xs)
+  /*#263*/ ensures v_result
+  /*#258*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#266*/
+  var g0 := ((|v_xs| == 0) || ((|v_xs| > 0) && (v_x <= v_xs[0]))); /*#264*/
+  var g1 := ((|v_xs| > 0) && (v_x > v_xs[0])); /*#265*/
+  assert g0 || g1; /*#267*/
+  assert !(g0 && g1); /*#268*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#269*/
+  if g0 then (((((([v_x] + (var nil40: seq<int> := []; nil40)) == [v_x]) && (f_insert(v_x, v_xs) == ([v_x] + v_xs))) && f_front_counts(v_x, v_xs, v_r)) && (f_at_most(f_insert(v_x, v_xs), v_r) == (f_one_if((v_x <= v_r)) + f_at_most(v_xs, v_r)))) && (f_at_least(f_insert(v_x, v_xs), v_r) == (f_one_if((v_x >= v_r)) + f_at_least(v_xs, v_r)))) else
+  (((((f_insert(v_x, v_xs) == ([v_xs[0]] + f_insert(v_x, v_xs[1..]))) && f_insert_counts(v_x, v_xs[1..], v_r)) && f_front_counts(v_xs[0], f_insert(v_x, v_xs[1..]), v_r)) && (f_at_most(f_insert(v_x, v_xs), v_r) == (f_one_if((v_x <= v_r)) + f_at_most(v_xs, v_r)))) && (f_at_least(f_insert(v_x, v_xs), v_r) == (f_one_if((v_x >= v_r)) + f_at_least(v_xs, v_r))))
+}
+/*@one_liar_is_harmless*/ /*#270*/  ghost function f_one_liar_is_harmless(v_answers: seq<T_Answer>, v_saved: T_Saved, v_now: int, v_low: int, v_high: int): (v_result: bool)
+  /*#271*/ requires (forall i41: int :: 0 <= i41 < |v_answers| ==> V_Answer(v_answers[i41]))
+  /*#272*/ requires V_Saved(v_saved)
+  /*#273*/ requires V_Rate(v_low)
+  /*#274*/ requires V_Rate(v_high)
+  /*#275*/ requires f_one_vote_each(v_answers)
+  /*#276*/ requires (v_low <= v_high)
+  /*#277*/ requires (f_at_least(f_usable(v_answers, v_now), v_low) >= (|f_usable(v_answers, v_now)| - 1))
+  /*#278*/ requires (f_at_most(f_usable(v_answers, v_now), v_high) >= (|f_usable(v_answers, v_now)| - 1))
+  /*#279*/ ensures v_result
+{
+  assert |v_answers| > 0 ==> V_Answer(v_answers[0]); /*#284*/
+  var s0 := f_main(v_answers, v_saved, v_now).d_decision; /*#280*/
+  var g0 := s0.C_Live?; /*#281*/
+  var g1 := s0.C_Old?; /*#282*/
+  var g2 := s0.C_Unavailable?; /*#283*/
+  assert g0 || g1 || g2; /*#285*/
+  assert !(g0 && g1); /*#286*/
+  assert !(g0 && g2); /*#287*/
+  assert !(g1 && g2); /*#288*/
+  if g0 then (var v_r := s0.a_Live_0; (((f_split_counts(f_usable(v_answers, v_now), v_r, v_low) && f_split_counts(f_usable(v_answers, v_now), v_high, v_r)) && (v_low <= v_r)) && (v_r <= v_high))) else
+  if g1 then true else
+  true
+}
+/*@split_counts*/ /*#290*/  ghost function f_split_counts(v_xs: seq<int>, v_below: int, v_cut: int): (v_result: bool)
+  /*#291*/ requires (forall i42: int :: 0 <= i42 < |v_xs| ==> V_Rate(v_xs[i42]))
+  /*#292*/ ensures v_result
+  /*#289*/ decreases |v_xs|
+{
+  assert |v_xs| > 0 ==> V_Rate(v_xs[0]); /*#295*/
+  var g0 := (|v_xs| == 0); /*#293*/
+  var g1 := (|v_xs| > 0); /*#294*/
+  assert g0 || g1; /*#296*/
+  assert !(g0 && g1); /*#297*/
+  if g0 then ((f_at_most(v_xs, v_below) + f_at_least(v_xs, v_cut)) == 0) else
+  (f_split_counts(v_xs[1..], v_below, v_cut) && ((v_below < v_cut) ==> ((f_at_most(v_xs, v_below) + f_at_least(v_xs, v_cut)) <= |v_xs|)))
+}

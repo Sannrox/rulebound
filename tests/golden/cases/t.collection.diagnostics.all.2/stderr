@@ -1,0 +1,1 @@
+<stdin>:3:3: run requires: main([3, 9, 7], 5): requires clause 1 failed: `all(x in words, x <= w)` with words = [3, 9, 7], w = 5, all(...) false at x = 9

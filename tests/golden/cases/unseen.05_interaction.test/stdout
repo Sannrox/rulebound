@@ -1,0 +1,12 @@
+checked: examples: 7 passed
+checked: cases overlaps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases pair_rule: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases clash: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases exactly: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases no_clash: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases clashes: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases symmetric: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases clash_symmetric: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases one_order: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated

@@ -1,0 +1,13 @@
+checked: examples: 1 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: tail_positive reads, slices and calls are defined (line 1): verified for admitted inputs
+proved: tail_positive guard of row 1 is defined (line 2): verified for admitted inputs
+proved: tail_positive every valid input hits a row (line 1): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 5): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 6): verified for admitted inputs
+proved: main callers establish requires clause 2 (line 7): verified for admitted inputs
+proved: main ensures clause 1 (line 8): verified for admitted inputs
+proved: main guard of row 1 is defined (line 9): verified for admitted inputs
+proved: main every valid input hits a row (line 5): verified for admitted inputs
+checked: witness tail_positive: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness main: 30 tried, 7 admitted. 7 admitted inputs passed out of 30 generated

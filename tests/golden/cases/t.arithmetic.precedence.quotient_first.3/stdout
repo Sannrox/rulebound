@@ -1,0 +1,12 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@main*/ /*#1*/  ghost function f_main(v_a: int, v_h: int): (v_result: seq<int>)
+{
+  var g0 := true; /*#2*/
+  assert g0; /*#3*/
+  [((v_a / 60) * v_h), ((v_a * v_h) / 60), ((v_a / 60) * v_h), (var d1 := ((60 * v_h) + 1); assert {:error "divisor might not be positive"} d1 > 0; (v_a / d1))]
+}

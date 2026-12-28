@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, n: Int) -> Bool
+  when true => any(i in 0..n, max(i, 0) / 2 in xs)

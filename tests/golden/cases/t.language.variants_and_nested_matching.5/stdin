@@ -1,0 +1,9 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+type Box = Wrap(Shape) | Plain
+fn main(b: Box) -> Int
+  match b
+    Wrap(Circle(r)) => r
+    Wrap(Square(s)) => s + 1
+    Wrap(Empty) => 0
+    Plain => -1
+    _ => 0

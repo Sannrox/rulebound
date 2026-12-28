@@ -1,0 +1,25 @@
+checked: examples: 8 passed
+checked: cases quorum: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases quote_age: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases saved_age: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases fresh: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases one_vote_each: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases usable: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases quote_of: 1180 tried, 1180 admitted. 1180 admitted inputs passed out of 1180 generated
+checked: cases at_most: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases at_least: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated
+checked: cases middle: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases saved_usable: 774 tried, 774 admitted. 774 admitted inputs passed out of 774 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 2500 tried, 2132 admitted. 2132 admitted inputs passed out of 2500 generated. 1 of 6 rows not taken: line 68
+checked: cases median: 368 tried, 367 admitted. 367 admitted inputs passed out of 368 generated
+checked: cases sort: 268 tried, 268 admitted. 268 admitted inputs passed out of 268 generated
+checked: cases insert: 300 tried, 190 admitted. 190 admitted inputs passed out of 300 generated
+checked: cases sorted_counts: 800 tried, 99 admitted. 99 admitted inputs passed out of 800 generated
+checked: cases all_at_least: 716 tried, 167 admitted. 167 admitted inputs passed out of 716 generated
+checked: cases same_counts: 800 tried, 800 admitted. 800 admitted inputs passed out of 800 generated
+checked: cases one_if: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: cases front_counts: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases insert_counts: 1000 tried, 849 admitted. 849 admitted inputs passed out of 1000 generated
+checked: cases one_liar_is_harmless: 1500 tried, 992 admitted. 992 admitted inputs passed out of 1500 generated. 1 of 3 rows not taken: line 152
+checked: cases split_counts: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated

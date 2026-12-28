@@ -1,0 +1,29 @@
+checked: examples: 6 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: delta reads, slices and calls are defined (line 3): verified for admitted inputs
+proved: delta match subject 1 is defined (line 4): verified for admitted inputs
+proved: delta patterns of row 1 are defined (line 5): verified for admitted inputs
+proved: delta patterns of row 2 are defined (line 6): verified for admitted inputs
+proved: delta patterns of row 3 are defined (line 7): verified for admitted inputs
+proved: delta every valid input hits a row (line 3): verified for admitted inputs
+proved: delta rows 1 and 2 never both hit (line 6): verified for admitted inputs
+proved: delta rows 1 and 3 never both hit (line 7): verified for admitted inputs
+proved: delta rows 2 and 3 never both hit (line 7): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 10): verified for admitted inputs
+proved: main ensures clause 1 (line 11): verified for admitted inputs
+proved: main guard of row 1 is defined (line 12): verified for admitted inputs
+proved: main every valid input hits a row (line 10): verified for admitted inputs
+proved: bracket reads, slices and calls are defined (line 15): verified for admitted inputs
+proved: bracket ensures clause 1 (line 16): verified for admitted inputs
+proved: bracket guard of row 1 is defined (line 17): verified for admitted inputs
+proved: bracket guard of row 2 is defined (line 18): verified for admitted inputs
+proved: bracket every valid input hits a row (line 15): verified for admitted inputs
+proved: bracket rows 1 and 2 never both hit (line 18): verified for admitted inputs
+proved: same_kind reads, slices and calls are defined (line 21): verified for admitted inputs
+proved: same_kind ensures clause 1 (line 22): verified for admitted inputs
+proved: same_kind guard of row 1 is defined (line 23): verified for admitted inputs
+proved: same_kind every valid input hits a row (line 21): verified for admitted inputs
+checked: witness delta: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: witness main: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: witness bracket: 15 tried, 15 admitted. 15 admitted inputs passed out of 15 generated
+checked: witness same_kind: 225 tried, 225 admitted. 225 admitted inputs passed out of 225 generated

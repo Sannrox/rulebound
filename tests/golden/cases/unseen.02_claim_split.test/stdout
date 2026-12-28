@@ -1,0 +1,8 @@
+checked: examples: 6 passed
+checked: cases sound: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases open_deductible: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owed: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases member_share: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 1000 tried, 336 admitted. 336 admitted inputs passed out of 1000 generated
+checked: cases dearer_not_cheaper: 1000 tried, 297 admitted. 297 admitted inputs passed out of 1000 generated
+checked: cases percent_grows: 500 tried, 275 admitted. 275 admitted inputs passed out of 500 generated

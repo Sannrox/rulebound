@@ -1,0 +1,8 @@
+fn small(xs: List<Int>) -> Bool
+  requires all(x in xs, tiny(x))
+  when true => true
+fn tiny(x: Int) -> Bool
+  requires small([x])
+  when true => x < 3
+fn main(n: Int) -> Int
+  when true => n

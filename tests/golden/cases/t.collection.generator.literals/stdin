@@ -1,0 +1,3 @@
+fn main(x: Int) -> Bool
+  ensures result
+  when true => all(i in 0..1, x != 4321)

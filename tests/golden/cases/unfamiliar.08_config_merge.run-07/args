@@ -1,0 +1,5 @@
+run
+examples/unfamiliar/08_config_merge.rule
+[Value(1), Unset, Value(3)]
+[Value(2), Value(8), Unset]
+[Unset, Unset, Value(4)]

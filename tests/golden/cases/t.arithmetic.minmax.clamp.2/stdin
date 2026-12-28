@@ -1,0 +1,8 @@
+// A value held between two bounds. The inner call is bound once in the translation.
+fn main(x: Int, lo: Int, hi: Int) -> Int
+  requires lo <= hi
+  ensures lo <= result and result <= hi
+  ensures lo <= x and x <= hi implies result == x
+  when true => max(lo, min(x, hi))
+
+example main(5, 0, 3) == 3 and main(-5, 0, 3) == 0 and main(2, 0, 3) == 2

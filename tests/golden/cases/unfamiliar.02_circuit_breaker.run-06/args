@@ -1,0 +1,5 @@
+run
+examples/unfamiliar/02_circuit_breaker.rule
+Config { threshold = 2, cooldown = 30 }
+Open(35)
+[Timed { ev = Request, at = 35 }, Timed { ev = Success, at = 36 }, Timed { ev = Request, at = 36 }]

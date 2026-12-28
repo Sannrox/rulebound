@@ -1,0 +1,5 @@
+run
+examples/unseen/09_label_booking.rule
+Order { label = NoneYet, attempts = [] }
+Nothing
+100

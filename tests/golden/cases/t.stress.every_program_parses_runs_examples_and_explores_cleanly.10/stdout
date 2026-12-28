@@ -1,0 +1,7 @@
+checked: examples: 8 passed
+checked: cases main: 1000 tried, 655 admitted. 655 admitted inputs passed out of 1000 generated
+checked: cases level: 300 tried, 180 admitted. 180 admitted inputs passed out of 300 generated
+checked: cases stamp: 500 tried, 125 admitted. 125 admitted inputs passed out of 500 generated
+checked: cases admits: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases fresh: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases spends: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated

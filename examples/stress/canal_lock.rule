@@ -1,0 +1,79 @@
+// Canal lock controller. One chamber joins a high upper pool to a low lower pool.
+// A command either moves the lock to another safe state or is refused with a reason.
+type Level = Low | High
+type Gate = Shut | Open
+type Lock = { level: Level, upper: Gate, lower: Gate }
+type Safe = Lock where safe(self)
+type Command = OpenUpper | OpenLower | ShutAll | Fill | Drain
+type Reason = WrongLevel | GatesOpen | NoChange
+type Step = Moved(Safe) | Refused(Reason)
+
+// Never both gates open. A gate opens only onto water at the chamber level.
+fn safe(l: Lock) -> Bool
+  when true => not (l.upper == Open and l.lower == Open)
+    and (l.upper == Open implies l.level == High)
+    and (l.lower == Open implies l.level == Low)
+
+fn shut(l: Lock) -> Bool
+  when true => l.upper == Shut and l.lower == Shut
+
+// Water changes level only while both gates are shut, before and after.
+fn calm(before: Lock, s: Step) -> Bool
+  match s
+    Moved(n) => n.level != before.level implies (shut(before) and shut(n))
+    Refused(_) => true
+
+fn gates_kept(before: Lock, s: Step) -> Bool
+  match s
+    Moved(n) => n.upper == before.upper and n.lower == before.lower
+    Refused(_) => true
+
+fn main(l: Safe, c: Command) -> Step
+  ensures calm(l, result)
+  ensures (c == Fill or c == Drain) implies gates_kept(l, result)
+  ensures c == ShutAll implies ((result == Refused(NoChange)) == shut(l))
+  ensures c == Fill and l.level == Low and shut(l) implies result == Moved(l with level = High)
+  ensures c == Drain and l.level == High and shut(l) implies result == Moved(l with level = Low)
+  match c
+    OpenUpper => open_upper(l)
+    OpenLower => open_lower(l)
+    ShutAll => close(l)
+    Fill => fill(l)
+    Drain => drain(l)
+
+// The upper gate opens only when the chamber is high. Safety already keeps the lower gate shut then.
+fn open_upper(l: Safe) -> Step
+  when l.level == Low => Refused(WrongLevel)
+  when l.level == High and l.upper == Open => Refused(NoChange)
+  when l.level == High and l.upper == Shut => Moved(l with upper = Open)
+
+fn open_lower(l: Safe) -> Step
+  when l.level == High => Refused(WrongLevel)
+  when l.level == Low and l.lower == Open => Refused(NoChange)
+  when l.level == Low and l.lower == Shut => Moved(l with lower = Open)
+
+fn close(l: Safe) -> Step
+  when shut(l) => Refused(NoChange)
+  when not shut(l) => Moved(Lock { level = l.level, upper = Shut, lower = Shut })
+
+fn fill(l: Safe) -> Step
+  when l.level == High => Refused(NoChange)
+  when l.level == Low and not shut(l) => Refused(GatesOpen)
+  when l.level == Low and shut(l) => Moved(l with level = High)
+
+fn drain(l: Safe) -> Step
+  when l.level == Low => Refused(NoChange)
+  when l.level == High and not shut(l) => Refused(GatesOpen)
+  when l.level == High and shut(l) => Moved(l with level = Low)
+
+example main(Lock { level = Low, upper = Shut, lower = Shut }, Fill) == Moved(Lock { level = High, upper = Shut, lower = Shut })
+example main(Lock { level = Low, upper = Shut, lower = Open }, Fill) == Refused(GatesOpen)
+example main(Lock { level = High, upper = Shut, lower = Shut }, Fill) == Refused(NoChange)
+example main(Lock { level = High, upper = Shut, lower = Shut }, OpenUpper) == Moved(Lock { level = High, upper = Open, lower = Shut })
+example main(Lock { level = High, upper = Open, lower = Shut }, OpenUpper) == Refused(NoChange)
+example main(Lock { level = High, upper = Shut, lower = Shut }, OpenLower) == Refused(WrongLevel)
+example main(Lock { level = High, upper = Open, lower = Shut }, ShutAll) == Moved(Lock { level = High, upper = Shut, lower = Shut })
+example main(Lock { level = Low, upper = Shut, lower = Shut }, ShutAll) == Refused(NoChange)
+example main(Lock { level = High, upper = Open, lower = Shut }, Drain) == Refused(GatesOpen)
+example not safe(Lock { level = High, upper = Shut, lower = Open })
+example not safe(Lock { level = Low, upper = Open, lower = Open })

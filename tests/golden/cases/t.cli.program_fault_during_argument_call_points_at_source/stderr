@@ -1,0 +1,1 @@
+<stdin>:2:3: run post: inner(1): ensures clause 1 failed for result 1: `result > x` with x = 1

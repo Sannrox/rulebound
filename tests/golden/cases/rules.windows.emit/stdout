@@ -1,0 +1,436 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Span = C_Span(d_opens: int, d_length: int, d_sound: bool)
+datatype T_Schedule = C_Unrestricted | C_Windows(a_Windows_0: seq<T_Span>) | C_Unreadable
+datatype T_Answer = C_Always | C_Open(a_Open_0: int) | C_Closed(a_Closed_0: int) | C_Never | C_Broken
+datatype T_Found = C_Nothing | C_Latest(a_Latest_0: int)
+datatype T_Next = C_NoneLeft | C_Coming(a_Coming_0: T_Span)
+/*@Length*/ /*#1*/ ghost predicate V_Length(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Span*/ /*#2*/ ghost predicate V_Span(v: T_Span)
+{
+  V_Length(v.d_length)
+}
+/*@Schedule*/ /*#3*/ ghost predicate V_Schedule(v: T_Schedule)
+{
+  (v.C_Windows? ==> (forall i1: int :: 0 <= i1 < |v.a_Windows_0| ==> V_Span(v.a_Windows_0[i1])))
+}
+/*@Next*/ /*#4*/ ghost predicate V_Next(v: T_Next)
+{
+  (v.C_Coming? ==> V_Span(v.a_Coming_0))
+}
+/*@closes*/ /*#5*/  ghost function f_closes(v_s: T_Span): (v_result: int)
+  /*#6*/ requires V_Span(v_s)
+{
+  var g0 := true; /*#7*/
+  assert g0; /*#8*/
+  (v_s.d_opens + v_s.d_length)
+}
+/*@covers*/ /*#9*/  ghost function f_covers(v_s: T_Span, v_t: int): (v_result: bool)
+  /*#10*/ requires V_Span(v_s)
+{
+  var g0 := true; /*#11*/
+  assert g0; /*#12*/
+  ((v_s.d_opens <= v_t) && (v_t < f_closes(v_s)))
+}
+/*@open_at*/ /*#13*/  ghost function f_open_at(v_s: T_Schedule, v_t: int): (v_result: bool)
+  /*#14*/ requires V_Schedule(v_s)
+{
+  var s0 := v_s; /*#15*/
+  var g0 := s0.C_Unrestricted?; /*#16*/
+  var g1 := s0.C_Windows?; /*#17*/
+  var g2 := s0.C_Unreadable?; /*#20*/
+  assert g0 || g1 || g2; /*#21*/
+  assert !(g0 && g1); /*#22*/
+  assert !(g0 && g2); /*#23*/
+  assert !(g1 && g2); /*#24*/
+  if g0 then true else
+  if g1 then (var v_spans := s0.a_Windows_0; ((exists k2: int :: 0 <= k2 < |v_spans| && (assert V_Span(v_spans[k2]); /*#18*/ (v_spans[k2].d_sound && f_covers(v_spans[k2], v_t)))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#19*/ (v_x.d_sound && f_covers(v_x, v_t)))))) else
+  false
+}
+/*@broken_at*/ /*#25*/  ghost function f_broken_at(v_s: T_Schedule, v_t: int): (v_result: bool)
+  /*#26*/ requires V_Schedule(v_s)
+{
+  var s0 := v_s; /*#27*/
+  var g0 := s0.C_Unrestricted?; /*#28*/
+  var g1 := s0.C_Windows?; /*#29*/
+  var g2 := s0.C_Unreadable?; /*#32*/
+  assert g0 || g1 || g2; /*#33*/
+  assert !(g0 && g1); /*#34*/
+  assert !(g0 && g2); /*#35*/
+  assert !(g1 && g2); /*#36*/
+  if g0 then false else
+  if g1 then (var v_spans := s0.a_Windows_0; ((exists k3: int :: 0 <= k3 < |v_spans| && (assert V_Span(v_spans[k3]); /*#30*/ ((!v_spans[k3].d_sound) && f_covers(v_spans[k3], v_t)))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#31*/ ((!v_x.d_sound) && f_covers(v_x, v_t)))))) else
+  true
+}
+/*@main*/ /*#37*/  ghost function f_main(v_environment: T_Schedule, v_product: T_Schedule, v_now: int): (v_result: T_Answer)
+  /*#38*/ requires V_Schedule(v_environment)
+  /*#39*/ requires V_Schedule(v_product)
+  /*#40*/ ensures (((v_result == C_Always) || v_result.C_Open?) ==> (f_open_at(v_environment, v_now) && f_open_at(v_product, v_now)))
+  /*#41*/ ensures (((v_result == C_Always) || v_result.C_Open?) ==> ((!f_broken_at(v_environment, v_now)) && (!f_broken_at(v_product, v_now))))
+  /*#42*/ ensures ((((f_open_at(v_environment, v_now) && f_open_at(v_product, v_now)) && (!f_broken_at(v_environment, v_now))) && (!f_broken_at(v_product, v_now))) ==> ((v_result == C_Always) || v_result.C_Open?))
+  /*#43*/ ensures ((v_result == C_Always) ==> ((v_environment == (var c8 := C_Unrestricted; assert V_Schedule(c8); /*#44*/ c8)) && (v_product == (var c9 := C_Unrestricted; assert V_Schedule(c9); /*#45*/ c9))))
+  /*#46*/ ensures ((f_broken_at(v_environment, v_now) || f_broken_at(v_product, v_now)) ==> (v_result == C_Broken))
+{
+  var g0 := true; /*#47*/
+  assert g0; /*#48*/
+  f_both(f_answer(v_environment, v_now), f_answer(v_product, v_now))
+}
+/*@both*/ /*#49*/  ghost function f_both(v_a: T_Answer, v_b: T_Answer): (v_result: T_Answer)
+{
+  var s0 := v_a; /*#50*/
+  var s1 := v_b; /*#51*/
+  var g0 := s0.C_Broken?; /*#52*/
+  var g1 := s0.C_Always?; /*#53*/
+  var g2 := s0.C_Never? && s1.C_Broken?; /*#54*/
+  var g3 := s0.C_Never? && s1.C_Closed?; /*#55*/
+  var g4 := s0.C_Never? && s1.C_Always?; /*#56*/
+  var g5 := s0.C_Never? && s1.C_Never?; /*#57*/
+  var g6 := s0.C_Never? && s1.C_Open?; /*#58*/
+  var g7 := s0.C_Open? && s1.C_Broken?; /*#59*/
+  var g8 := s0.C_Open? && s1.C_Always?; /*#60*/
+  var g9 := s0.C_Open? && s1.C_Open?; /*#61*/
+  var g10 := s0.C_Open? && s1.C_Closed?; /*#62*/
+  var g11 := s0.C_Open? && s1.C_Never?; /*#63*/
+  var g12 := s0.C_Closed? && s1.C_Broken?; /*#64*/
+  var g13 := s0.C_Closed? && s1.C_Always?; /*#65*/
+  var g14 := s0.C_Closed? && s1.C_Open?; /*#66*/
+  var g15 := s0.C_Closed? && s1.C_Closed?; /*#67*/
+  var g16 := s0.C_Closed? && s1.C_Never?; /*#68*/
+  assert g0 || g1 || g2 || g3 || g4 || g5 || g6 || g7 || g8 || g9 || g10 || g11 || g12 || g13 || g14 || g15 || g16; /*#69*/
+  assert !(g0 && g1); /*#70*/
+  assert !(g0 && g2); /*#71*/
+  assert !(g1 && g2); /*#72*/
+  assert !(g0 && g3); /*#73*/
+  assert !(g1 && g3); /*#74*/
+  assert !(g2 && g3); /*#75*/
+  assert !(g0 && g4); /*#76*/
+  assert !(g1 && g4); /*#77*/
+  assert !(g2 && g4); /*#78*/
+  assert !(g3 && g4); /*#79*/
+  assert !(g0 && g5); /*#80*/
+  assert !(g1 && g5); /*#81*/
+  assert !(g2 && g5); /*#82*/
+  assert !(g3 && g5); /*#83*/
+  assert !(g4 && g5); /*#84*/
+  assert !(g0 && g6); /*#85*/
+  assert !(g1 && g6); /*#86*/
+  assert !(g2 && g6); /*#87*/
+  assert !(g3 && g6); /*#88*/
+  assert !(g4 && g6); /*#89*/
+  assert !(g5 && g6); /*#90*/
+  assert !(g0 && g7); /*#91*/
+  assert !(g1 && g7); /*#92*/
+  assert !(g2 && g7); /*#93*/
+  assert !(g3 && g7); /*#94*/
+  assert !(g4 && g7); /*#95*/
+  assert !(g5 && g7); /*#96*/
+  assert !(g6 && g7); /*#97*/
+  assert !(g0 && g8); /*#98*/
+  assert !(g1 && g8); /*#99*/
+  assert !(g2 && g8); /*#100*/
+  assert !(g3 && g8); /*#101*/
+  assert !(g4 && g8); /*#102*/
+  assert !(g5 && g8); /*#103*/
+  assert !(g6 && g8); /*#104*/
+  assert !(g7 && g8); /*#105*/
+  assert !(g0 && g9); /*#106*/
+  assert !(g1 && g9); /*#107*/
+  assert !(g2 && g9); /*#108*/
+  assert !(g3 && g9); /*#109*/
+  assert !(g4 && g9); /*#110*/
+  assert !(g5 && g9); /*#111*/
+  assert !(g6 && g9); /*#112*/
+  assert !(g7 && g9); /*#113*/
+  assert !(g8 && g9); /*#114*/
+  assert !(g0 && g10); /*#115*/
+  assert !(g1 && g10); /*#116*/
+  assert !(g2 && g10); /*#117*/
+  assert !(g3 && g10); /*#118*/
+  assert !(g4 && g10); /*#119*/
+  assert !(g5 && g10); /*#120*/
+  assert !(g6 && g10); /*#121*/
+  assert !(g7 && g10); /*#122*/
+  assert !(g8 && g10); /*#123*/
+  assert !(g9 && g10); /*#124*/
+  assert !(g0 && g11); /*#125*/
+  assert !(g1 && g11); /*#126*/
+  assert !(g2 && g11); /*#127*/
+  assert !(g3 && g11); /*#128*/
+  assert !(g4 && g11); /*#129*/
+  assert !(g5 && g11); /*#130*/
+  assert !(g6 && g11); /*#131*/
+  assert !(g7 && g11); /*#132*/
+  assert !(g8 && g11); /*#133*/
+  assert !(g9 && g11); /*#134*/
+  assert !(g10 && g11); /*#135*/
+  assert !(g0 && g12); /*#136*/
+  assert !(g1 && g12); /*#137*/
+  assert !(g2 && g12); /*#138*/
+  assert !(g3 && g12); /*#139*/
+  assert !(g4 && g12); /*#140*/
+  assert !(g5 && g12); /*#141*/
+  assert !(g6 && g12); /*#142*/
+  assert !(g7 && g12); /*#143*/
+  assert !(g8 && g12); /*#144*/
+  assert !(g9 && g12); /*#145*/
+  assert !(g10 && g12); /*#146*/
+  assert !(g11 && g12); /*#147*/
+  assert !(g0 && g13); /*#148*/
+  assert !(g1 && g13); /*#149*/
+  assert !(g2 && g13); /*#150*/
+  assert !(g3 && g13); /*#151*/
+  assert !(g4 && g13); /*#152*/
+  assert !(g5 && g13); /*#153*/
+  assert !(g6 && g13); /*#154*/
+  assert !(g7 && g13); /*#155*/
+  assert !(g8 && g13); /*#156*/
+  assert !(g9 && g13); /*#157*/
+  assert !(g10 && g13); /*#158*/
+  assert !(g11 && g13); /*#159*/
+  assert !(g12 && g13); /*#160*/
+  assert !(g0 && g14); /*#161*/
+  assert !(g1 && g14); /*#162*/
+  assert !(g2 && g14); /*#163*/
+  assert !(g3 && g14); /*#164*/
+  assert !(g4 && g14); /*#165*/
+  assert !(g5 && g14); /*#166*/
+  assert !(g6 && g14); /*#167*/
+  assert !(g7 && g14); /*#168*/
+  assert !(g8 && g14); /*#169*/
+  assert !(g9 && g14); /*#170*/
+  assert !(g10 && g14); /*#171*/
+  assert !(g11 && g14); /*#172*/
+  assert !(g12 && g14); /*#173*/
+  assert !(g13 && g14); /*#174*/
+  assert !(g0 && g15); /*#175*/
+  assert !(g1 && g15); /*#176*/
+  assert !(g2 && g15); /*#177*/
+  assert !(g3 && g15); /*#178*/
+  assert !(g4 && g15); /*#179*/
+  assert !(g5 && g15); /*#180*/
+  assert !(g6 && g15); /*#181*/
+  assert !(g7 && g15); /*#182*/
+  assert !(g8 && g15); /*#183*/
+  assert !(g9 && g15); /*#184*/
+  assert !(g10 && g15); /*#185*/
+  assert !(g11 && g15); /*#186*/
+  assert !(g12 && g15); /*#187*/
+  assert !(g13 && g15); /*#188*/
+  assert !(g14 && g15); /*#189*/
+  assert !(g0 && g16); /*#190*/
+  assert !(g1 && g16); /*#191*/
+  assert !(g2 && g16); /*#192*/
+  assert !(g3 && g16); /*#193*/
+  assert !(g4 && g16); /*#194*/
+  assert !(g5 && g16); /*#195*/
+  assert !(g6 && g16); /*#196*/
+  assert !(g7 && g16); /*#197*/
+  assert !(g8 && g16); /*#198*/
+  assert !(g9 && g16); /*#199*/
+  assert !(g10 && g16); /*#200*/
+  assert !(g11 && g16); /*#201*/
+  assert !(g12 && g16); /*#202*/
+  assert !(g13 && g16); /*#203*/
+  assert !(g14 && g16); /*#204*/
+  assert !(g15 && g16); /*#205*/
+  if g0 then C_Broken else
+  if g1 then v_b else
+  if g2 then C_Broken else
+  if g3 then (var v_y := s1.a_Closed_0; C_Closed(v_y)) else
+  if g4 then C_Never else
+  if g5 then C_Never else
+  if g6 then C_Never else
+  if g7 then C_Broken else
+  if g8 then (var v_x := s0.a_Open_0; C_Open(v_x)) else
+  if g9 then (var v_x := s0.a_Open_0; var v_y := s1.a_Open_0; C_Open((if (v_x <= v_y) then v_x else v_y))) else
+  if g10 then (var v_y := s1.a_Closed_0; C_Closed(v_y)) else
+  if g11 then C_Never else
+  if g12 then C_Broken else
+  if g13 then (var v_x := s0.a_Closed_0; C_Closed(v_x)) else
+  if g14 then (var v_x := s0.a_Closed_0; C_Closed(v_x)) else
+  if g15 then (var v_x := s0.a_Closed_0; var v_y := s1.a_Closed_0; C_Closed((if (v_x >= v_y) then v_x else v_y))) else
+  (var v_x := s0.a_Closed_0; C_Closed(v_x))
+}
+/*@any_order*/ /*#206*/  ghost function f_any_order(v_a: T_Answer, v_b: T_Answer, v_c: T_Answer): (v_result: bool)
+  /*#207*/ ensures v_result
+{
+  var g0 := true; /*#208*/
+  assert g0; /*#209*/
+  ((f_both(v_a, v_b) == f_both(v_b, v_a)) && (f_both(f_both(v_a, v_b), v_c) == f_both(v_a, f_both(v_b, v_c))))
+}
+/*@answer*/ /*#210*/  ghost function f_answer(v_s: T_Schedule, v_now: int): (v_result: T_Answer)
+  /*#211*/ requires V_Schedule(v_s)
+  /*#212*/ ensures ((v_result == C_Always) ==> (v_s == (var c28 := C_Unrestricted; assert V_Schedule(c28); /*#213*/ c28)))
+  /*#214*/ ensures (((v_result == C_Always) || v_result.C_Open?) == (f_open_at(v_s, v_now) && (!f_broken_at(v_s, v_now))))
+  /*#215*/ ensures (f_broken_at(v_s, v_now) ==> (v_result == C_Broken))
+{
+  var s0 := v_s; /*#216*/
+  var g0 := s0.C_Unrestricted?; /*#217*/
+  var g1 := s0.C_Unreadable?; /*#218*/
+  var g2 := s0.C_Windows?; /*#219*/
+  assert g0 || g1 || g2; /*#241*/
+  assert !(g0 && g1); /*#242*/
+  assert !(g0 && g2); /*#243*/
+  assert !(g1 && g2); /*#244*/
+  if g0 then C_Always else
+  if g1 then C_Broken else
+  (var v_spans := s0.a_Windows_0;
+    var g2_0 := ((exists k33: int :: 0 <= k33 < |v_spans| && (assert V_Span(v_spans[k33]); /*#220*/ ((!v_spans[k33].d_sound) && f_covers(v_spans[k33], v_now)))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#221*/ ((!v_x.d_sound) && f_covers(v_x, v_now))))); /*#222*/
+    var g2_1 := (!((exists k35: int :: 0 <= k35 < |v_spans| && (assert V_Span(v_spans[k35]); /*#223*/ ((!v_spans[k35].d_sound) && f_covers(v_spans[k35], v_now)))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#224*/ ((!v_x.d_sound) && f_covers(v_x, v_now)))))); /*#225*/
+    assert g2_0 || g2_1; /*#239*/
+    assert !(g2_0 && g2_1); /*#240*/
+    if g2_0 then C_Broken else
+    (
+      var s2_1_0 := f_latest(v_spans, v_now); /*#226*/
+      var s2_1_1 := f_next(v_spans, v_now); /*#227*/
+      var g2_1_0 := s2_1_0.C_Latest?; /*#228*/
+      var g2_1_1 := s2_1_0.C_Nothing? && s2_1_1.C_NoneLeft?; /*#229*/
+      var g2_1_2 := s2_1_0.C_Nothing? && s2_1_1.C_Coming?; /*#230*/
+      assert g2_1_0 || g2_1_1 || g2_1_2; /*#235*/
+      assert !(g2_1_0 && g2_1_1); /*#236*/
+      assert !(g2_1_0 && g2_1_2); /*#237*/
+      assert !(g2_1_1 && g2_1_2); /*#238*/
+      if g2_1_0 then (var v_end := s2_1_0.a_Latest_0; C_Open(v_end)) else
+      if g2_1_1 then C_Never else
+      (var v_x := s2_1_1.a_Coming_0;
+        var g2_1_2_0 := v_x.d_sound; /*#231*/
+        var g2_1_2_1 := (!v_x.d_sound); /*#232*/
+        assert g2_1_2_0 || g2_1_2_1; /*#233*/
+        assert !(g2_1_2_0 && g2_1_2_1); /*#234*/
+        if g2_1_2_0 then C_Closed(v_x.d_opens) else
+        C_Broken
+      )
+    )
+  )
+}
+/*@latest*/ /*#246*/  ghost function f_latest(v_spans: seq<T_Span>, v_now: int): (v_result: T_Found)
+  /*#247*/ requires (forall i40: int :: 0 <= i40 < |v_spans| ==> V_Span(v_spans[i40]))
+  /*#248*/ ensures ((v_result == C_Nothing) == (!((exists k42: int :: 0 <= k42 < |v_spans| && (assert V_Span(v_spans[k42]); /*#249*/ (v_spans[k42].d_sound && f_covers(v_spans[k42], v_now)))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#250*/ (v_x.d_sound && f_covers(v_x, v_now)))))))
+  /*#251*/ ensures (v_result.C_Latest? ==> ((exists k43: int :: 0 <= k43 < |v_spans| && (assert V_Span(v_spans[k43]); /*#252*/ (((v_spans[k43].d_sound && f_covers(v_spans[k43], v_now)) && (v_result == C_Latest(f_closes(v_spans[k43])))) && (forall k45: int :: 0 <= k45 < |v_spans| ==> (assert V_Span(v_spans[k45]); /*#253*/ ((v_spans[k45].d_sound && f_covers(v_spans[k45], v_now)) ==> (f_closes(v_spans[k45]) <= f_closes(v_spans[k43])))))))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#254*/ (((v_x.d_sound && f_covers(v_x, v_now)) && (v_result == C_Latest(f_closes(v_x)))) && (forall k47: int :: 0 <= k47 < |v_spans| ==> (assert V_Span(v_spans[k47]); /*#255*/ ((v_spans[k47].d_sound && f_covers(v_spans[k47], v_now)) ==> (f_closes(v_spans[k47]) <= f_closes(v_x))))))))))
+  /*#245*/ decreases |v_spans|
+{
+  assert |v_spans| > 0 ==> V_Span(v_spans[0]); /*#271*/
+  var g0 := (|v_spans| == 0); /*#256*/
+  var g1 := (|v_spans| > 0); /*#257*/
+  assert g0 || g1; /*#272*/
+  assert !(g0 && g1); /*#273*/
+  assert |v_spans| > 0 ==> v_spans == [v_spans[0]] + v_spans[1..]; /*#274*/
+  if g0 then C_Nothing else
+  (
+    var s1_0 := f_latest(v_spans[1..], v_now); /*#258*/
+    var g1_0 := s1_0.C_Nothing?; /*#259*/
+    var g1_1 := s1_0.C_Latest?; /*#264*/
+    assert g1_0 || g1_1; /*#269*/
+    assert !(g1_0 && g1_1); /*#270*/
+    if g1_0 then (
+      var g1_0_0 := (v_spans[0].d_sound && f_covers(v_spans[0], v_now)); /*#260*/
+      var g1_0_1 := (!(v_spans[0].d_sound && f_covers(v_spans[0], v_now))); /*#261*/
+      assert g1_0_0 || g1_0_1; /*#262*/
+      assert !(g1_0_0 && g1_0_1); /*#263*/
+      if g1_0_0 then C_Latest(f_closes(v_spans[0])) else
+      C_Nothing
+    ) else
+    (var v_end := s1_0.a_Latest_0;
+      var g1_1_0 := ((v_spans[0].d_sound && f_covers(v_spans[0], v_now)) && (f_closes(v_spans[0]) > v_end)); /*#265*/
+      var g1_1_1 := (!((v_spans[0].d_sound && f_covers(v_spans[0], v_now)) && (f_closes(v_spans[0]) > v_end))); /*#266*/
+      assert g1_1_0 || g1_1_1; /*#267*/
+      assert !(g1_1_0 && g1_1_1); /*#268*/
+      if g1_1_0 then C_Latest(f_closes(v_spans[0])) else
+      C_Latest(v_end)
+    )
+  )
+}
+/*@next*/ /*#276*/  ghost function f_next(v_spans: seq<T_Span>, v_now: int): (v_result: T_Next)
+  /*#277*/ requires (forall i53: int :: 0 <= i53 < |v_spans| ==> V_Span(v_spans[i53]))
+  /*#278*/ ensures V_Next(v_result)
+  /*#279*/ ensures ((v_result == (var c54 := C_NoneLeft; assert V_Next(c54); /*#280*/ c54)) == (forall k55: int :: 0 <= k55 < |v_spans| ==> (assert V_Span(v_spans[k55]); /*#281*/ (v_spans[k55].d_opens <= v_now))))
+  /*#282*/ ensures (v_result.C_Coming? ==> ((exists k56: int :: 0 <= k56 < |v_spans| && (assert V_Span(v_spans[k56]); /*#283*/ (((v_spans[k56].d_opens > v_now) && (v_result == (var c57 := C_Coming(v_spans[k56]); assert V_Next(c57); /*#284*/ c57))) && (forall k58: int :: 0 <= k58 < |v_spans| ==> (assert V_Span(v_spans[k58]); /*#285*/ ((v_spans[k58].d_opens > v_now) ==> (v_spans[k56].d_opens <= v_spans[k58].d_opens))))))) || (exists v_x: T_Span :: v_x in v_spans && (assert V_Span(v_x); /*#286*/ (((v_x.d_opens > v_now) && (v_result == (var c59 := C_Coming(v_x); assert V_Next(c59); /*#287*/ c59))) && (forall k60: int :: 0 <= k60 < |v_spans| ==> (assert V_Span(v_spans[k60]); /*#288*/ ((v_spans[k60].d_opens > v_now) ==> (v_x.d_opens <= v_spans[k60].d_opens)))))))))
+  /*#275*/ decreases |v_spans|
+{
+  assert |v_spans| > 0 ==> V_Span(v_spans[0]); /*#309*/
+  var g0 := (|v_spans| == 0); /*#289*/
+  var g1 := (|v_spans| > 0); /*#291*/
+  assert g0 || g1; /*#310*/
+  assert !(g0 && g1); /*#311*/
+  assert |v_spans| > 0 ==> v_spans == [v_spans[0]] + v_spans[1..]; /*#312*/
+  if g0 then (var c61 := C_NoneLeft; assert V_Next(c61); /*#290*/ c61) else
+  (
+    var s1_0 := f_next(v_spans[1..], v_now); /*#292*/
+    var g1_0 := s1_0.C_NoneLeft?; /*#293*/
+    var g1_1 := s1_0.C_Coming?; /*#300*/
+    assert g1_0 || g1_1; /*#307*/
+    assert !(g1_0 && g1_1); /*#308*/
+    if g1_0 then (
+      var g1_0_0 := (v_spans[0].d_opens > v_now); /*#294*/
+      var g1_0_1 := (v_spans[0].d_opens <= v_now); /*#296*/
+      assert g1_0_0 || g1_0_1; /*#298*/
+      assert !(g1_0_0 && g1_0_1); /*#299*/
+      if g1_0_0 then (var c62 := C_Coming(v_spans[0]); assert V_Next(c62); /*#295*/ c62) else
+      (var c63 := C_NoneLeft; assert V_Next(c63); /*#297*/ c63)
+    ) else
+    (var v_x := s1_0.a_Coming_0;
+      var g1_1_0 := ((v_spans[0].d_opens > v_now) && (v_spans[0].d_opens <= v_x.d_opens)); /*#301*/
+      var g1_1_1 := (!((v_spans[0].d_opens > v_now) && (v_spans[0].d_opens <= v_x.d_opens))); /*#303*/
+      assert g1_1_0 || g1_1_1; /*#305*/
+      assert !(g1_1_0 && g1_1_1); /*#306*/
+      if g1_1_0 then (var c64 := C_Coming(v_spans[0]); assert V_Next(c64); /*#302*/ c64) else
+      (var c65 := C_Coming(v_x); assert V_Next(c65); /*#304*/ c65)
+    )
+  )
+}
+/*@stays_open*/ /*#313*/  ghost function f_stays_open(v_environment: T_Schedule, v_product: T_Schedule, v_now: int, v_later: int): (v_result: bool)
+  /*#314*/ requires V_Schedule(v_environment)
+  /*#315*/ requires V_Schedule(v_product)
+  /*#316*/ requires (v_now <= v_later)
+  /*#317*/ requires ((f_main(v_environment, v_product, v_now) == C_Always) || f_main(v_environment, v_product, v_now).C_Open?)
+  /*#318*/ requires f_before(v_later, f_main(v_environment, v_product, v_now))
+  /*#319*/ ensures v_result
+{
+  var g0 := true; /*#320*/
+  assert g0; /*#321*/
+  (f_open_at(v_environment, v_later) && f_open_at(v_product, v_later))
+}
+/*@before*/ /*#322*/  ghost function f_before(v_t: int, v_a: T_Answer): (v_result: bool)
+{
+  var s0 := v_a; /*#323*/
+  var g0 := s0.C_Always?; /*#324*/
+  var g1 := s0.C_Open?; /*#325*/
+  var g2 := s0.C_Closed?; /*#326*/
+  var g3 := s0.C_Never?; /*#327*/
+  var g4 := s0.C_Broken?; /*#328*/
+  assert g0 || g1 || g2 || g3 || g4; /*#329*/
+  assert !(g0 && g1); /*#330*/
+  assert !(g0 && g2); /*#331*/
+  assert !(g1 && g2); /*#332*/
+  assert !(g0 && g3); /*#333*/
+  assert !(g1 && g3); /*#334*/
+  assert !(g2 && g3); /*#335*/
+  assert !(g0 && g4); /*#336*/
+  assert !(g1 && g4); /*#337*/
+  assert !(g2 && g4); /*#338*/
+  assert !(g3 && g4); /*#339*/
+  if g0 then true else
+  if g1 then (var v_end := s0.a_Open_0; (v_t < v_end)) else
+  if g2 then (var v_start := s0.a_Closed_0; (v_t < v_start)) else
+  if g3 then true else
+  false
+}
+/*@nothing_missed*/ /*#340*/  ghost function f_nothing_missed(v_environment: T_Schedule, v_product: T_Schedule, v_now: int, v_later: int): (v_result: bool)
+  /*#341*/ requires V_Schedule(v_environment)
+  /*#342*/ requires V_Schedule(v_product)
+  /*#343*/ requires (v_now <= v_later)
+  /*#344*/ requires (f_main(v_environment, v_product, v_now).C_Closed? || (f_main(v_environment, v_product, v_now) == C_Never))
+  /*#345*/ requires f_before(v_later, f_main(v_environment, v_product, v_now))
+  /*#346*/ ensures v_result
+{
+  var g0 := true; /*#347*/
+  assert g0; /*#348*/
+  (!(f_open_at(v_environment, v_later) && f_open_at(v_product, v_later)))
+}

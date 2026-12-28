@@ -1,0 +1,62 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Side = C_Left | C_Right
+/*@tri*/ /*#2*/  ghost function f_tri(v_n: int): (v_result: int)
+  /*#3*/ requires (v_n >= 0)
+  /*#4*/ ensures (v_result >= 0)
+  /*#1*/ decreases v_n
+{
+  var g0 := (v_n == 0); /*#5*/
+  var g1 := (v_n > 0); /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  if g0 then 0 else
+  (v_n + f_tri((v_n - 1)))
+}
+/*@by_match*/ /*#9*/  ghost function f_by_match(v_s: T_Side, v_a: int): (v_result: bool)
+  /*#10*/ requires (v_a >= 0)
+  /*#11*/ ensures v_result
+{
+  var s0 := v_s; /*#12*/
+  var g0 := s0.C_Left?; /*#13*/
+  var g1 := s0.C_Right?; /*#14*/
+  assert g0 || g1; /*#15*/
+  assert !(g0 && g1); /*#16*/
+  if g0 then (f_tri(v_a) >= 0) else
+  ((f_tri(v_a) + 1) > 0)
+}
+/*@double*/ /*#17*/  ghost function f_double(v_n: int): (v_result: int)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  (v_n + v_n)
+}
+/*@plain*/ /*#20*/  ghost function f_plain(v_n: int): (v_result: bool)
+  /*#21*/ ensures v_result
+{
+  var g0 := true; /*#22*/
+  assert g0; /*#23*/
+  (f_double(v_n) == (2 * v_n))
+}
+/*@main*/ /*#24*/  ghost function f_main(v_a: int, v_b: int): (v_result: bool)
+  /*#25*/ requires ((0 <= v_a) && (0 <= v_b))
+  /*#26*/ ensures v_result
+{
+  var g0 := (v_a == v_b); /*#27*/
+  var g1 := (v_a != v_b); /*#28*/
+  assert g0 || g1; /*#33*/
+  assert !(g0 && g1); /*#34*/
+  if g0 then (f_tri(v_a) == f_tri(v_b)) else
+  (
+    var g1_0 := (v_a < v_b); /*#29*/
+    var g1_1 := (v_a > v_b); /*#30*/
+    assert g1_0 || g1_1; /*#31*/
+    assert !(g1_0 && g1_1); /*#32*/
+    if g1_0 then (f_tri(v_a) >= 0) else
+    (f_tri(v_b) >= 0)
+  )
+}

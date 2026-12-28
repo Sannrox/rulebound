@@ -1,0 +1,4 @@
+// A guard establishes that the divisor is positive.
+fn main(a: Int, b: Int) -> Int
+  when b > 0 => a / b + a % b
+  when b <= 0 => 0

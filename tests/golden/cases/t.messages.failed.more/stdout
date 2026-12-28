@@ -1,0 +1,27 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: one reads, slices and calls are defined (line 2): `fn one(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: one ensures clause 1 (line 3): `ensures result > n`: a postcondition could not be proved for row 1 (line 4)
+unresolved: one guard of row 1 is defined (line 4): `when true => n`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: one every valid input hits a row (line 2): `fn one(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: two reads, slices and calls are defined (line 6): `fn two(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: two ensures clause 1 (line 7): `ensures result > n`: a postcondition could not be proved for row 1 (line 8)
+unresolved: two guard of row 1 is defined (line 8): `when true => n`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: two every valid input hits a row (line 6): `fn two(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: three reads, slices and calls are defined (line 10): `fn three(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: three ensures clause 1 (line 11): `ensures result > n`: a postcondition could not be proved for row 1 (line 12)
+unresolved: three guard of row 1 is defined (line 12): `when true => n`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: three every valid input hits a row (line 10): `fn three(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: four reads, slices and calls are defined (line 14): `fn four(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: four ensures clause 1 (line 15): `ensures result > n`: a postcondition could not be proved for row 1 (line 16)
+unresolved: four guard of row 1 is defined (line 16): `when true => n`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: four every valid input hits a row (line 14): `fn four(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: main reads, slices and calls are defined (line 18): `fn main(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: main ensures clause 1 (line 19): `ensures result > n`: a postcondition could not be proved for row 1 (line 20)
+unresolved: main guard of row 1 is defined (line 20): `when true => n`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+unresolved: main every valid input hits a row (line 18): `fn main(n: Int) -> Int`: the program is not proved. Failed: one ensures clause 1 (line 3), two ensures clause 1 (line 7), three ensures clause 1 (line 11) and 2 more
+counterexample: witness one: 1 tried, 1 admitted. failure replayed at line 3 [post]: one(0): ensures clause 1 failed for result 0: `result > n` with n = 0
+counterexample: witness two: 1 tried, 1 admitted. failure replayed at line 7 [post]: two(0): ensures clause 1 failed for result 0: `result > n` with n = 0
+counterexample: witness three: 1 tried, 1 admitted. failure replayed at line 11 [post]: three(0): ensures clause 1 failed for result 0: `result > n` with n = 0
+counterexample: witness four: 1 tried, 1 admitted. failure replayed at line 15 [post]: four(0): ensures clause 1 failed for result 0: `result > n` with n = 0
+counterexample: witness main: 1 tried, 1 admitted. failure replayed at line 19 [post]: main(0): ensures clause 1 failed for result 0: `result > n` with n = 0

@@ -1,0 +1,19 @@
+type Word = Int where self > 0
+type Line = List<Word> where len(self) > 0
+
+// The sum of the words of a line.
+fn width(line: List<Word>) -> Int
+  when len(line) == 0 => 0
+  when len(line) > 0 => line[0] + width(line[1:])
+
+// Whether every line fits the width w.
+fn fits(lines: List<Line>, w: Int) -> Bool
+  when true => all(line in lines, width(line) <= w)
+
+// Whether some line is wider than w.
+fn main(lines: List<Line>, w: Int) -> Bool
+  when true => any(line in lines, width(line) > w)
+
+example fits([[1, 2], [3]], 3)
+example not main([[1, 2], [3]], 3)
+example main([[1, 2], [4]], 3)

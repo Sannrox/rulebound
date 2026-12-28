@@ -1,0 +1,33 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): `fn nonneg(xs: List<Int>) -> Bool`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg termination (line 1): `fn nonneg(xs: List<Int>) -> Bool`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg reads, slices and calls are defined (line 1): `fn nonneg(xs: List<Int>) -> Bool`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg guard of row 1 is defined (line 2): `when len(xs) == 0 => true`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg guard of row 2 is defined (line 3): `when len(xs) > 0 => xs[0] >= 0 and nonneg(xs[1:])`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg every valid input hits a row (line 1): `fn nonneg(xs: List<Int>) -> Bool`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg rows 1 and 2 never both hit (line 3): `when len(xs) > 0 => xs[0] >= 0 and nonneg(xs[1:])`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: nonneg head and tail decomposition of xs (checked hint) (line 1): `fn nonneg(xs: List<Int>) -> Bool`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total termination (line 5): `fn total(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total reads, slices and calls are defined (line 5): `fn total(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total guard of row 1 is defined (line 6): `when len(xs) == 0 => 0`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total guard of row 2 is defined (line 7): `when len(xs) > 0 => xs[0] + total(xs[1:])`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total every valid input hits a row (line 5): `fn total(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total rows 1 and 2 never both hit (line 7): `when len(xs) > 0 => xs[0] + total(xs[1:])`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: total head and tail decomposition of xs (checked hint) (line 5): `fn total(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up termination (line 9): `fn up(i: Int, n: Int) -> Int`: termination is not shown. No measure was found
+unresolved: up reads, slices and calls are defined (line 9): `fn up(i: Int, n: Int) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up callers establish requires clause 1 (line 10): `requires i <= n`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up ensures clause 1 (line 11): `ensures result == n - i`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up guard of row 1 is defined (line 12): `when i == n => 0`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up guard of row 2 is defined (line 13): `when i < n => 1 + up(i + 1, n)`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up every valid input hits a row (line 9): `fn up(i: Int, n: Int) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: up rows 1 and 2 never both hit (line 13): `when i < n => 1 + up(i + 1, n)`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: main reads, slices and calls are defined (line 15): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: main callers establish requires clause 1 (line 16): `requires nonneg(xs)`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: main ensures clause 1 (line 17): `ensures result >= 0`: a postcondition could not be proved for row 1 (line 18)
+unresolved: main guard of row 1 is defined (line 18): `when true => total(xs) + up(0, len(xs))`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+unresolved: main every valid input hits a row (line 15): `fn main(xs: List<Int>) -> Int`: the program is not proved. Failed: up termination (line 9), main ensures clause 1 (line 17)
+checked: witness nonneg: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness total: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: witness up: 36 tried, 21 admitted. 21 admitted inputs passed out of 36 generated
+checked: witness main: 30 tried, 20 admitted. 20 admitted inputs passed out of 30 generated

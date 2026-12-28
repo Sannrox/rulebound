@@ -1,0 +1,3 @@
+checked: examples: 1 passed
+counterexample: cases least: 3 tried, 3 admitted. failure replayed at line 3 [post]: least(1, 0): ensures clause 1 failed for result 1: `result == min(a, b)` with min(a, b) = 0, a = 1, b = 0
+counterexample: cases main: 3 tried, 3 admitted. failure replayed at line 3 [post]: least(1, 0): ensures clause 1 failed for result 1: `result == min(a, b)` with min(a, b) = 0, a = 1, b = 0, called from main(1, 0) at line 8

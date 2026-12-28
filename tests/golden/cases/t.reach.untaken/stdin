@@ -1,0 +1,15 @@
+// Postage by weight. The program holds more numbers than the normal pass tries for one
+// integer, so it never brings a letter of 1000 grams or more and takes neither of the two
+// last rows. The second pass changes the weight to every number of the program and takes both.
+fn main(grams: Int) -> Int
+  requires grams >= 0
+  ensures result >= 85
+  when grams < 20 => 85
+  when grams >= 20 and grams < 50 => 100
+  when grams >= 50 and grams < 500 => 160
+  when grams >= 500 and grams < 1000 => 275
+  when grams >= 1000 and grams < 2000 => 395
+  when grams >= 2000 => 395 + (grams - 2000) / 100
+
+example main(19) == 85
+example main(2500) == 400

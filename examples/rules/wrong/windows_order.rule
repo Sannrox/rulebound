@@ -1,0 +1,117 @@
+// Wrong on purpose. It claims that the order in which two windows are listed does not matter.
+// The rules are those of windows.rule. A sound and an unclear span may start together, and then the first one listed decides.
+type Length = Int where self > 0
+type Span = { opens: Int, length: Length, sound: Bool }
+// Without any window, changes may start at any time. An empty list of windows is Unrestricted and not Windows([]).
+// Unreadable stands for a configuration the host cannot load or accept.
+type Schedule = Unrestricted | Windows(List<Span>) | Unreadable
+// Open says until when. Closed says not before when, and does not promise an opening then.
+// Broken refuses too: a schedule is unreadable, or a span with an unclear start is running, or comes next while nothing is open.
+type Answer = Always | Open(Int) | Closed(Int) | Never | Broken
+type Found = Nothing | Latest(Int)
+type Next = NoneLeft | Coming(Span)
+
+fn closes(s: Span) -> Int
+  when true => s.opens + s.length
+
+fn covers(s: Span, t: Int) -> Bool
+  when true => s.opens <= t and t < closes(s)
+
+fn open_at(s: Schedule, t: Int) -> Bool
+  match s
+    Unrestricted => true
+    Windows(spans) => any(x in spans, x.sound and covers(x, t))
+    Unreadable => false
+
+fn broken_at(s: Schedule, t: Int) -> Bool
+  match s
+    Unrestricted => false
+    Windows(spans) => any(x in spans, not x.sound and covers(x, t))
+    Unreadable => true
+
+// The environment and the product each have a schedule, and both have to allow the change.
+fn main(environment: Schedule, product: Schedule, now: Int) -> Answer
+  // Whatever may start, may start under both schedules, and no span with an unclear start is running.
+  ensures result == Always or result is Open(_) implies open_at(environment, now) and open_at(product, now)
+  ensures result == Always or result is Open(_) implies not broken_at(environment, now) and not broken_at(product, now)
+  // And nothing is refused that both allow.
+  ensures open_at(environment, now) and open_at(product, now) and not broken_at(environment, now) and not broken_at(product, now) implies result == Always or result is Open(_)
+  ensures result == Always implies environment == Unrestricted and product == Unrestricted
+  ensures broken_at(environment, now) or broken_at(product, now) implies result == Broken
+  when true => both(answer(environment, now), answer(product, now))
+
+fn both(a: Answer, b: Answer) -> Answer
+  match a, b
+    Broken, _ => Broken
+    Always, _ => b
+    Never, Broken => Broken
+    Never, Closed(y) => Closed(y)
+    Never, Always => Never
+    Never, Never => Never
+    Never, Open(_) => Never
+    Open(_), Broken => Broken
+    Open(x), Always => Open(x)
+    Open(x), Open(y) => Open(min(x, y))
+    Open(_), Closed(y) => Closed(y)
+    Open(_), Never => Never
+    Closed(_), Broken => Broken
+    Closed(x), Always => Closed(x)
+    Closed(x), Open(_) => Closed(x)
+    Closed(x), Closed(y) => Closed(max(x, y))
+    Closed(x), Never => Closed(x)
+
+// The product may stand first, and a change of several products may combine them in any order.
+fn any_order(a: Answer, b: Answer, c: Answer) -> Bool
+  ensures result
+  when true => both(a, b) == both(b, a) and both(both(a, b), c) == both(a, both(b, c))
+
+fn answer(s: Schedule, now: Int) -> Answer
+  ensures result == Always implies s == Unrestricted
+  ensures (result == Always or result is Open(_)) == (open_at(s, now) and not broken_at(s, now))
+  ensures broken_at(s, now) implies result == Broken
+  match s
+    Unrestricted => Always
+    Unreadable => Broken
+    Windows(spans) =>
+      when any(x in spans, not x.sound and covers(x, now)) => Broken
+      when not any(x in spans, not x.sound and covers(x, now)) =>
+        match latest(spans, now), next(spans, now)
+          Latest(end), _ => Open(end)
+          Nothing, NoneLeft => Never
+          Nothing, Coming(x) =>
+            when x.sound => Closed(x.opens)
+            when not x.sound => Broken
+
+// The latest end of the sound spans that run now.
+fn latest(spans: List<Span>, now: Int) -> Found
+  ensures (result == Nothing) == not any(x in spans, x.sound and covers(x, now))
+  ensures result is Latest(_) implies any(x in spans, x.sound and covers(x, now) and result == Latest(closes(x)) and all(y in spans, y.sound and covers(y, now) implies closes(y) <= closes(x)))
+  when len(spans) == 0 => Nothing
+  when len(spans) > 0 =>
+    match latest(spans[1:], now)
+      Nothing =>
+        when spans[0].sound and covers(spans[0], now) => Latest(closes(spans[0]))
+        when not (spans[0].sound and covers(spans[0], now)) => Nothing
+      Latest(end) =>
+        when spans[0].sound and covers(spans[0], now) and closes(spans[0]) > end => Latest(closes(spans[0]))
+        when not (spans[0].sound and covers(spans[0], now) and closes(spans[0]) > end) => Latest(end)
+
+// The span that starts next. Of several that start together it takes the first one listed.
+fn next(spans: List<Span>, now: Int) -> Next
+  ensures (result == NoneLeft) == all(x in spans, x.opens <= now)
+  ensures result is Coming(_) implies any(x in spans, x.opens > now and result == Coming(x) and all(y in spans, y.opens > now implies x.opens <= y.opens))
+  when len(spans) == 0 => NoneLeft
+  when len(spans) > 0 =>
+    match next(spans[1:], now)
+      NoneLeft =>
+        when spans[0].opens > now => Coming(spans[0])
+        when spans[0].opens <= now => NoneLeft
+      Coming(x) =>
+        when spans[0].opens > now and spans[0].opens <= x.opens => Coming(spans[0])
+        when not (spans[0].opens > now and spans[0].opens <= x.opens) => Coming(x)
+
+fn order_is_free(a: Span, b: Span, now: Int) -> Bool
+  ensures result
+  when true => main(Windows([a, b]), Unrestricted, now) == main(Windows([b, a]), Unrestricted, now)
+
+example main(Windows([Span { opens = 5, length = 3, sound = true }]), Unrestricted, 5) == Open(8)

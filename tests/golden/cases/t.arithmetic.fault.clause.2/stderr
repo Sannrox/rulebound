@@ -1,0 +1,1 @@
+<stdin>:3:11: run bounds: main(6, 0): divisor 0 is not positive at `a % b` with a = 6, b = 0, while checking main ensures clause 1 `a % b == 0 implies result * b == a` with result 0

@@ -1,0 +1,1 @@
+Pack(Packing { per_crate = 20, packed = 60, capped = false })

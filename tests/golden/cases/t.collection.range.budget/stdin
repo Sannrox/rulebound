@@ -1,0 +1,2 @@
+fn main(n: Int) -> Bool
+  when true => all(i in 0..n, i >= 0)

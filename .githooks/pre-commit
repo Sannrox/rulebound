@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses a commit that fails the gate. Turn it on once per clone:
+# git config core.hooksPath .githooks
+# Git does not call this for a clean merge, a cherry-pick or a revert. Run scripts/check after one.
+top=$(git rev-parse --show-toplevel) || exit 1
+cd "$top" || exit 1
+# The gate reads the working tree, so what is committed has to be all of it.
+if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  echo "commit refused: stage or stash every change first, the gate checks the working tree" >&2
+  exit 1
+fi
+exec "$top/scripts/check"

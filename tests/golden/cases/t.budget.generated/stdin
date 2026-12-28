@@ -1,0 +1,10 @@
+// Generated inputs reach the chain: 19 doublings of a list that is not empty end in the
+// step budget, so the function stays unresolved. The examples are short and pass.
+fn main(n: Int, xs: List<Int>) -> Int
+  requires 0 <= n and n <= 19
+  ensures result >= len(xs)
+  when n == 0 => len(xs)
+  when n > 0 => main(n - 1, xs + xs)
+
+example main(3, [7]) == 8
+example main(19, []) == 0

@@ -1,0 +1,9 @@
+checked: examples: 0 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 1): verified for admitted inputs
+proved: main callers establish requires clause 1 (line 2): verified for admitted inputs
+proved: main ensures clause 1 (line 3): verified for admitted inputs
+proved: main ensures clause 2 (line 4): verified for admitted inputs
+proved: main guard of row 1 is defined (line 5): verified for admitted inputs
+proved: main every valid input hits a row (line 1): verified for admitted inputs
+checked: witness main: 18 tried, 11 admitted. 11 admitted inputs passed out of 18 generated

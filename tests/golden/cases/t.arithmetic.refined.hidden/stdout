@@ -1,0 +1,13 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: Below refinement predicate is defined (line 2): `type Below = Int where self < 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main reads, slices and calls are defined (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Int`: divisor might not be positive
+unresolved: main callers pass a valid ds (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main callers establish requires clause 1 (line 5): `requires len(ds) > 1`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main guard of row 1 is defined (line 6): `when b * b == 1522756 => a / ds[1]`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main element satisfies its type (line 6): `when b * b == 1522756 => a / ds[1]`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main guard of row 2 is defined (line 7): `when b * b != 1522756 => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main first element of ds is valid (checked hint) (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main every valid input hits a row (line 4): `fn main(a: Int, b: Int, ds: List<Below>) -> Int`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+unresolved: main rows 1 and 2 never both hit (line 7): `when b * b != 1522756 => 0`: the program is not proved. Failed: main reads, slices and calls are defined (line 4)
+checked: witness main: 500 tried, 301 admitted. 301 admitted inputs passed out of 500 generated

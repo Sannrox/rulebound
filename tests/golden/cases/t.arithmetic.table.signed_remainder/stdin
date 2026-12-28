@@ -1,0 +1,4 @@
+// Control: -7 % 2 is not -1, the remainder with the sign of the dividend.
+fn main() -> Int
+  ensures result == -1
+  when true => -7 % 2

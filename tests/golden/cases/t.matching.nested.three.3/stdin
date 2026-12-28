@@ -1,0 +1,51 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+type Verdict = Fits | Over(Int) | Nothing
+type Pair = Both(Shape, Shape) | One(Shape)
+
+// Whether a shape fits under a limit, and by how much it does not.
+// Three levels: when rows, a match under one of them, when rows under its rows.
+// Both rows of the match bind the same name, each for its own body.
+fn main(s: Shape, limit: Int) -> Verdict
+  ensures (result == Nothing) == (limit < 0 or s == Empty)
+  ensures (result is Over(_)) implies limit >= 0
+  when limit < 0 => Nothing
+  when limit >= 0 =>
+    match s
+      Empty => Nothing
+      Circle(w) =>
+        when w + w <= limit => Fits
+        when w + w > limit => Over(w + w - limit)
+      Square(w) =>
+        when w <= limit => Fits
+        when w > limit => Over(w - limit)
+
+fn width(s: Shape) -> Int
+  match s
+    Empty => 0
+    Circle(r) => r + r
+    Square(w) => w
+
+// By how much the first shape of a pair is wider than the second, and 0 when it is not.
+// Three levels the other way round: a match, when rows under it, a match under one of them.
+// The innermost rows read a name bound two levels above.
+fn lead(p: Pair) -> Int
+  ensures result >= 0
+  ensures result == 0 or p is Both(_, _)
+  match p
+    One(_) => 0
+    Both(a, b) =>
+      when width(a) < width(b) => 0
+      when width(a) >= width(b) =>
+        match a
+          Empty => 0 - width(b)
+          Circle(r) => r + r - width(b)
+          Square(w) => w - width(b)
+
+example main(Circle(2), 5) == Fits
+example main(Circle(3), 5) == Over(1)
+example main(Square(7), 5) == Over(2)
+example main(Empty, 5) == Nothing
+example main(Square(1), -1) == Nothing
+example lead(Both(Circle(2), Square(3))) == 1
+example lead(Both(Circle(1), Square(3))) == 0
+example lead(One(Square(3))) == 0

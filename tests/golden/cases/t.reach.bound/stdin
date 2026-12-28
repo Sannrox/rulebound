@@ -1,0 +1,21 @@
+// Three functions with no, one and two bodies under a row. The bound applies to the normal
+// pass and to the second pass of each body, so with a bound of 12 they try 12, 24 and 36 inputs.
+fn flat(a: Int, b: Int, c: Int) -> Int
+  when a < b => c
+  when a >= b => a
+
+fn one(a: Int, b: Int, c: Int) -> Int
+  when a < b => c
+  when a >= b =>
+    when c < 0 => a
+    when c >= 0 => b
+
+fn main(a: Int, b: Int, c: Int) -> Int
+  when a < b =>
+    when c < 0 => a
+    when c >= 0 => b
+  when a >= b =>
+    when c < a => a
+    when c >= a => c
+
+example main(1, 2, 3) == 2

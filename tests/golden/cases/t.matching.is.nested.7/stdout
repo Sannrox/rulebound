@@ -1,0 +1,41 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Shape = C_Circle(a_Circle_0: int) | C_Square(a_Square_0: int) | C_Empty
+datatype T_Box = C_Wrap(a_Wrap_0: T_Shape, a_Wrap_1: int) | C_Plain
+/*@round*/ /*#1*/  ghost function f_round(v_b: T_Box): (v_result: bool)
+{
+  var s0 := v_b; /*#2*/
+  var g0 := s0.C_Wrap? && s0.a_Wrap_0.C_Circle?; /*#3*/
+  var g1 := s0.C_Wrap? && s0.a_Wrap_0.C_Square?; /*#4*/
+  var g2 := s0.C_Wrap? && s0.a_Wrap_0.C_Empty?; /*#5*/
+  var g3 := s0.C_Plain?; /*#6*/
+  assert g0 || g1 || g2 || g3; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  assert !(g0 && g2); /*#9*/
+  assert !(g1 && g2); /*#10*/
+  assert !(g0 && g3); /*#11*/
+  assert !(g1 && g3); /*#12*/
+  assert !(g2 && g3); /*#13*/
+  if g0 then true else
+  if g1 then false else
+  if g2 then false else
+  false
+}
+/*@main*/ /*#14*/  ghost function f_main(v_b: T_Box): (v_result: bool)
+  /*#15*/ ensures (v_result == f_round(v_b))
+{
+  var g0 := true; /*#16*/
+  assert g0; /*#17*/
+  (var t1 := v_b; t1.C_Wrap? && t1.a_Wrap_0.C_Circle?)
+}
+/*@hollow*/ /*#18*/  ghost function f_hollow(v_b: T_Box): (v_result: bool)
+  /*#19*/ ensures (v_result == ((v_b.C_Wrap? && (!f_round(v_b))) && (!(var t2 := v_b; t2.C_Wrap? && t2.a_Wrap_0.C_Square?))))
+{
+  var g0 := true; /*#20*/
+  assert g0; /*#21*/
+  (var t3 := v_b; t3.C_Wrap? && t3.a_Wrap_0.C_Empty?)
+}

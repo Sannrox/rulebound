@@ -1,0 +1,4 @@
+fn main(a: Int) -> Int
+  ensures result > a
+  when a > 0 => a + 1
+  when a <= 0 => a

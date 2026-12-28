@@ -1,0 +1,11 @@
+checked: examples: 0 passed
+counterexample: cases main: 522 tried, 522 admitted. failure replayed at line 19 [post]: best(Version { major = 0, minor = 1, patch = 0 }, [Version { major = 0, minor = 1, patch = 1 }, Version { major = 0, minor = 1, patch = 0 }]): ensures clause 1 failed for result Chosen(Version { major = 0, minor = 1, patch = 0 }): `picks(req, have, result)` with req = Version { major = 0, minor = 1, patch = 0 }, have = [Version { major = 0, minor = 1, patch = 1 }, Version { major = 0, minor = 1, patch = 0 }], called from main(Version { major = 0, minor = 1, patch = 0 }, [Version { major = 0, minor = 1, patch = 1 }, Version { major = 0, minor = 1, patch = 0 }]) at line 10
+checked: cases picks: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+counterexample: cases best: 522 tried, 522 admitted. failure replayed at line 19 [post]: best(Version { major = 0, minor = 1, patch = 0 }, [Version { major = 0, minor = 1, patch = 1 }, Version { major = 0, minor = 1, patch = 0 }]): ensures clause 1 failed for result Chosen(Version { major = 0, minor = 1, patch = 0 }): `picks(req, have, result)` with req = Version { major = 0, minor = 1, patch = 0 }, have = [Version { major = 0, minor = 1, patch = 1 }, Version { major = 0, minor = 1, patch = 0 }]
+checked: cases newer: 536 tried, 536 admitted. 536 admitted inputs passed out of 536 generated
+checked: cases later: 520 tried, 520 admitted. 520 admitted inputs passed out of 520 generated
+checked: cases below: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases upper: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases allows: 584 tried, 584 admitted. 584 admitted inputs passed out of 584 generated
+checked: cases none_allowed: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases none_newer: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated

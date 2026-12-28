@@ -1,0 +1,50 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Pair = C_Pair(d_debit: int, d_credit: int)
+datatype T_Outcome = C_Moved(a_Moved_0: T_Pair) | C_Insufficient
+/*@Cents*/ /*#1*/ ghost predicate V_Cents(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Amount*/ /*#2*/ ghost predicate V_Amount(v_self: int)
+{
+  (v_self > 0)
+}
+/*@Pair*/ /*#3*/ ghost predicate V_Pair(v: T_Pair)
+{
+  V_Cents(v.d_debit) && V_Cents(v.d_credit)
+}
+/*@Outcome*/ /*#4*/ ghost predicate V_Outcome(v: T_Outcome)
+{
+  (v.C_Moved? ==> V_Pair(v.a_Moved_0))
+}
+/*@conserved*/ /*#5*/  ghost function f_conserved(v_before: T_Pair, v_outcome: T_Outcome): (v_result: bool)
+  /*#6*/ requires V_Pair(v_before)
+  /*#7*/ requires V_Outcome(v_outcome)
+{
+  var s0 := v_outcome; /*#8*/
+  var g0 := s0.C_Insufficient?; /*#9*/
+  var g1 := s0.C_Moved?; /*#10*/
+  assert g0 || g1; /*#11*/
+  assert !(g0 && g1); /*#12*/
+  if g0 then true else
+  (var v_after := s0.a_Moved_0; ((v_before.d_debit + v_before.d_credit) == (v_after.d_debit + v_after.d_credit)))
+}
+/*@main*/ /*#13*/  ghost function f_main(v_p: T_Pair, v_n: int): (v_result: T_Outcome)
+  /*#14*/ requires V_Pair(v_p)
+  /*#15*/ requires V_Amount(v_n)
+  /*#16*/ ensures V_Outcome(v_result)
+  /*#17*/ ensures f_conserved(v_p, v_result)
+  /*#18*/ ensures ((v_result == (var c1 := C_Insufficient; assert V_Outcome(c1); /*#19*/ c1)) == (v_p.d_debit < v_n))
+{
+  var g0 := (v_p.d_debit < v_n); /*#20*/
+  var g1 := (v_p.d_debit >= v_n); /*#22*/
+  assert g0 || g1; /*#25*/
+  assert !(g0 && g1); /*#26*/
+  if g0 then (var c2 := C_Insufficient; assert V_Outcome(c2); /*#21*/ c2) else
+  (var c4 := C_Moved((var c3 := C_Pair((v_p.d_debit - v_n), (v_p.d_credit + v_n)); assert V_Pair(c3); /*#23*/ c3)); assert V_Outcome(c4); /*#24*/ c4)
+}

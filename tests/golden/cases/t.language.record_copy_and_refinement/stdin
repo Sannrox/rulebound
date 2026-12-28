@@ -1,0 +1,5 @@
+type Cents = Int where self >= 0
+type Account = { id: Int, balance: Cents }
+fn main(a: Account, d: Int) -> Account
+  ensures result.id == a.id
+  when true => a with balance = a.balance + d

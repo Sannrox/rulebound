@@ -1,0 +1,5 @@
+// A recursive call inside a test is an ordinary recursive call.
+fn main(n: Int) -> Bool
+  requires n >= 0
+  when n == 0 => true
+  when n > 0 => all(i in 0..n, main(i))

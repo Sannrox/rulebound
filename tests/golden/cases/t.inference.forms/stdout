@@ -1,0 +1,151 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+/*@rest*/ /*#2*/  ghost function f_rest(v_xs: seq<int>): (v_result: seq<int>)
+  /*#3*/ requires (|v_xs| > 0)
+  /*#4*/ ensures (|v_result| == (|v_xs| - 1))
+  /*#1*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 1); /*#5*/
+  var g1 := (|v_xs| > 1); /*#6*/
+  assert g0 || g1; /*#7*/
+  assert !(g0 && g1); /*#8*/
+  assert |v_xs| > 0 ==> v_xs == [v_xs[0]] + v_xs[1..]; /*#9*/
+  if g0 then (var nil1: seq<int> := []; nil1) else
+  ([v_xs[0]] + f_rest(v_xs[1..]))
+}
+/*@less*/ /*#10*/  ghost function f_less(v_xs: seq<int>): (v_result: seq<int>)
+  /*#11*/ requires (|v_xs| > 0)
+  /*#12*/ ensures (|v_result| < |v_xs|)
+{
+  var g0 := true; /*#13*/
+  assert g0; /*#14*/
+  f_rest(v_xs)
+}
+/*@less_exchanged*/ /*#15*/  ghost function f_less_exchanged(v_xs: seq<int>): (v_result: seq<int>)
+  /*#16*/ requires (|v_xs| > 0)
+  /*#17*/ ensures (|v_xs| > |v_result|)
+{
+  var g0 := true; /*#18*/
+  assert g0; /*#19*/
+  f_rest(v_xs)
+}
+/*@minus*/ /*#20*/  ghost function f_minus(v_xs: seq<int>): (v_result: seq<int>)
+  /*#21*/ requires (|v_xs| > 1)
+  /*#22*/ ensures (|v_result| == (|v_xs| - 2))
+{
+  var g0 := true; /*#23*/
+  assert g0; /*#24*/
+  f_rest(f_rest(v_xs))
+}
+/*@minus_exchanged*/ /*#25*/  ghost function f_minus_exchanged(v_xs: seq<int>): (v_result: seq<int>)
+  /*#26*/ requires (|v_xs| > 1)
+  /*#27*/ ensures ((|v_xs| - 2) == |v_result|)
+{
+  var g0 := true; /*#28*/
+  assert g0; /*#29*/
+  f_rest(f_rest(v_xs))
+}
+/*@plus*/ /*#30*/  ghost function f_plus(v_xs: seq<int>): (v_result: seq<int>)
+  /*#31*/ requires (|v_xs| > 0)
+  /*#32*/ ensures ((|v_result| + 1) == |v_xs|)
+{
+  var g0 := true; /*#33*/
+  assert g0; /*#34*/
+  f_rest(v_xs)
+}
+/*@plus_exchanged*/ /*#35*/  ghost function f_plus_exchanged(v_xs: seq<int>): (v_result: seq<int>)
+  /*#36*/ requires (|v_xs| > 0)
+  /*#37*/ ensures (|v_xs| == (|v_result| + 1))
+{
+  var g0 := true; /*#38*/
+  assert g0; /*#39*/
+  f_rest(v_xs)
+}
+/*@after*/ /*#40*/  ghost function f_after(v_n: int, v_xs: seq<int>): (v_result: seq<int>)
+  /*#41*/ requires ((v_n == 1) && (|v_xs| > 0))
+  /*#42*/ ensures (|v_result| < |v_xs|)
+{
+  var g0 := true; /*#43*/
+  assert g0; /*#44*/
+  f_rest(v_xs)
+}
+/*@by_less*/ /*#46*/  ghost function f_by_less(v_xs: seq<int>): (v_result: int)
+  /*#45*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#47*/
+  var g1 := (|v_xs| > 0); /*#48*/
+  assert g0 || g1; /*#49*/
+  assert !(g0 && g1); /*#50*/
+  if g0 then 0 else
+  (1 + f_by_less(f_less(v_xs)))
+}
+/*@by_less_exchanged*/ /*#52*/  ghost function f_by_less_exchanged(v_xs: seq<int>): (v_result: int)
+  /*#51*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#53*/
+  var g1 := (|v_xs| > 0); /*#54*/
+  assert g0 || g1; /*#55*/
+  assert !(g0 && g1); /*#56*/
+  if g0 then 0 else
+  (1 + f_by_less_exchanged(f_less_exchanged(v_xs)))
+}
+/*@by_minus*/ /*#58*/  ghost function f_by_minus(v_xs: seq<int>): (v_result: int)
+  /*#57*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| < 2); /*#59*/
+  var g1 := (|v_xs| >= 2); /*#60*/
+  assert g0 || g1; /*#61*/
+  assert !(g0 && g1); /*#62*/
+  if g0 then 0 else
+  (1 + f_by_minus(f_minus(v_xs)))
+}
+/*@by_minus_exchanged*/ /*#64*/  ghost function f_by_minus_exchanged(v_xs: seq<int>): (v_result: int)
+  /*#63*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| < 2); /*#65*/
+  var g1 := (|v_xs| >= 2); /*#66*/
+  assert g0 || g1; /*#67*/
+  assert !(g0 && g1); /*#68*/
+  if g0 then 0 else
+  (1 + f_by_minus_exchanged(f_minus_exchanged(v_xs)))
+}
+/*@by_plus*/ /*#70*/  ghost function f_by_plus(v_xs: seq<int>): (v_result: int)
+  /*#69*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#71*/
+  var g1 := (|v_xs| > 0); /*#72*/
+  assert g0 || g1; /*#73*/
+  assert !(g0 && g1); /*#74*/
+  if g0 then 0 else
+  (1 + f_by_plus(f_plus(v_xs)))
+}
+/*@by_plus_exchanged*/ /*#76*/  ghost function f_by_plus_exchanged(v_xs: seq<int>): (v_result: int)
+  /*#75*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#77*/
+  var g1 := (|v_xs| > 0); /*#78*/
+  assert g0 || g1; /*#79*/
+  assert !(g0 && g1); /*#80*/
+  if g0 then 0 else
+  (1 + f_by_plus_exchanged(f_plus_exchanged(v_xs)))
+}
+/*@by_second*/ /*#82*/  ghost function f_by_second(v_xs: seq<int>): (v_result: int)
+  /*#81*/ decreases |v_xs|
+{
+  var g0 := (|v_xs| == 0); /*#83*/
+  var g1 := (|v_xs| > 0); /*#84*/
+  assert g0 || g1; /*#85*/
+  assert !(g0 && g1); /*#86*/
+  if g0 then 0 else
+  (1 + f_by_second(f_after(1, v_xs)))
+}
+/*@main*/ /*#87*/  ghost function f_main(v_xs: seq<int>): (v_result: int)
+{
+  var g0 := true; /*#88*/
+  assert g0; /*#89*/
+  ((((((f_by_less(v_xs) + f_by_less_exchanged(v_xs)) + f_by_minus(v_xs)) + f_by_minus_exchanged(v_xs)) + f_by_plus(v_xs)) + f_by_plus_exchanged(v_xs)) + f_by_second(v_xs))
+}

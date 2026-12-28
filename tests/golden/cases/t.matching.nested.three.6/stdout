@@ -1,0 +1,91 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Shape = C_Circle(a_Circle_0: int) | C_Square(a_Square_0: int) | C_Empty
+datatype T_Verdict = C_Fits | C_Over(a_Over_0: int) | C_Nothing
+datatype T_Pair = C_Both(a_Both_0: T_Shape, a_Both_1: T_Shape) | C_One(a_One_0: T_Shape)
+/*@main*/ /*#1*/  ghost function f_main(v_s: T_Shape, v_limit: int): (v_result: T_Verdict)
+  /*#2*/ ensures ((v_result == C_Nothing) == ((v_limit < 0) || (v_s == C_Empty)))
+  /*#3*/ ensures (v_result.C_Over? ==> (v_limit >= 0))
+{
+  var g0 := (v_limit < 0); /*#4*/
+  var g1 := (v_limit >= 0); /*#5*/
+  assert g0 || g1; /*#22*/
+  assert !(g0 && g1); /*#23*/
+  if g0 then C_Nothing else
+  (
+    var s1_0 := v_s; /*#6*/
+    var g1_0 := s1_0.C_Empty?; /*#7*/
+    var g1_1 := s1_0.C_Circle?; /*#8*/
+    var g1_2 := s1_0.C_Square?; /*#13*/
+    assert g1_0 || g1_1 || g1_2; /*#18*/
+    assert !(g1_0 && g1_1); /*#19*/
+    assert !(g1_0 && g1_2); /*#20*/
+    assert !(g1_1 && g1_2); /*#21*/
+    if g1_0 then C_Nothing else
+    if g1_1 then (var v_w := s1_0.a_Circle_0;
+      var g1_1_0 := ((v_w + v_w) <= v_limit); /*#9*/
+      var g1_1_1 := ((v_w + v_w) > v_limit); /*#10*/
+      assert g1_1_0 || g1_1_1; /*#11*/
+      assert !(g1_1_0 && g1_1_1); /*#12*/
+      if g1_1_0 then C_Fits else
+      C_Over(((v_w + v_w) - v_limit))
+    ) else
+    (var v_w := s1_0.a_Square_0;
+      var g1_2_0 := (v_w <= v_limit); /*#14*/
+      var g1_2_1 := (v_w > v_limit); /*#15*/
+      assert g1_2_0 || g1_2_1; /*#16*/
+      assert !(g1_2_0 && g1_2_1); /*#17*/
+      if g1_2_0 then C_Fits else
+      C_Over((v_w - v_limit))
+    )
+  )
+}
+/*@width*/ /*#24*/  ghost function f_width(v_s: T_Shape): (v_result: int)
+{
+  var s0 := v_s; /*#25*/
+  var g0 := s0.C_Empty?; /*#26*/
+  var g1 := s0.C_Circle?; /*#27*/
+  var g2 := s0.C_Square?; /*#28*/
+  assert g0 || g1 || g2; /*#29*/
+  assert !(g0 && g1); /*#30*/
+  assert !(g0 && g2); /*#31*/
+  assert !(g1 && g2); /*#32*/
+  if g0 then 0 else
+  if g1 then (var v_r := s0.a_Circle_0; (v_r + v_r)) else
+  (var v_w := s0.a_Square_0; v_w)
+}
+/*@lead*/ /*#33*/  ghost function f_lead(v_p: T_Pair): (v_result: int)
+  /*#34*/ ensures (v_result >= 0)
+  /*#35*/ ensures ((v_result == 0) || v_p.C_Both?)
+{
+  var s0 := v_p; /*#36*/
+  var g0 := s0.C_One?; /*#37*/
+  var g1 := s0.C_Both?; /*#38*/
+  assert g0 || g1; /*#51*/
+  assert !(g0 && g1); /*#52*/
+  if g0 then 0 else
+  (var v_a := s0.a_Both_0; var v_b := s0.a_Both_1;
+    var g1_0 := (f_width(v_a) < f_width(v_b)); /*#39*/
+    var g1_1 := (f_width(v_a) >= f_width(v_b)); /*#40*/
+    assert g1_0 || g1_1; /*#49*/
+    assert !(g1_0 && g1_1); /*#50*/
+    if g1_0 then 0 else
+    (
+      var s1_1_0 := v_a; /*#41*/
+      var g1_1_0 := s1_1_0.C_Empty?; /*#42*/
+      var g1_1_1 := s1_1_0.C_Circle?; /*#43*/
+      var g1_1_2 := s1_1_0.C_Square?; /*#44*/
+      assert g1_1_0 || g1_1_1 || g1_1_2; /*#45*/
+      assert !(g1_1_0 && g1_1_1); /*#46*/
+      assert !(g1_1_0 && g1_1_2); /*#47*/
+      assert !(g1_1_1 && g1_1_2); /*#48*/
+      if g1_1_0 then (0 - f_width(v_b)) else
+      if g1_1_1 then (var v_r := s1_1_0.a_Circle_0; ((v_r + v_r) - f_width(v_b))) else
+      (var v_w := s1_1_0.a_Square_0; (v_w - f_width(v_b)))
+    )
+  )
+}

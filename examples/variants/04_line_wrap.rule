@@ -1,0 +1,62 @@
+// Comparison copy of examples/unfamiliar/04_line_wrap.rule using the collection operations.
+// Greedy line wrapping for a fixed-width display.
+// A word is given by its length in columns. A line is a nonempty run of words
+// separated by single spaces. Words keep their order and none is dropped.
+type Word = Int where self > 0
+type Line = List<Word> where len(self) > 0
+
+// Columns a run of words occupies, counting one space between neighbours.
+fn width(line: List<Word>) -> Int
+  ensures result >= 0
+  ensures len(line) > 0 implies result >= line[0]
+  when len(line) == 0 => 0
+  when len(line) == 1 => line[0]
+  when len(line) > 1 => line[0] + 1 + width(line[1:])
+
+fn flatten(lines: List<Line>) -> List<Word>
+  when len(lines) == 0 => []
+  when len(lines) > 0 => lines[0] + flatten(lines[1:])
+
+// No line had room left for the first word of the line after it.
+fn greedy(lines: List<Line>, w: Int) -> Bool
+  // The length test repeats what the Line type already says. The proof needs it before reading lines[i][0].
+  when true => all(i in 0..len(lines), i == 0 or (len(lines[i]) > 0 and width(lines[i - 1]) + 1 + lines[i][0] > w))
+
+fn main(words: List<Word>, w: Word) -> List<Line>
+  requires all(x in words, x <= w)
+  ensures flatten(result) == words
+  ensures all(line in result, width(line) <= w)
+  ensures greedy(result, w)
+  when len(words) == 0 => []
+  when len(words) > 0 => wrap(words[1:], [words[0]], w)
+
+// Lays out the remaining words after a line that is already started.
+fn wrap(words: List<Word>, current: Line, w: Word) -> List<Line>
+  requires all(x in words, x <= w)
+  requires width(current) <= w
+  ensures len(result) > 0
+  ensures flatten(result) == current + words
+  ensures all(line in result, width(line) <= w)
+  ensures greedy(result, w)
+  when len(words) == 0 => [current]
+  when len(words) > 0 and width(current) + 1 + words[0] <= w => wrap(words[1:], push(current, words[0]), w)
+  when len(words) > 0 and width(current) + 1 + words[0] > w => [current] + wrap(words[1:], [words[0]], w)
+
+// Appends one word. Written recursively so that the width fact can be stated and checked here.
+fn push(line: Line, x: Word) -> Line
+  ensures result == line + [x]
+  ensures width(result) == width(line) + 1 + x
+  when len(line) == 1 => line + [x]
+  when len(line) > 1 => [line[0]] + push(line[1:], x)
+
+example main([], 10) == []
+example main([10], 10) == [[10]]
+example main([3, 3, 2], 10) == [[3, 3, 2]]
+example main([3, 3, 3], 10) == [[3, 3], [3]]
+example main([5, 5, 5], 5) == [[5], [5], [5]]
+example main([1, 1, 1, 1], 3) == [[1, 1], [1, 1]]
+example main([4, 2, 6, 1, 1, 7], 7) == [[4, 2], [6], [1, 1], [7]]
+example width([3, 3, 2]) == 10
+example width([]) == 0
+example flatten([[1, 2], [3]]) == [1, 2, 3]
+example not greedy([[1], [1]], 3)

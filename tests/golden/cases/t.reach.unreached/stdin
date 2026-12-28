@@ -1,0 +1,9 @@
+// A row behind a number that is not in the program: 37 * 37 is 1369, and no candidate is 37.
+// No input takes the row, in either pass, so the report names it and the two rows under it.
+fn main(n: Int, flag: Bool) -> Int
+  when n * n != 1369 => n
+  when n * n == 1369 =>
+    when flag => 1
+    when not flag => 0
+
+example main(2, true) == 2

@@ -1,0 +1,1 @@
+<stdin>:65:3: run requires: walk([[1, 2], [3], [], [0]], [], [0], 0): requires clause 9 failed: `neighbors_covered(graph, seen, seen + queue)` with graph = [[1, 2], [3], [], [0]], seen = [0], seen + queue = [0], queue = [], called from walk([[1, 2], [3], [], [0]], [0], [], 0) at line 71, main([[1, 2], [3], [], [0]], 0) at line 54, example 1 at line 73

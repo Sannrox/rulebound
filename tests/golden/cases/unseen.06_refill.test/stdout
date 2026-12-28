@@ -1,0 +1,9 @@
+checked: examples: 8 passed
+checked: cases supplied_until: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases after_fill: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases latest_first: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases earliest: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases in_hand: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 1500 tried, 1205 admitted. 1205 admitted inputs passed out of 1500 generated
+checked: cases promise_kept: 1000 tried, 804 admitted. 804 admitted inputs passed out of 1000 generated

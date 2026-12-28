@@ -1,0 +1,9 @@
+checked: examples: 7 passed
+checked: cases filing_days: 1 tried, 1 admitted. 1 admitted inputs passed out of 1 generated
+checked: cases in_force: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases waited: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases in_time: 530 tried, 530 admitted. 530 admitted inputs passed out of 530 generated
+checked: cases entitled: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases justified: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases honest: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases main: 2000 tried, 2000 admitted. 2000 admitted inputs passed out of 2000 generated

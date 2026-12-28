@@ -1,0 +1,16 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: Floor refinement predicate is defined (line 4): `type Floor = Int where self >= 0 and self <= 40`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main reads, slices and calls are defined (line 6): `fn main(a: Floor, b: Floor) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main callers pass a valid a (line 6): `fn main(a: Floor, b: Floor) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main callers pass a valid b (line 6): `fn main(a: Floor, b: Floor) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main result satisfies the return type (line 6): `fn main(a: Floor, b: Floor) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main guard of row 1 is defined (line 7): `when true => min(a, b)`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: main every valid input hits a row (line 6): `fn main(a: Floor, b: Floor) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: above reads, slices and calls are defined (line 9): `fn above(a: Floor, b: Int) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: above callers pass a valid a (line 9): `fn above(a: Floor, b: Int) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: above result satisfies the return type (line 9): `fn above(a: Floor, b: Int) -> Floor`: a postcondition could not be proved for row 1 (line 10)
+unresolved: above guard of row 1 is defined (line 10): `when true => max(a, b)`: the program is not proved. Failed: above result satisfies the return type (line 9)
+unresolved: above every valid input hits a row (line 9): `fn above(a: Floor, b: Int) -> Floor`: the program is not proved. Failed: above result satisfies the return type (line 9)
+checked: witness main: 36 tried, 36 admitted. 36 admitted inputs passed out of 36 generated
+counterexample: witness above: 16 tried, 16 admitted. failure replayed at line 9 [post]: above(0, 41): result 41 violates Floor where `self >= 0 and self <= 40` at `self <= 40` with self = 41

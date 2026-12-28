@@ -1,0 +1,8 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main ensures clause 1 (line 5)
+unresolved: main reads, slices and calls are defined (line 3): `fn main(x1: Int, x2: Int, h: Int) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 5)
+unresolved: main callers establish requires clause 1 (line 4): `requires h >= 0`: the program is not proved. Failed: main ensures clause 1 (line 5)
+unresolved: main ensures clause 1 (line 5): `ensures result >= 0`: a postcondition could not be proved for row 1 (line 6)
+unresolved: main guard of row 1 is defined (line 6): `when true => (x2 - x1) * h`: the program is not proved. Failed: main ensures clause 1 (line 5)
+unresolved: main every valid input hits a row (line 3): `fn main(x1: Int, x2: Int, h: Int) -> Int`: the program is not proved. Failed: main ensures clause 1 (line 5)
+counterexample: witness main: 8 tried, 8 admitted. failure replayed at line 5 [post]: main(1, 0, 1): ensures clause 1 failed for result -1: `result >= 0`

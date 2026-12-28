@@ -1,0 +1,13 @@
+checked: examples: 1 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: D refinement predicate is defined (line 2): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 4): verified for admitted inputs
+proved: main callers pass a valid ds (line 4): verified for admitted inputs
+proved: main guard of row 1 is defined (line 5): verified for admitted inputs
+proved: main element satisfies its type (line 5): verified for admitted inputs
+proved: main element satisfies its type (line 5): verified for admitted inputs
+proved: main element satisfies its type (line 5): verified for admitted inputs
+proved: main element satisfies its type (line 5): verified for admitted inputs
+proved: main first element of ds is valid (checked hint) (line 4): verified for admitted inputs
+proved: main every valid input hits a row (line 4): verified for admitted inputs
+checked: witness main: 270 tried, 270 admitted. 270 admitted inputs passed out of 270 generated

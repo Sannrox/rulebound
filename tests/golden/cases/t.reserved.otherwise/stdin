@@ -1,0 +1,3 @@
+fn main(a: Bool) -> Int
+  match a
+    otherwise => 1

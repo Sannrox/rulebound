@@ -1,0 +1,18 @@
+checked: examples: 1 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: floor reads, slices and calls are defined (line 2): `fn floor(x: Int) -> Int`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: floor guard of row 1 is defined (line 3): `when x < 0 => 0`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: floor guard of row 2 is defined (line 4): `when x >= 0 => x`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: floor every valid input hits a row (line 2): `fn floor(x: Int) -> Int`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: floor rows 1 and 2 never both hit (line 4): `when x >= 0 => x`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main termination (line 6): `fn main(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main reads, slices and calls are defined (line 6): `fn main(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main ensures clause 1 (line 7): `ensures len(result) == len(xs)`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main ensures clause 2 (line 8): `ensures all(x in result, x >= 0)`: a postcondition could not be proved for row 1 (line 9)
+unresolved: main guard of row 1 is defined (line 9): `when len(xs) < 2 => xs`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main guard of row 2 is defined (line 10): `when len(xs) >= 2 => [floor(xs[0])] + main(xs[1:])`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main every valid input hits a row (line 6): `fn main(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main rows 1 and 2 never both hit (line 10): `when len(xs) >= 2 => [floor(xs[0])] + main(xs[1:])`: the program is not proved. Failed: main ensures clause 2 (line 8)
+unresolved: main head and tail decomposition of xs (checked hint) (line 6): `fn main(xs: List<Int>) -> List<Int>`: the program is not proved. Failed: main ensures clause 2 (line 8)
+checked: witness floor: 10 tried, 10 admitted. 10 admitted inputs passed out of 10 generated
+counterexample: witness main: 8 tried, 8 admitted. failure replayed at line 8 [post]: main([-1]): ensures clause 2 failed for result [-1]: `all(x in result, x >= 0)` with all(...) false at x = -1

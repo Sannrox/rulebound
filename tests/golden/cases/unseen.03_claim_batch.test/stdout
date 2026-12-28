@@ -1,0 +1,13 @@
+checked: examples: 7 passed
+checked: cases sound: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases open_deductible: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases owed: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases member_share: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases split: 1000 tried, 334 admitted. 334 admitted inputs passed out of 1000 generated
+checked: cases paid_by_member: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases matches: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases once_each: 30 tried, 30 admitted. 30 admitted inputs passed out of 30 generated
+checked: cases main: 1000 tried, 259 admitted. 259 admitted inputs passed out of 1000 generated
+checked: cases join: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases agrees_with_split: 1000 tried, 272 admitted. 272 admitted inputs passed out of 1000 generated
+checked: cases cut_does_not_matter: 1000 tried, 294 admitted. 294 admitted inputs passed out of 1000 generated

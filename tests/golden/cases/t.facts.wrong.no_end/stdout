@@ -1,0 +1,12 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: spin termination (line 3): `fn spin(n: Int) -> Int`: termination is not shown. No measure was found
+unresolved: spin reads, slices and calls are defined (line 3): `fn spin(n: Int) -> Int`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: spin guard of row 1 is defined (line 4): `when true => 1 + spin(n)`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: spin every valid input hits a row (line 3): `fn spin(n: Int) -> Int`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: main reads, slices and calls are defined (line 6): `fn main(n: Int) -> Bool`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: main ensures clause 1 (line 7): `ensures result`: a postcondition could not be proved for row 1 (line 8)
+unresolved: main guard of row 1 is defined (line 8): `when true => spin(n) > spin(n)`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+unresolved: main every valid input hits a row (line 6): `fn main(n: Int) -> Bool`: the program is not proved. Failed: spin termination (line 3), main ensures clause 1 (line 7)
+counterexample: witness spin: 1 tried, 1 admitted. failure replayed at line 3 [cycle]: spin(0): calls spin(0) again while that call is still active
+counterexample: witness main: 1 tried, 1 admitted. failure replayed at line 3 [cycle]: spin(0): calls spin(0) again while that call is still active, called from main(0) at line 8

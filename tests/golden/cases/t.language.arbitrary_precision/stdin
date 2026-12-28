@@ -1,0 +1,6 @@
+fn main(k: Int) -> Int
+  requires k >= 0
+  when k == 0 => 1
+  when k > 0 => dbl(main(k - 1))
+fn dbl(x: Int) -> Int
+  when true => x + x

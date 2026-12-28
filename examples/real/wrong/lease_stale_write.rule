@@ -1,0 +1,168 @@
+// A named lease lets one of several engines write. A successor takes over after the lease ran out or was given back,
+// and carries a higher token. This follows the decision code of a lease library, one function for each of its operations.
+type Natural = Int where self >= 0
+// Held holds the holder, its token and the time the lease ends.
+type Hold = Free | Held(Int, Natural, Int)
+// last_token survives a release, so no token is given out twice.
+type Slot = { last_token: Natural, hold: Hold }
+// Acquire carries holder and duration. Renew carries holder, token and duration. Release carries holder and token.
+type Command = Acquire(Int, Natural) | Renew(Int, Int, Natural) | Release(Int, Int)
+// Granted holds token and end. Contended names holder and token. Lost names the current token. Full means no token is left.
+type Answer = Granted(Natural, Int) | Released | Contended(Int, Natural) | Lost(Natural) | Full
+type Step = { slot: Slot, answer: Answer }
+
+// The largest number the library stores.
+fn largest() -> Int
+  when true => 18446744073709551615
+
+fn sound(s: Slot) -> Bool
+  match s.hold
+    Free => s.last_token <= largest()
+    Held(_, t, _) => t == s.last_token and t > 0 and t <= largest()
+
+fn live(s: Slot, now: Int) -> Bool
+  match s.hold
+    Free => false
+    Held(_, _, ends) => ends > now
+
+fn held_by(s: Slot, holder: Int, token: Int) -> Bool
+  match s.hold
+    Free => false
+    Held(h, t, _) => h == holder and t == token
+
+fn other_holds(s: Slot, holder: Int, now: Int) -> Bool
+  match s.hold
+    Free => false
+    Held(h, _, ends) => ends > now and h != holder
+
+fn own_live(s: Slot, holder: Int, now: Int) -> Bool
+  match s.hold
+    Free => false
+    Held(h, _, ends) => ends > now and h == holder
+
+// The end stops at the largest number and does not wrap around.
+fn end_of(now: Int, ttl: Natural) -> Int
+  ensures result <= largest()
+  ensures now + ttl <= largest() implies result == now + ttl
+  ensures now + ttl > largest() implies result == largest()
+  when true => min(now + ttl, largest())
+
+// What each answer means, for the caller and for the stored slot.
+fn right(s: Slot, c: Command, now: Int, r: Step) -> Bool
+  match c
+    Acquire(h, ttl) =>
+      match r.answer
+        Granted(t, ends) => not other_holds(s, h, now) and ends == end_of(now, ttl) and r.slot == Slot { last_token = t, hold = Held(h, t, ends) }
+          and (own_live(s, h, now) implies t == s.last_token)
+          and (not own_live(s, h, now) implies t == s.last_token + 1)
+        Contended(o, t) => r.slot == s and other_holds(s, h, now) and held_by(s, o, t)
+        Full => r.slot == s and not live(s, now) and s.last_token == largest()
+        Released => false
+        Lost(_) => false
+    Renew(h, t, ttl) =>
+      match r.answer
+        Granted(g, ends) => live(s, now) and held_by(s, h, t) and g == t and ends == end_of(now, ttl) and r.slot == Slot { last_token = g, hold = Held(h, g, ends) }
+        Lost(current) => r.slot == s and current == s.last_token and not (live(s, now) and held_by(s, h, t))
+        Released => false
+        Contended(_, _) => false
+        Full => false
+    Release(h, t) =>
+      match r.answer
+        Released => held_by(s, h, t) and r.slot == Slot { last_token = s.last_token, hold = Free }
+        Lost(current) => r.slot == s and current == s.last_token and not held_by(s, h, t)
+        Granted(_, _) => false
+        Contended(_, _) => false
+        Full => false
+
+fn main(s: Slot, c: Command, now: Natural) -> Step
+  requires sound(s)
+  ensures sound(result.slot)
+  ensures right(s, c, now, result)
+  ensures result.slot.last_token >= s.last_token
+  match c
+    Acquire(h, ttl) => acquire(s, h, ttl, now)
+    Renew(h, t, ttl) => renew(s, h, t, ttl, now)
+    Release(h, t) => release(s, h, t)
+
+fn acquire(s: Slot, h: Int, ttl: Natural, now: Natural) -> Step
+  match s.hold
+    Free => take(s, h, ttl, now)
+    Held(o, t, ends) =>
+      when ends > now and o == h => granted(h, t, end_of(now, ttl))
+      when ends > now and o != h => Step { slot = s, answer = Contended(o, t) }
+      when ends <= now => take(s, h, ttl, now)
+
+fn take(s: Slot, h: Int, ttl: Natural, now: Natural) -> Step
+  when s.last_token < largest() => granted(h, s.last_token + 1, end_of(now, ttl))
+  when s.last_token >= largest() => Step { slot = s, answer = Full }
+
+fn granted(h: Int, t: Natural, ends: Int) -> Step
+  when true => Step { slot = Slot { last_token = t, hold = Held(h, t, ends) }, answer = Granted(t, ends) }
+
+fn renew(s: Slot, h: Int, t: Int, ttl: Natural, now: Natural) -> Step
+  match s.hold
+    Free => Step { slot = s, answer = Lost(s.last_token) }
+    Held(o, held, ends) =>
+      when ends > now and o == h and held == t => granted(h, held, end_of(now, ttl))
+      when ends > now and not (o == h and held == t) => Step { slot = s, answer = Lost(held) }
+      when ends <= now => Step { slot = s, answer = Lost(s.last_token) }
+
+fn release(s: Slot, h: Int, t: Int) -> Step
+  match s.hold
+    Free => Step { slot = s, answer = Lost(s.last_token) }
+    Held(o, held, _) =>
+      when o == h and held == t => Step { slot = Slot { last_token = s.last_token, hold = Free }, answer = Released }
+      when not (o == h and held == t) => Step { slot = s, answer = Lost(held) }
+
+type Event = { command: Command, now: Natural }
+
+fn history(s: Slot, events: List<Event>) -> Slot
+  requires sound(s)
+  ensures sound(result)
+  ensures result.last_token >= s.last_token
+  when len(events) == 0 => s
+  when len(events) > 0 => history(main(s, events[0].command, events[0].now).slot, events[1:])
+
+// Once a newer token was given out, the old one can never renew or release, whatever happens in between.
+fn old_token_stays_lost(s: Slot, h: Int, ttl: Natural, now: Natural, events: List<Event>, old: Int, token: Int, late: Natural) -> Bool
+  requires sound(s) and token < s.last_token
+  ensures result
+  when true => main(history(s, events), Renew(old, token, ttl), late).answer is Lost(_)
+    and main(history(s, events), Release(old, token), late).answer is Lost(_)
+
+// The engine's fence holds the highest token it admitted. It refuses a lower one and admits the rest.
+fn admits(highest: Natural, token: Natural) -> Bool
+  when true => token >= highest
+
+fn raised(highest: Natural, tokens: List<Natural>) -> Natural
+  ensures result >= highest
+  when len(tokens) == 0 => highest
+  when len(tokens) > 0 and admits(highest, tokens[0]) => raised(tokens[0], tokens[1:])
+  when len(tokens) > 0 and not admits(highest, tokens[0]) => raised(highest, tokens[1:])
+
+// The holder of the newest token may write again and again.
+fn newest_still_passes(highest: Natural, tokens: List<Natural>) -> Bool
+  ensures result
+  when true => admits(raised(highest, tokens), raised(highest, tokens))
+
+// Once the fence admitted a newer token, no older one passes again.
+fn older_is_refused(newer: Natural, later: List<Natural>, old: Natural) -> Bool
+  requires old < newer
+  ensures result
+  when true => not admits(raised(newer, later), old)
+
+example main(Slot { last_token = 0, hold = Free }, Acquire(1, 10), 0) == Step { slot = Slot { last_token = 1, hold = Held(1, 1, 10) }, answer = Granted(1, 10) }
+example main(Slot { last_token = 1, hold = Held(1, 1, 10) }, Acquire(2, 10), 9).answer == Contended(1, 1)
+example main(Slot { last_token = 1, hold = Held(1, 1, 10) }, Acquire(2, 10), 10).answer == Granted(2, 20)
+example main(Slot { last_token = 2, hold = Held(2, 2, 20) }, Renew(1, 1, 10), 11).answer == Lost(2)
+example main(Slot { last_token = 1, hold = Held(1, 1, 10) }, Release(1, 1), 50).slot == Slot { last_token = 1, hold = Free }
+example largest() == 18446744073709551615
+example main(Slot { last_token = 0, hold = Free }, Acquire(1, 10), 18446744073709551610).answer == Granted(1, 18446744073709551615)
+example main(Slot { last_token = 18446744073709551615, hold = Free }, Acquire(1, 10), 0).answer == Full
+example admits(3, 3) and admits(3, 4) and not admits(3, 2)
+
+// WRONG: a holder that lost the lease can never write. The fence learns of the new token only when it is admitted.
+fn stale_write_refused(s: Slot, successor: Int, ttl: Natural, now: Natural) -> Bool
+  requires sound(s) and s.hold is Held(_, _, _)
+  ensures result
+  when true => main(s, Acquire(successor, ttl), now).slot.last_token > s.last_token implies not admits(s.last_token, s.last_token)

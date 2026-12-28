@@ -1,0 +1,16 @@
+checked: examples: 0 passed
+unresolved: <program> generated code verifies without assumptions (line 1): the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: Pos refinement predicate is defined (line 3): `type Pos = Int where self > 0`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main reads, slices and calls are defined (line 4): `fn main(a: Pos, b: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main callers pass a valid a (line 4): `fn main(a: Pos, b: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main callers pass a valid b (line 4): `fn main(a: Pos, b: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main result satisfies the return type (line 4): `fn main(a: Pos, b: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main guard of row 1 is defined (line 5): `when true => a * b`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: main every valid input hits a row (line 4): `fn main(a: Pos, b: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: half reads, slices and calls are defined (line 7): `fn half(a: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: half callers pass a valid a (line 7): `fn half(a: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: half result satisfies the return type (line 7): `fn half(a: Pos) -> Pos`: a postcondition could not be proved for row 1 (line 8)
+unresolved: half guard of row 1 is defined (line 8): `when true => a / 2`: the program is not proved. Failed: half result satisfies the return type (line 7)
+unresolved: half every valid input hits a row (line 7): `fn half(a: Pos) -> Pos`: the program is not proved. Failed: half result satisfies the return type (line 7)
+checked: witness main: 9 tried, 9 admitted. 9 admitted inputs passed out of 9 generated
+counterexample: witness half: 1 tried, 1 admitted. failure replayed at line 7 [post]: half(1): result 0 violates Pos where `self > 0` with self = 0

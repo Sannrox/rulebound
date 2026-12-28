@@ -1,0 +1,3 @@
+fn main(xs: List<Int>) -> Int
+  ensures xs[1] > 0
+  when true => 0

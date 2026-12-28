@@ -1,0 +1,2 @@
+fn main(xs: List<Int>, ys: List<Int>) -> Bool
+  when true => all(x in xs, ys[x] == 0)

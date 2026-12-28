@@ -1,0 +1,6 @@
+// -(7 / 2) is -3: parentheses change the answer.
+fn main() -> List<Int>
+  ensures result == [-3, -4]
+  when true => [-(7 / 2), -7 / 2]
+
+example main() == [-3, -4]

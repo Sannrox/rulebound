@@ -1,0 +1,24 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+type Box = Wrap(Shape, Int) | Plain
+
+fn round(b: Box) -> Bool
+  match b
+    Wrap(Circle(_), _) => true
+    Wrap(Square(_), _) => false
+    Wrap(Empty, _) => false
+    Plain => false
+
+// A pattern inside a pattern: the box holds a circle.
+fn main(b: Box) -> Bool
+  ensures result == round(b)
+  when true => b is Wrap(Circle(_), _)
+
+// A constructor without a payload inside a pattern that still holds a `_`.
+fn hollow(b: Box) -> Bool
+  ensures result == (b is Wrap(_, _) and not round(b) and b is not Wrap(Square(_), _))
+  when true => b is Wrap(Empty, _)
+
+example main(Wrap(Circle(1), 2))
+example not main(Wrap(Square(1), 2))
+example not main(Plain)
+example hollow(Wrap(Empty, 0)) and not hollow(Wrap(Circle(0), 0))

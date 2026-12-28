@@ -1,0 +1,5 @@
+run
+examples/real/lease.rule
+Slot { last_token = 1, hold = Held(1, 1, 10) }
+Acquire(2, 10)
+10

@@ -1,0 +1,93 @@
+// Comparison copy of examples/unfamiliar/03_election_tally.rule using the collection operations.
+// Plurality count for a single-seat election.
+// A ballot names one candidate by number, from 0 to n - 1.
+// The contract is stated through `count`, a direct reference definition.
+// The implementation keeps one running tally per candidate instead.
+type Outcome = Winner(Int) | Tied
+type Lead = { who: Int, votes: Int, shared: Bool }
+
+// Reference definition: how many ballots name candidate c.
+fn count(ballots: List<Int>, c: Int) -> Int
+  ensures 0 <= result and result <= len(ballots)
+  when len(ballots) == 0 => 0
+  when len(ballots) > 0 and ballots[0] == c => 1 + count(ballots[1:], c)
+  when len(ballots) > 0 and ballots[0] != c => count(ballots[1:], c)
+
+// Candidate w has strictly more ballots than every other candidate below k.
+fn beats_rest(ballots: List<Int>, w: Int, k: Int) -> Bool
+  requires k >= 0
+  when true => all(c in 0..k, c == w or count(ballots, c) < count(ballots, w))
+
+fn decided(ballots: List<Int>, n: Int, o: Outcome) -> Bool
+  requires n > 0
+  match o
+    Winner(w) => 0 <= w and w < n and beats_rest(ballots, w, n)
+    Tied => not any(c in 0..n, beats_rest(ballots, c, n))
+
+// A tally of n zeros. The second clause says every entry is zero.
+fn zeros(n: Int) -> List<Int>
+  requires n >= 0
+  ensures len(result) == n
+  ensures all(i in 0..n, result[i] == 0)
+  when n == 0 => []
+  when n > 0 => [0] + zeros(n - 1)
+
+// Adds one to the tally at position i and leaves every other position alone.
+fn bump(counts: List<Int>, i: Int) -> List<Int>
+  requires 0 <= i and i < len(counts)
+  ensures len(result) == len(counts)
+  ensures result[i] == counts[i] + 1
+  ensures counts[:i] == result[:i]
+  ensures result[i + 1:] == counts[i + 1:]
+  when true => counts[:i] + [counts[i] + 1] + counts[i + 1:]
+
+fn tally(ballots: List<Int>, n: Int) -> List<Int>
+  requires n > 0
+  requires all(b in ballots, b in 0..n)
+  ensures len(result) == n
+  ensures all(c in 0..n, result[c] == count(ballots, c))
+  when len(ballots) == 0 => zeros(n)
+  when len(ballots) > 0 => bump(tally(ballots[1:], n), ballots[0])
+
+// Lead l is right for the tallies below position i: it names a highest one and says whether it is shared.
+fn top(counts: List<Int>, i: Int, l: Lead) -> Bool
+  requires 0 <= i and i <= len(counts)
+  when true => 0 <= l.who and l.who < i and l.votes == counts[l.who] and all(j in 0..i, counts[j] <= l.votes) and (l.shared == any(j in 0..i, j != l.who and counts[j] == l.votes))
+
+// Scans the tallies from position i, tracking the best so far and whether it is shared.
+// A lead that is right below position i comes back right for the whole list.
+fn lead(counts: List<Int>, i: Int, best: Lead) -> Lead
+  requires 0 <= i and i <= len(counts)
+  requires top(counts, i, best)
+  ensures top(counts, len(counts), result)
+  when i == len(counts) => best
+  when i < len(counts) and counts[i] > best.votes => lead(counts, i + 1, Lead { who = i, votes = counts[i], shared = false })
+  when i < len(counts) and counts[i] == best.votes => lead(counts, i + 1, best with shared = true)
+  when i < len(counts) and counts[i] < best.votes => lead(counts, i + 1, best)
+
+fn verdict(l: Lead) -> Outcome
+  when l.shared => Tied
+  when not l.shared => Winner(l.who)
+
+fn from_counts(counts: List<Int>) -> Outcome
+  requires len(counts) > 0
+  when true => verdict(lead(counts, 1, Lead { who = 0, votes = counts[0], shared = false }))
+
+fn main(ballots: List<Int>, n: Int) -> Outcome
+  requires n > 0
+  requires all(b in ballots, b in 0..n)
+  ensures decided(ballots, n, result)
+  when true => from_counts(tally(ballots, n))
+
+example main([], 1) == Winner(0)
+example main([], 2) == Tied
+example main([0], 2) == Winner(0)
+example main([1, 0, 1], 2) == Winner(1)
+example main([1, 0, 1, 0], 2) == Tied
+example main([2, 2, 0, 0, 1], 3) == Tied
+example main([2, 2, 0, 0, 1, 2], 3) == Winner(2)
+example main([0, 1, 1, 0, 2, 2, 2], 4) == Winner(2)
+example tally([2, 0, 2], 3) == [1, 0, 2]
+example count([2, 0, 2], 2) == 2
+example count([2, 0, 2], 7) == 0
+example bump([4, 5, 6], 2) == [4, 5, 7]

@@ -1,0 +1,4 @@
+run
+examples/withdrawal.rule
+Account { id = 42, amount = 100 }
+5

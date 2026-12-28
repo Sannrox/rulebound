@@ -1,0 +1,23 @@
+// Generated proof obligations, no assumptions. /*#0*/
+ghost predicate ordered(xs: seq<int>)
+{
+  forall i, j :: 0 <= i < j < |xs| ==> xs[i] <= xs[j]
+}
+
+datatype T_Packing = C_Packing(d_per_crate: int, d_crates: int)
+/*@Items*/ /*#1*/ ghost predicate V_Items(v_self: int)
+{
+  (v_self >= 0)
+}
+/*@Packing*/ /*#2*/ ghost predicate V_Packing(v: T_Packing)
+{
+  V_Items(v.d_per_crate)
+}
+/*@main*/ /*#3*/  ghost function f_main(v_n: int, v_crates: int): (v_result: T_Packing)
+  /*#4*/ requires V_Items(v_n)
+  /*#5*/ ensures V_Packing(v_result)
+{
+  var g0 := true; /*#6*/
+  assert g0; /*#8*/
+  (var c2 := C_Packing((var d1 := v_crates; assert {:error "divisor might not be positive"} d1 > 0; (v_n / d1)), v_crates); assert V_Packing(c2); /*#7*/ c2)
+}

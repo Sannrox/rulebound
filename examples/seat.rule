@@ -1,0 +1,72 @@
+type Seat = Free | Held(Int, Int, Int) | Sold(Int, Int)
+type Command = Hold(Int, Int) | Confirm(Int, Int) | Release(Int, Int)
+
+// Seat holds buyer, token, deadline. Sold holds buyer, token.
+// Hold, Confirm and Release carry buyer then token.
+fn main(seat: Seat, cmd: Command, now: Int) -> Seat
+  requires now >= 0
+  ensures (not sold(seat) and sold(result)) implies sells(seat, cmd, now, result)
+  ensures sold(seat) implies result == seat
+  ensures live(seat, now) implies (result == seat or by_holder(seat, cmd, now))
+  match seat, cmd
+    Free, Hold(b, t) => Held(b, t, now + 300)
+    Free, Confirm(_, _) => seat
+    Free, Release(_, _) => seat
+    Held(_, _, d), Hold(b, t) => pick(now < d, seat, Held(b, t, now + 300))
+    Held(hb, ht, d), Confirm(b, t) => pick(holds(hb, ht, d, b, t, now), Sold(b, t), seat)
+    Held(hb, ht, d), Release(b, t) => pick(holds(hb, ht, d, b, t, now), Free, seat)
+    Sold(_, _), _ => seat
+
+// Chooses between two seats. Both arms are already built and pure.
+fn pick(ok: Bool, grant: Seat, refuse: Seat) -> Seat
+  when ok => grant
+  when not ok => refuse
+
+// A hold is live before its deadline and owned by exactly this buyer and token.
+fn holds(hb: Int, ht: Int, d: Int, b: Int, t: Int, now: Int) -> Bool
+  when true => now < d and hb == b and ht == t
+
+fn held_by(seat: Seat, b: Int, t: Int, now: Int) -> Bool
+  match seat
+    Free => false
+    Held(hb, ht, d) => holds(hb, ht, d, b, t, now)
+    Sold(_, _) => false
+
+fn live(seat: Seat, now: Int) -> Bool
+  match seat
+    Free => false
+    Held(_, _, d) => now < d
+    Sold(_, _) => false
+
+fn sold(seat: Seat) -> Bool
+  match seat
+    Free => false
+    Held(_, _, _) => false
+    Sold(_, _) => true
+
+// A sale needs a matching live Confirm and the result must be exactly Sold(b, t).
+fn sells(seat: Seat, cmd: Command, now: Int, nextSeat: Seat) -> Bool
+  match cmd
+    Hold(_, _) => false
+    Confirm(b, t) => held_by(seat, b, t, now) and nextSeat == Sold(b, t)
+    Release(_, _) => false
+
+fn by_holder(seat: Seat, cmd: Command, now: Int) -> Bool
+  match cmd
+    Hold(_, _) => false
+    Confirm(b, t) => held_by(seat, b, t, now)
+    Release(b, t) => held_by(seat, b, t, now)
+
+example main(Free, Hold(7, 1), 100) == Held(7, 1, 400)
+example main(Held(7, 1, 400), Hold(8, 2), 399) == Held(7, 1, 400)
+example main(Held(7, 1, 400), Hold(8, 2), 400) == Held(8, 2, 700)
+example main(Held(7, 1, 400), Hold(7, 1), 250) == Held(7, 1, 400)
+example main(Held(7, 1, 400), Confirm(7, 1), 399) == Sold(7, 1)
+example main(Held(7, 1, 400), Confirm(7, 1), 400) == Held(7, 1, 400)
+example main(Held(7, 2, 700), Confirm(7, 1), 450) == Held(7, 2, 700)
+example main(Held(7, 1, 400), Confirm(8, 1), 100) == Held(7, 1, 400)
+example main(Held(7, 1, 400), Release(7, 1), 100) == Free
+example main(Held(7, 1, 400), Release(8, 1), 100) == Held(7, 1, 400)
+example main(Free, Confirm(7, 1), 0) == Free
+example main(Sold(7, 1), Hold(8, 2), 9999) == Sold(7, 1)
+example main(Sold(7, 1), Release(7, 1), 500) == Sold(7, 1)

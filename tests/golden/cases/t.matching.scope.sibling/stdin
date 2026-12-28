@@ -1,0 +1,9 @@
+type Shape = Circle(Int) | Square(Int) | Empty
+// The name of one row is not visible in the row beside it.
+fn main(s: Shape) -> Int
+  match s
+    Circle(r) =>
+      when r > 0 => r
+      when r <= 0 => 0
+    Square(w) => r
+    Empty => 0

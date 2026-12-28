@@ -1,0 +1,23 @@
+checked: examples: 2 passed
+proved: <program> generated code verifies without assumptions (line 1): verified for admitted inputs
+proved: Cents refinement predicate is defined (line 1): verified for admitted inputs
+proved: Amount refinement predicate is defined (line 2): verified for admitted inputs
+proved: Account refinement predicate is defined (line 3): verified for admitted inputs
+proved: Outcome refinement predicate is defined (line 4): verified for admitted inputs
+proved: main reads, slices and calls are defined (line 6): verified for admitted inputs
+proved: main callers pass a valid a (line 6): verified for admitted inputs
+proved: main callers pass a valid n (line 6): verified for admitted inputs
+proved: main result satisfies the return type (line 6): verified for admitted inputs
+proved: main ensures clause 1 (line 7): verified for admitted inputs
+proved: main value built here satisfies its type (line 7): verified for admitted inputs
+proved: main ensures clause 2 (line 8): verified for admitted inputs
+proved: main value built here satisfies its type (line 8): verified for admitted inputs
+proved: main value built here satisfies its type (line 8): verified for admitted inputs
+proved: main guard of row 1 is defined (line 9): verified for admitted inputs
+proved: main value built here satisfies its type (line 9): verified for admitted inputs
+proved: main guard of row 2 is defined (line 10): verified for admitted inputs
+proved: main value built here satisfies its type (line 10): verified for admitted inputs
+proved: main value built here satisfies its type (line 10): verified for admitted inputs
+proved: main every valid input hits a row (line 6): verified for admitted inputs
+proved: main rows 1 and 2 never both hit (line 10): verified for admitted inputs
+checked: witness main: 300 tried, 300 admitted. 300 admitted inputs passed out of 300 generated

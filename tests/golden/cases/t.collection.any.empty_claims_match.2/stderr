@@ -1,0 +1,1 @@
+<stdin>:3:3: run post: main([], 5): ensures clause 1 failed for result true: `result == any(x in xs, x == target)` with any(x in xs, x == target) = false, xs = []

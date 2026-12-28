@@ -1,0 +1,5 @@
+fn spin(x: Int) -> Int
+  when true => spin(x + 1)
+fn main(x: Int) -> Int
+  requires spin(x) > 0
+  when true => x

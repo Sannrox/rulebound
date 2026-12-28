@@ -1,0 +1,62 @@
+// Comparison copy of examples/stress/caret_pick.rule using a body as the result of a row and all.
+// Dependency resolution step. A caret requirement on a three part version admits
+// every version from the requirement up to the next change of the leftmost nonzero part.
+// From the published versions, pick the newest admitted one.
+type Part = Int where self >= 0
+type Version = { major: Part, minor: Part, patch: Part }
+type Choice = Chosen(Version) | NoMatch
+
+fn main(req: Version, have: List<Version>) -> Choice
+  ensures picks(req, have, result)
+  when true => best(req, have)
+
+// A choice is published, admitted and not older than any other admitted version.
+fn picks(req: Version, have: List<Version>, c: Choice) -> Bool
+  match c
+    NoMatch => none_allowed(req, have)
+    Chosen(v) => v in have and allows(req, v) and none_newer(req, have, v)
+
+fn best(req: Version, have: List<Version>) -> Choice
+  ensures picks(req, have, result)
+  when len(have) == 0 => NoMatch
+  when len(have) > 0 =>
+    when not allows(req, have[0]) => best(req, have[1:])
+    when allows(req, have[0]) =>
+      match best(req, have[1:])
+        NoMatch => Chosen(have[0])
+        Chosen(w) =>
+          when below(w, have[0]) => Chosen(have[0])
+          when not below(w, have[0]) => Chosen(w)
+
+// Strict lexicographic order on major, minor, patch.
+fn below(a: Version, b: Version) -> Bool
+  when true => a.major < b.major
+    or (a.major == b.major and a.minor < b.minor)
+    or (a.major == b.major and a.minor == b.minor and a.patch < b.patch)
+
+// Exclusive upper bound of a caret range.
+fn upper(req: Version) -> Version
+  when req.major > 0 => Version { major = req.major + 1, minor = 0, patch = 0 }
+  when req.major == 0 =>
+    when req.minor > 0 => Version { major = 0, minor = req.minor + 1, patch = 0 }
+    when req.minor == 0 => Version { major = 0, minor = 0, patch = req.patch + 1 }
+
+fn allows(req: Version, v: Version) -> Bool
+  when true => not below(v, req) and below(v, upper(req))
+
+fn none_allowed(req: Version, have: List<Version>) -> Bool
+  when true => all(h in have, not allows(req, h))
+
+fn none_newer(req: Version, have: List<Version>, v: Version) -> Bool
+  when true => all(h in have, not (allows(req, h) and below(v, h)))
+
+example allows(Version { major = 1, minor = 2, patch = 3 }, Version { major = 1, minor = 9, patch = 0 })
+example not allows(Version { major = 1, minor = 2, patch = 3 }, Version { major = 2, minor = 0, patch = 0 })
+example not allows(Version { major = 1, minor = 2, patch = 3 }, Version { major = 1, minor = 2, patch = 2 })
+example not allows(Version { major = 0, minor = 2, patch = 3 }, Version { major = 0, minor = 3, patch = 0 })
+example allows(Version { major = 0, minor = 0, patch = 3 }, Version { major = 0, minor = 0, patch = 3 })
+example not allows(Version { major = 0, minor = 0, patch = 3 }, Version { major = 0, minor = 0, patch = 4 })
+example upper(Version { major = 0, minor = 0, patch = 0 }) == Version { major = 0, minor = 0, patch = 1 }
+example main(Version { major = 1, minor = 2, patch = 0 }, []) == NoMatch
+example main(Version { major = 1, minor = 2, patch = 0 }, [Version { major = 1, minor = 1, patch = 9 }, Version { major = 1, minor = 4, patch = 0 }, Version { major = 2, minor = 0, patch = 0 }, Version { major = 1, minor = 3, patch = 5 }]) == Chosen(Version { major = 1, minor = 4, patch = 0 })
+example main(Version { major = 0, minor = 2, patch = 0 }, [Version { major = 0, minor = 3, patch = 0 }, Version { major = 0, minor = 1, patch = 9 }]) == NoMatch

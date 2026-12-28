@@ -1,0 +1,7 @@
+type Word = Int where self > 0
+fn width(x: Word) -> Int
+  when true => x
+fn main(words: List<Word>, xs: List<Int>) -> Bool
+  when true => all(x in words, width(x) > 0) and all(x in xs, width(x) > 0)
+
+example main([1], [2])

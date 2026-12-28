@@ -1,0 +1,7 @@
+// Every element of a slice is positive by the type of the list.
+type D = Int where self > 0
+
+fn main(a: Int, ds: List<D>) -> Bool
+  when true => all(i in 0..len(ds), all(d in ds[i:], a % d < d))
+
+example main(7, [1, 2])

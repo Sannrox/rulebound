@@ -1,0 +1,12 @@
+checked: examples: 7 passed
+checked: cases main: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases keeps: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases flip: 2 tried, 2 admitted. 2 admitted inputs passed out of 2 generated
+checked: cases ahead: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: cases strictly: 200 tried, 200 admitted. 200 admitted inputs passed out of 200 generated
+checked: cases any_ahead: 877 tried, 877 admitted. 877 admitted inputs passed out of 877 generated
+checked: cases no_closer: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases nearest: 1000 tried, 747 admitted. 747 admitted inputs passed out of 1000 generated
+checked: cases closer: 398 tried, 398 admitted. 398 admitted inputs passed out of 398 generated
+checked: cases least: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated
+checked: cases most: 100 tried, 100 admitted. 100 admitted inputs passed out of 100 generated

@@ -1,0 +1,35 @@
+// Functions that return true and get no lemma: by_match selects by a match, main has a
+// body under a row, and plain reaches no recursive function. They are translated as every
+// other function.
+type Side = Left | Right
+
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+fn by_match(s: Side, a: Int) -> Bool
+  requires a >= 0
+  ensures result
+  match s
+    Left => tri(a) >= 0
+    Right => tri(a) + 1 > 0
+
+fn double(n: Int) -> Int
+  when true => n + n
+
+fn plain(n: Int) -> Bool
+  ensures result
+  when true => double(n) == 2 * n
+
+fn main(a: Int, b: Int) -> Bool
+  requires 0 <= a and 0 <= b
+  ensures result
+  when a == b => tri(a) == tri(b)
+  when a != b =>
+    when a < b => tri(a) >= 0
+    when a > b => tri(b) >= 0
+
+example main(2, 5)
+example by_match(Left, 3)

@@ -1,0 +1,15 @@
+checked: examples: 0 passed
+checked: cases overlaps: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases load: 1500 tried, 1500 admitted. 1500 admitted inputs passed out of 1500 generated
+checked: cases safe: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases per_dose: 54 tried, 54 admitted. 54 admitted inputs passed out of 54 generated
+checked: cases times_grows: 486 tried, 270 admitted. 270 admitted inputs passed out of 486 generated
+checked: cases daily_room: 500 tried, 500 admitted. 500 admitted inputs passed out of 500 generated
+checked: cases ceiling: 766 tried, 766 admitted. 766 admitted inputs passed out of 766 generated
+checked: cases smaller_is_safe: 879 tried, 690 admitted. 690 admitted inputs passed out of 879 generated
+checked: cases one_quotient: 486 tried, 48 admitted. 48 admitted inputs passed out of 486 generated. 2 of 3 rows not taken: lines 58, 59
+checked: cases round_down: 54 tried, 54 admitted. 54 admitted inputs passed out of 54 generated
+checked: cases best_dose: 966 tried, 966 admitted. 966 admitted inputs passed out of 966 generated
+checked: cases dispensable: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+checked: cases right: 1000 tried, 1000 admitted. 1000 admitted inputs passed out of 1000 generated
+counterexample: cases main: 208 tried, 203 admitted. failure replayed at line 95 [post]: main(Patient { weight = 1000, kidney = 0 }, Limits { drug = 0, single = 1, daily = 1, daily_cap = 1, min_kidney = 0, tablet = 1 }, [Order { drug = 0, dose = 1, times = 1, start = 0, days = 1 }], Order { drug = 0, dose = 1, times = 1, start = 0, days = 1 }): ensures clause 1 failed for result Approve: `right(pt, lim, load(orders, o), o, result)` with pt = Patient { weight = 1000, kidney = 0 }, lim = Limits { drug = 0, single = 1, daily = 1, daily_cap = 1, min_kidney = 0, tablet = 1 }, load(orders, o) = 1, o = Order { drug = 0, dose = 1, times = 1, start = 0, days = 1 }, orders = [Order { drug = 0, dose = 1, times = 1, start = 0, days = 1 }]

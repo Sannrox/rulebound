@@ -1,0 +1,5 @@
+type Word = Int where self > 0
+type Line = List<Word> where len(self) > 0
+fn main(lines: List<Line>, n: Int) -> Bool
+  requires n in 0..len(lines)
+  when true => all(i in 0..len(lines[n]), lines[n][i] > 0)

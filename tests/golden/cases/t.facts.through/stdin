@@ -1,0 +1,20 @@
+// A fact stated through a function that only calls the recursive one. price is not
+// recursive, so the induction finds no step to take, and the fact stays open.
+fn tri(n: Int) -> Int
+  requires n >= 0
+  ensures result >= 0
+  when n == 0 => 0
+  when n > 0 => n + tri(n - 1)
+
+// Nothing is charged up to the free amount.
+fn price(free: Int, n: Int) -> Int
+  requires n >= 0
+  when n <= free => 0
+  when n > free => tri(n)
+
+fn main(free: Int, a: Int, b: Int) -> Bool
+  requires 0 <= a and a <= b
+  ensures result
+  when true => price(free, a) <= price(free, b)
+
+example main(3, 2, 5)

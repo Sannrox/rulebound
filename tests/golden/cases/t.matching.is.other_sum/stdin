@@ -1,0 +1,4 @@
+type Tok = Open(Int) | Close(Int) | Text
+type Found = Some(Int) | None
+fn main(t: Tok) -> Bool
+  when true => t is Some(_)

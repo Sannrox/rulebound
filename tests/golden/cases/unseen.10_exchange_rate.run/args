@@ -1,0 +1,5 @@
+run
+examples/unseen/10_exchange_rate.rule
+[Answer { provider = 1, reply = Quote(100, 1000) }, Answer { provider = 2, reply = Quote(102, 1000) }, Answer { provider = 3, reply = Quote(101, 1000) }]
+NoRate
+1000

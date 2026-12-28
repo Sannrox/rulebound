@@ -1,0 +1,3 @@
+checked: examples: 1 passed
+checked: cases main: 64 tried, 64 admitted. 64 admitted inputs passed out of 64 generated
+checked: cases most: 64 tried, 64 admitted. 64 admitted inputs passed out of 64 generated

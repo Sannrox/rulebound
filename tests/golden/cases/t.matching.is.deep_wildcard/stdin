@@ -1,0 +1,17 @@
+type U = P | Q(Int)
+type W = L | N(U, U)
+
+fn deep(w: W) -> Bool
+  match w
+    L => false
+    N(P, _) => false
+    N(Q(_), P) => true
+    N(Q(_), Q(_)) => false
+
+fn main(w: W) -> Bool
+  ensures result == deep(w)
+  when true => w is N(Q(_), P)
+
+example main(N(Q(1), P))
+example not main(N(Q(1), Q(2)))
+example not main(N(P, P))
