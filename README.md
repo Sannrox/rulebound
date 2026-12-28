@@ -6,7 +6,7 @@ Rulebound is a small contract language for writing down what a decision in your 
 
 It is not for blockchain contracts. It is for decisions such as who holds a lease, whether a plan has enough approvals, or whether a change may start now.
 
-> **Experimental.** This is a research project with no support promise. The language and the tool may change without notice. It has been tested on one machine, running macOS. Use it for decisions that are reviewed anyway.
+> **Experimental.** This is a research project with no support promise. The language and the tool may change without notice. Every change is tested on Linux and macOS, not on Windows. Use it for decisions that are reviewed anyway.
 
 ## A claim that turned out wrong
 

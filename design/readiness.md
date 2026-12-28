@@ -40,7 +40,7 @@ The license was settled on 2026-12-28: Apache-2.0. Settled on 2026-12-27, after 
 - One mistake withholds every proof of its file.
 - 1 of the 27 earlier programs is unproved even with a copy in place of its original, and 8 are unproved as they stand.
 
-- Everything here ran on one machine and one platform.
+- Everything here ran on one machine and one platform. Since 2026-12-28 the test suite also runs on Linux and macOS for every change.
 
 ## Going back
 
